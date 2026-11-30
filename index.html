@@ -910,7 +910,7 @@ dialog .dh{background:var(--panel)}
 
 <div id="druck" aria-hidden="true"></div>
 
-<div id="belbar" hidden>Belegansicht des Autorenteams. Der Evidenz-Browser folgt noch der Nummerierung von Fassung 14 und ist deshalb hier nur beim Kernbefund verknüpft. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
+<div id="belbar" hidden>Belegansicht des Autorenteams. Die Belegzeichen neben den Aussagen öffnen die Belegstellen. Die Zuordnung ist aus Fassung 14 übergeleitet. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
 
 <dialog id="dlg">
   <div class="dh"><div class="mono" id="dlg-n"></div><h3 id="dlg-t" style="margin:6px 0 0"></h3></div>
@@ -1022,9 +1022,9 @@ const GRP=n=>n===3?"alle drei Gruppen":n===1?"eine Gruppe":"zwei Gruppen";
 const litK=a=>a.map(x=>LIT[x].k).join("; ");
 /* ---------- Belegansicht: nur mit ?belege in der Adresse. Die Daten liegen in evidenz/belege.js und werden sonst nicht geladen. ---------- */
 let BEL=null;
-const bz=k=>BEL&&BEL.aus[k]&&k==="Kernbefund"?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
+const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
 function openBeleg(k){const a=BEL.aus[k],d=$("#dlg"),q=(x,c)=>`<p class="bq${c?" ein":""}"><small>${esc(x.f)} · ${esc(x.g)}</small>${esc(x.t)}</p>`;
- $("#dlg-n").textContent="Belege · "+k;$("#dlg-t").textContent=a.w;
+ $("#dlg-n").textContent="Belege · "+(k==="Zusammenhang 5"?"Voraussetzung":k);$("#dlg-t").textContent=a.w;
  $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.n} stützende ${a.n===1?"Belegstelle":"Belegstellen"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}. Davon ${a.u} mit eigener Evidenzeinheit.</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
  $("#dlg-r").innerHTML=`<a class="btn small primary" href="evidenz/index.html#a=${encodeURIComponent(k)}" target="_blank" rel="noopener">Alle Belege ansehen</a><button class="btn small">Schliessen</button>`;
  $("#dlg-r").querySelector("button").onclick=()=>d.close();
@@ -1049,7 +1049,7 @@ const BAR=[
  ["Transforming","Aufnahmefähigkeit der Kunden","","neu, Einzelfall"],
  ["Transforming","Agenten als Koordinationslast","","neu"]];
 function renderEvidenz(){
- $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span><h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
+ $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span>${bz("Zusammenhang "+z.n)}<h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
  $("#bartab").innerHTML=`<tr><th>Mikrofundament</th><th>Barriere</th><th>Quelle</th><th>Befund</th></tr>`+BAR.map(b=>`<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td>${b[2]?esc(LIT[b[2]].k):"<span class='hint'>Erhebung</span>"}</td><td><span class="evb ${b[3].startsWith("neu")?"n":b[3]==="mittelbar"?"e":"z"}">${b[3]}</span></td></tr>`).join("");
  $("#evtab").innerHTML=`<tr><th>Prinzip</th><th>Stärke</th><th>Gespräche</th><th>Literatur</th><th>Handlungsfeld</th></tr>`+P.map((t,i)=>{const e=EV[i+1];return `<tr><td><b>P${i+1}</b> ${esc(t)}${bz("P"+(i+1))}</td><td><span class="evb ${e.st}">${e.st==="z"?"Zusammenhang "+e.z.join(", "):STK[e.st]}</span></td><td>${e.g}, ${GRP(e.gr)}</td><td>${e.lit.length?esc(litK(e.lit)):`<span class='hint'>${esc(e.lt||"")}</span>`}</td><td>${PHF[i].join(", ")}</td></tr>`;}).join("");
  $("#litliste").innerHTML=Object.values(LIT).sort((a,b)=>a.f.localeCompare(b.f,"de")).map(l=>`<li>${esc(l.f).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2')}</li>`).join("");

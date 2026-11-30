@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Evidenz-Browser · Reaktionsfähig mit agentischer KI</title>
 <style>
 :root{
@@ -103,6 +106,23 @@ mark{background:#f1f18a;color:inherit;padding:0 1px}
 .ueb li b{font-family:var(--mono);color:var(--accent)}
 .ueb li small{color:var(--soft);white-space:nowrap;font-size:.78rem}
 .ueb .mehr{margin:12px 0 0}
+.note{background:#fbfbe6;border-left:5px solid var(--yellow);padding:12px 16px;margin:0 0 22px;font-size:.9rem;max-width:96ch}
+.as .x{margin:0 0 12px;max-width:80ch}
+.ms td small{display:block;color:var(--soft);font-size:.75rem;font-family:var(--mono)}
+.vbar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;margin:0 0 18px}
+.vbar h3{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.vd{border:1px solid var(--line);border-left:5px solid var(--deep);padding:14px 18px;margin-bottom:10px;background:#fff;max-width:110ch}
+.vd.w{border-left-color:var(--accent)}.vd.u{border-left-color:var(--yellow)}
+.vd .hd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:.78rem;color:var(--soft);margin-bottom:6px}
+.vd .hd b{font-family:var(--mono);font-weight:400;color:var(--muted)}
+.vd .hd .ty{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.vd p{margin:0 0 6px}
+.vd dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 14px;margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.vd dt{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.vd dd{margin:0}
+.vd,.vd dd,.vd p{overflow-wrap:anywhere;min-width:0}
+.vbar>div{min-width:0}
+@media (max-width:640px){.vd dl{grid-template-columns:minmax(0,1fr)}.vd dt{padding-top:6px}}
 .txt{max-width:74ch}
 .txt h2{font-size:1.6rem;margin:30px 0 10px}
 .txt h2:first-child{margin-top:0}
@@ -164,6 +184,7 @@ footer b{color:#fff}
   <button role="tab" data-v="aussagen" aria-selected="true">Aussagen des Leitfadens</button>
   <button role="tab" data-v="belege" aria-selected="false">Belege</button>
   <button role="tab" data-v="matrix" aria-selected="false">Übersicht Codes und Fälle</button>
+  <button role="tab" data-v="val" aria-selected="false" id="t-val" hidden>Validierung</button>
   <button role="tab" data-v="hinweise" aria-selected="false">Lesehinweise</button>
 </div></div>
 <main><div class="wrap">
@@ -189,6 +210,7 @@ footer b{color:#fff}
     <p class="hint" style="margin-top:0">Zahl der Evidenzeinheiten je Code und Fall. Ein Klick auf eine Zelle klappt die Belege unter der Zeile auf, ein zweiter Klick schliesst sie wieder. Die Spalte «Einheiten» zeigt alle Belege eines Codes.</p>
     <div class="scroll"><table class="mx" id="mx"></table></div>
   </div>
+  <div id="v-val" hidden></div>
   <div id="v-hinweise" hidden><div class="txt" id="hinweise"></div></div>
 </div></main>
 <footer><div class="wrap"><p><b>Evidenz-Browser.</b> Beilage zur Masterarbeit «Organisationale Reaktionsfähigkeit im Zeitalter agentischer KI», Executive MBA in Business Engineering, Universität St.Gallen. Andreas Klopp, Dario Meier, Gerrit Alexander Schatte.</p><p id="stand"></p></div></footer>
@@ -199,7 +221,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const GR=["Etabliert","Experte","AI-First"], GN={"Etabliert":"Etablierte Unternehmen","Experte":"Experten","AI-First":"AI-First Firms"};
 const E=D.e, FALL=D.faelle, CODES=D.codes, CN=D.codenamen||{};
 const cname=c=>CN[c]?`${c} · ${CN[c]}`:c;
-const AUS=D.aus||[], MAS=D.mas||[], KB=D.kb||{};
+const AUS=D.aus||[], MAS=D.mas||[], KB=D.kb||{}, VAL=D.val;
 const ctip=c=>KB[c]?esc(KB[c].b+": "+KB[c].d):"Nach diesem Code filtern";
 let FROM="";
 E.forEach(e=>{e.s=(e.id+" "+e.f+" "+e.i+" "+e.p+" "+e.t+" "+e.c.map(c=>c[0]+" "+(c[1]||"")).join(" ")+" "+e.a.join(" ")+" "+(e.u||[]).join(" ")+" "+(e.x||[]).join(" ")).toLowerCase();});
@@ -250,39 +272,41 @@ function ser(){const p=[];if(F.q)p.push("q="+encodeURIComponent(F.q));["g","f","
 function hash(){if(!$("#v-aussagen").hidden)return;const s=ser();try{history.replaceState(null,"",s?"#"+s:location.pathname+location.search);}catch(e){}}
 function readHash(){const h=location.hash.replace(/^#/,"");F={q:"",g:[],f:[],c:[],ff:[],x:false,ids:[]};A0="";if(!h)return;h.split("&").forEach(kv=>{const[k,v=""]=kv.split("=");if(k==="a")A0=decodeURIComponent(v);else if(k==="q")F.q=decodeURIComponent(v);else if(k==="x")F.x=v==="1";else if(k in F)F[k]=v.split(",").filter(Boolean).map(decodeURIComponent);});}
 async function copy(t,el){let ok=true;try{await navigator.clipboard.writeText(t);}catch(e){ok=false;}const o=el.textContent;el.textContent=ok?"kopiert":"bitte Adresszeile kopieren";setTimeout(()=>el.textContent=o,1600);}
-function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["aussagen","belege","matrix","hinweise"].forEach(x=>$("#v-"+x).hidden=x!==v);}
+function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["aussagen","belege","matrix","val","hinweise"].forEach(x=>$("#v-"+x).hidden=x!==v);}
 
 let A0="";
 const SL=["Evidenzeinheit zu diesem Absatz","Evidenzeinheit im angrenzenden Absatz","Absatz ohne aktive Evidenzeinheit","Absatz nicht in der Datenbank"];
 const aid=k=>"a-"+k.replace(/\s+/g,"");
-const ZN=k=>/^Zusammenhang/.test(k);
+const ZN=a=>a.art==="z";
 function ref(r,ein){
  const lab=r[0].replace(/^ID-(\d+)-/,"ID $1 "),cl=`ref s${r[1]}${ein?" ein":""}`;
  return `<button type="button" class="${cl}" data-ids="${r[2].join(",")}" data-st="${r[1]}" data-lab="${lab}" aria-expanded="false" title="${SL[r[1]]}">${lab}</button>`;}
 function sum(rs){
  const gs=[...new Set(rs.map(r=>r[0].slice(0,5)))],grp=[...new Set(gs.map(i=>(FALL.find(f=>f.i===i)||{}).g))].filter(Boolean);
  return `${rs.length} ${rs.length===1?"Stelle":"Stellen"} aus ${gs.length} ${gs.length===1?"Gespräch":"Gesprächen"}, ${GR.filter(g=>grp.includes(g)).map(g=>GN[g]).join(", ")}`;}
-function mrow(m){return `<tr><td>${esc(m.m)}${m.p.length>1&&m.p[0]!=="alle"?` <span class="hint">(${m.p.join(", ")})</span>`:""}</td><td>${m.r.length?`<div class="refs">${m.r.map(r=>ref(r)).join("")}</div>`:`<span class="hint">${esc(m.h||"keine Belegstelle")}</span>`}</td></tr>`;}
+function mrow(m){return `<tr><td>${m.id?`<small>Handlungsfeld ${m.hf}, Massnahme ${m.id.split("-")[1]}</small>`:""}${esc(m.m)}${m.p.length>1&&m.p[0]!=="alle"?` <span class="hint">(${m.p.join(", ")})</span>`:""}</td><td>${m.r.length?`<div class="refs">${m.r.map(r=>ref(r)).join("")}</div>`:`<span class="hint">${esc(m.h||"keine Belegstelle")}</span>`}</td></tr>`;}
 function acard(a){
  const st=a.r.filter(r=>!r[3]),ein=a.r.filter(r=>r[3]),ms=MAS.filter(m=>m.p.includes(a.k));
  const ids=[...new Set(a.r.flatMap(r=>r[1]===0?r[2]:[]))];
- return `<article class="as" id="${aid(a.k)}"><div class="hd"><h2>${esc(a.k)}${ZN(a.k)?": "+esc(a.w):""}</h2><button data-al="${esc(a.k)}">Link kopieren</button></div>
- ${ZN(a.k)?"":`<p class="w">${esc(a.w)}</p>`}
- <div class="lab">Begründung</div><p class="b">${esc(a.b)}</p>
+ return `<article class="as" id="${aid(a.k)}"><div class="hd"><h2>${esc(a.t||a.k)}${ZN(a)?": "+esc(a.w):""}</h2><button data-al="${esc(a.k)}">Link kopieren</button></div>
+ ${ZN(a)?"":`<p class="w">${esc(a.w)}</p>`}
+ ${a.x?`<p class="x">${esc(a.x)}</p>`:""}
+ ${a.b?`<div class="lab">${esc(a.bl||"Begründung")}</div><p class="b">${esc(a.b)}</p>`:""}
  <div class="lab">Stützende Belegstellen<small>${sum(st)}</small></div><div class="refs">${st.map(r=>ref(r)).join("")}</div>
  ${ein.length?`<div class="lab">Einschränkende Belegstellen<small>${sum(ein)}</small></div><div class="refs">${ein.map(r=>ref(r,1)).join("")}</div>`:""}
  ${ids.length?`<p style="margin:14px 0 0"><button class="btn" data-ids="${ids.join(",")}" data-st="0" data-lab="Alle ${ids.length} Evidenzeinheiten dieser Aussage" data-all="${ids.length}" aria-expanded="false">Alle ${ids.length} Evidenzeinheiten zeigen</button></p>`:""}
  ${ms.length?`<details><summary>${ms.length} ${ms.length===1?"Massnahme":"Massnahmen"} zu diesem Prinzip</summary><table class="ms">${ms.map(mrow).join("")}</table></details>`:""}</article>`;}
 function ueber(alle){
- const kern=AUS.find(a=>a.k==="Kernbefund"),zs=AUS.filter(a=>ZN(a.k)),ps=AUS.filter(a=>/^P\d+$/.test(a.k));
- const li=(a,nr)=>{const n=a.r.filter(r=>!r[3]).length;return `<li><button type="button" data-j="${aid(a.k)}"><b>${nr}</b><span>${esc(a.w)}</span><small>${n} ${n===1?"Stelle":"Stellen"}</small></button></li>`;};
+ const kern=AUS.find(a=>a.k==="Kernbefund"),zs=AUS.filter(ZN),ps=AUS.filter(a=>a.art==="p"),vz=zs.filter(a=>a.kurz==="V").length;
+ const li=a=>{const n=a.r.filter(r=>!r[3]).length;return `<li><button type="button" data-j="${aid(a.k)}"><b>${esc(a.kurz||a.k)}</b><span>${esc(a.w)}</span><small>${n} ${n===1?"Stelle":"Stellen"}</small></button></li>`;};
  return `<section class="ueb" aria-label="Übersicht">${kern?`<div class="kern"><div class="lab">Kernbefund</div><p>${esc(kern.w)}</p><button type="button" data-j="${aid(kern.k)}">Belegstellen ansehen</button></div>`:""}
- <div class="cols"><div><h3>${zs.length} Zusammenhänge</h3><ol>${zs.map(a=>li(a,a.k.replace("Zusammenhang ","Z"))).join("")}</ol>${alle?`<p class="mehr"><button type="button" class="chip" data-j="a-alle">Übergreifende Elemente des Leitfadens</button></p>`:""}</div>
- <div><h3>${ps.length} Prinzipien</h3><ol>${ps.map(a=>li(a,a.k)).join("")}</ol></div></div></section>`;}
+ <div class="cols"><div><h3>${zs.length-vz} Zusammenhänge${vz?" und eine Voraussetzung":""}</h3><ol>${zs.map(li).join("")}</ol>${alle?`<p class="mehr"><button type="button" class="chip" data-j="a-alle">Übergreifende Elemente des Leitfadens</button></p>`:""}</div>
+ <div><h3>${ps.length} Prinzipien</h3><ol>${ps.map(li).join("")}</ol></div></div></section>`;}
 function aussagen(){
  if(!AUS.length){$("#v-aussagen").innerHTML=`<div class="leer">Zu diesem Datenstand ist keine Zuordnung von Aussagen zu Belegstellen hinterlegt.</div>`;return;}
  const alle=MAS.filter(m=>m.p[0]==="alle");
- $("#v-aussagen").innerHTML=`<p class="hint" style="margin-top:0;max-width:86ch">Der Kernbefund, die fünf Zusammenhänge und die zwölf Prinzipien des Leitfadens im Überblick. Ein Klick auf eine Zeile führt zur Aussage mit Begründung und Belegstellen.</p>
+ $("#v-aussagen").innerHTML=`<p class="hint" style="margin-top:0;max-width:86ch">Der Kernbefund, die Zusammenhänge und die Prinzipien des Leitfadens${D.fassung?" ("+esc(D.fassung)+")":""} im Überblick. Ein Klick auf eine Zeile führt zur Aussage mit ihren Belegstellen.</p>
+ ${D.hinweis?`<p class="note">${esc(D.hinweis)}</p>`:""}
  ${ueber(alle.length)}
  <p class="hint" style="max-width:86ch">Ein Klick auf eine Belegstelle klappt die Evidenzeinheit direkt darunter auf, ein zweiter Klick schliesst sie wieder.</p>
  <div class="leg"><span class="ref s0">ID 01 P0098</span> Evidenzeinheit zu diesem Absatz <span class="ref s1">ID 01 P0097</span> Evidenzeinheit im angrenzenden Absatz <span class="ref s2">ID 05 P0140</span> Absatz ohne aktive Evidenzeinheit <span class="ref s0 ein">ID 01 P0037</span> schränkt die Aussage ein</div>
@@ -334,6 +358,22 @@ function mxInline(td){
  const bind=()=>box.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>copy(location.href.split("#")[0]+"#ids="+x.dataset.l,x));bind();
  box.querySelector("[data-zu]").onclick=()=>{box.remove();td.classList.remove("on");};
  const m=box.querySelector("[data-mehr]");if(m)m.onclick=()=>{box.querySelector("[data-k]").innerHTML=es.map(card).join("");m.parentNode.remove();bind();};}
+const VT={URTEIL:"Urteil",INDIZ:"Indiz",AENDERUNGSWUNSCH:"Änderungswunsch"},VK={VERSTAENDLICHKEIT:"Verständlichkeit",ANWENDBARKEIT:"Anwendbarkeit",NUTZENERWARTUNG:"Nutzenerwartung",VOLLSTAENDIGKEIT:"Vollständigkeit"};
+const VU={T:"teilweise erfüllt",E:"erfüllt",N:"nicht erfüllt"},VX={AUSDRUECKLICH:"ausdrücklich geäussert",AUS_KRITIK_ABGELEITET:"aus Kritik abgeleitet"},VA={AUSWERTBAR:"auswertbar",GETRENNT_BERICHTEN:"getrennt zu berichten"};
+const VL={FORM_DARSTELLUNG:"Form und Darstellung",STANDORTBESTIMMUNG:"Standortbestimmung",HANDLUNGSFELD:"Handlungsfeld",UNKLAR:"unklar",KERNBEFUND:"Kernbefund",GRENZEN:"Grenzen",BEGRIFF_FORMULIERUNG:"Begriff oder Formulierung",PRAEZISIERUNG_BEDINGUNG:"Präzisierung einer Bedingung",ERGAENZUNG:"Ergänzung",EINSCHRAENKUNG_GELTUNGSBEREICH:"Einschränkung des Geltungsbereichs"};
+const lesbar=x=>VL[x]||x||"";
+let VF={typ:[],k:[],f:[]};
+function vcard(d){const dl=[["Urteil",VU[d.u]||d.u],["Befund",d.iw],["Ort im Leitfaden",[lesbar(d.o),d.od].filter(Boolean).join(": ")],["Art der Änderung",lesbar(d.ae)],["Herkunft",VX[d.ex]||""],["Auswertung",VA[d.aw]||d.aw],["Unsicherheit",d.un],["Bezug",(d.bz||[]).join(", ")]].filter(x=>x[1]);
+ return `<article class="vd ${d.typ==="AENDERUNGSWUNSCH"?"w":d.typ==="URTEIL"?"u":""}" id="${d.id}"><div class="hd"><b>${d.id}</b><span class="ty">${VT[d.typ]||d.typ}</span><span>${VK[d.k]||d.k}</span><span>Validierungsgespräch ${d.f}</span>${d.fr?`<span>Frage ${esc(d.fr)}</span>`:""}</div><p>${esc(d.a)}</p><dl>${dl.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></article>`;}
+function validierung(){
+ if(!VAL)return;$("#t-val").hidden=false;
+ const ok=d=>(!VF.typ.length||VF.typ.includes(d.typ))&&(!VF.k.length||VF.k.includes(d.k))&&(!VF.f.length||VF.f.includes(d.f));
+ const r=VAL.d.filter(ok),cnt=(key,v)=>{const k=VF[key];VF[key]=[];const n=VAL.d.filter(ok).filter(d=>d[key]===v).length;VF[key]=k;return n;};
+ const grp=(t,key,items)=>`<div><h3>${t}</h3><div class="chips">${items.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${VF[key].includes(v)}">${l}<small>${cnt(key,v)}</small></button>`).join("")}</div></div>`;
+ $("#v-val").innerHTML=`<p class="hint" style="margin-top:0;max-width:86ch">Kodierte Befunde aus den Validierungsgesprächen zum Leitfaden: Urteile zu den Prüfkriterien, Indizien dazu und Änderungswünsche. Wörtliche Aussagen sind nicht enthalten.</p>
+ <div class="vbar">${grp("Art","typ",Object.keys(VT).map(k=>[k,VT[k]]))}${grp("Kriterium","k",Object.keys(VK).map(k=>[k,VK[k]]))}${grp("Gespräch","f",VAL.faelle.map(f=>[f,f]))}</div>
+ <div class="bar"><b>${r.length} von ${VAL.d.length} Datensätzen</b></div>${r.map(vcard).join("")||`<div class="leer">Kein Datensatz passt zu dieser Auswahl.</div>`}`;
+ $("#v-val").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{tog(VF[b.dataset.k],b.dataset.v);validierung();});}
 function hinweise(){
  $("#hinweise").innerHTML=`<h2>Was eine Evidenzeinheit ist</h2>
  <p>Eine Evidenzeinheit ist eine einzelne ausgewertete Aussage aus einem Erhebungsgespräch. Sie trägt eine Kennung, den Fall, die Fallgruppe, eine Paraphrase der Aussage, die zugeordneten Codes mit ihrer Ausprägung und den Absatz der Kodierfassung, aus dem sie stammt.</p>
@@ -345,13 +385,14 @@ function hinweise(){
  <li><b>Absatz der Kodierfassung.</b> Die Fundstelle, etwa ID-01-P0035 für Absatz 35 im Gespräch ID 01. Die Kodierfassungen liegen beim Autorenteam.</li>
  <li><b>Fall.</b> ET steht für etablierte Unternehmen, EX für Experten, AI für AI-First Firms.</li></ul>
  <h2>Aussagen des Leitfadens und ihre Belegstellen</h2>
- <p>Die Ansicht «Aussagen des Leitfadens» führt den Kernbefund, die fünf Zusammenhänge und die zwölf Prinzipien auf die Stellen in den Gesprächen zurück. Die Zuordnung stammt vom Autorenteam. Die Begründungen sind ein Entwurf des Autorenteams.</p>
+ <p>Die Ansicht «Aussagen des Leitfadens» führt den Kernbefund, die Zusammenhänge und die Prinzipien auf die Stellen in den Gesprächen zurück. ${esc(D.hinweis||"Die Zuordnung stammt vom Autorenteam.")}</p>
  <ul><li><b>Evidenzeinheit zu diesem Absatz.</b> Der zitierte Absatz ist in der Datenbank als Evidenzeinheit kodiert. Der Klick klappt sie unter der Stelle auf.</li>
  <li><b>Evidenzeinheit im angrenzenden Absatz.</b> Der zitierte Absatz selbst trägt keine Einheit, der Absatz davor oder danach schon. Der Klick zeigt diese benachbarte Einheit.</li>
  <li><b>Absatz ohne aktive Evidenzeinheit.</b> Die Stelle ist in der Arbeit zitiert, in diesem Datenstand aber nicht als aktive Einheit geführt. Sie lässt sich nur in der Kodierfassung nachlesen.</li>
  <li><b>Einschränkende Belegstelle.</b> Eine Stelle, die der Aussage widerspricht oder ihre Reichweite begrenzt.</li></ul>
  <p>Die Zahl der Gespräche je Aussage zählt die hier aufgeführten Belegstellen aus. Sie ist kein Mass für das Gewicht eines Befunds.</p>
  ${Object.keys(KB).length?`<h2>Kodierbuch</h2><div class="scroll"><table class="kb"><thead><tr><th>Code</th><th>Name</th><th>Bereich</th><th>Definition</th><th>Ausprägungen</th></tr></thead><tbody>${CODES.map(c=>KB[c]?`<tr><td>${c}</td><td>${esc(KB[c].n)}</td><td>${esc(KB[c].b)}</td><td>${esc(KB[c].d)}</td><td>${esc(KB[c].a)}</td></tr>`:"").join("")}</tbody></table></div>`:""}
+ ${VAL?`<h2>Validierung</h2><p>Die Ansicht «Validierung» zeigt ${VAL.d.length} kodierte Befunde aus ${VAL.faelle.length} Validierungsgesprächen zum Leitfaden (Datenstand ${esc(VAL.stand)}). Ein Urteil hält fest, ob ein Prüfkriterium aus Sicht der befragten Person erfüllt ist. Ein Indiz ist eine Beobachtung, die ein Urteil stützt oder einschränkt. Ein Änderungswunsch ist ausdrücklich geäussert oder aus Kritik abgeleitet. Befunde mit dem Vermerk «getrennt zu berichten» gehen nicht in die gemeinsame Auswertung ein. Wörtliche Aussagen und das Datum der Gespräche sind nicht enthalten, weil sie für eine Veröffentlichung nicht freigegeben sind.</p>`:""}
  <h2>Grenzen der Daten</h2><ul>${D.grenzen.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>
  <h2>Datenstand</h2><p>${esc(D.stand)}. ${E.length} Evidenzeinheiten aus ${FALL.length} Gesprächen, ${CODES.length} Codes, ${E.reduce((s,e)=>s+e.c.length,0)} Zuordnungen.</p>
  <h2>Auf eine Auswahl verweisen</h2><p>Jede Auswahl hat eine eigene Adresse. «Link zur Auswahl kopieren» legt sie in die Zwischenablage, «Link kopieren» an einer Einheit verweist auf diese eine Einheit. So lässt sich aus der Arbeit oder aus dem Leitfaden auf die Belege einer Aussage verweisen.</p>`;}
@@ -365,7 +406,7 @@ $("#back").onclick=()=>{const id=FROMID;FROM="";F={q:"",g:[],f:[],c:[],ff:[],x:f
 $("#perma").onclick=()=>copy(location.href,$("#perma"));
 $("#mehr").onclick=()=>{LIM+=60;draw();};
 addEventListener("hashchange",()=>{readHash();LIM=40;start();draw();});
-readHash();aussagen();matrix();hinweise();start();draw();
+readHash();aussagen();matrix();validierung();hinweise();start();draw();
 </script>
 </body>
 </html>
