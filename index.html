@@ -413,8 +413,52 @@ header.top{background:var(--deep);border-bottom:1px solid rgba(255,255,255,.14)}
 nav.main a{color:#fff;font-size:1rem;letter-spacing:.04em}
 nav.main a:hover{color:#d9f2e6}
 nav.main a.on{color:#fff;border-bottom-color:var(--yellow)}
-/* Smartphone: alle Abschnitte erreichbar machen. Der aktive Punkt rückt in die Mitte, der Rand zeigt, dass die Leiste weiterläuft. */
-@media (max-width:640px){nav.main a{font-size:.86rem;letter-spacing:0;padding:0 9px}nav.main{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:28px}}
+/* Navigation: Ziffer und Stand gehören zu den drei Schritten, auf breiten Bildschirmen in einer Zeile */
+nav.main a b{font-weight:inherit;margin-right:.4em}
+nav.main a i,nav.main a .sm{display:none}
+#naechste{display:none}
+/* Smartphone (bis 640px): Wegweiser am unteren Rand in Daumenreichweite, Fortschritt der Standortbestimmung bleibt sichtbar,
+   Antworten und Schaltflächen mit mindestens 48px Höhe. */
+@media (max-width:640px){
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-top:56px}
+  header.top .wrap{height:48px}
+  .brand{display:block;font-size:1rem}
+  nav.main{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--deep);border-top:1px solid rgba(255,255,255,.2);overflow:visible;align-self:auto}
+  nav.main a{flex-direction:column;justify-content:center;gap:1px;min-height:60px;padding:6px 2px 5px;margin:0;font-size:.72rem;letter-spacing:.01em;line-height:1.15;text-align:center;white-space:normal;border-bottom:0;border-top:3px solid transparent}
+  nav.main a.on{border-top-color:var(--yellow);border-bottom-color:transparent;background:rgba(255,255,255,.1)}
+  nav.main a.nm,nav.main a .lg{display:none}
+  nav.main a .sm{display:inline}
+  nav.main a b{margin:0;font-size:1.05rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+  nav.main a i{display:block;font-style:normal;font-size:.66rem;color:var(--yellow);font-variant-numeric:tabular-nums;min-height:.8rem}
+  nav.main a:not(:has(b))::before{content:"";display:block;height:1.16rem}
+  /* Standortbestimmung */
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .tabs button{padding:13px 4px;font-size:.84rem;min-height:48px}
+  #v-fragen .sb-top{position:sticky;top:48px;z-index:20;background:var(--paper);margin:0 -4px 14px;padding:8px 4px;border-bottom:1px solid var(--line);gap:8px 10px}
+  #v-fragen .sb-top label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #v-fragen .sb-top select{min-height:44px;flex:1 1 120px;min-width:0}
+  #v-fragen .sb-top .meter{flex:1 1 40%;order:3;min-width:0}
+  #v-fragen #naechste{display:inline-flex;flex:0 0 auto;order:2;min-height:44px;padding:10px 12px;letter-spacing:.04em}
+  #v-fragen .sb-top select{order:1}
+  #v-fragen .sb-top #stand{order:4;flex:0 0 auto}
+  .q{padding:16px 14px}
+  .opt span{min-height:48px;align-items:center;padding:12px 14px}
+  .opt.wn{justify-self:stretch}
+  .opt.wn span{min-height:44px;padding:10px 14px}
+  .bel{min-height:44px;gap:12px}
+  .bel input{width:22px;height:22px;flex:0 0 22px}
+  #v-fragen .btn,#v-vergleich .btn,.cta-btns .btn{flex:1 1 100%;justify-content:center;min-height:48px}
+  /* Rangfolge: Rang und Titel in der ersten Zeile, Antworten und Stufe darunter */
+  .prow,.prio.compact .prow{grid-template-columns:34px minmax(0,1fr);gap:6px 12px;padding:12px 14px}
+  .prow .rk,.prio.compact .rk{grid-column:1;grid-row:1/4;font-size:1.5rem}
+  .prow .tt{grid-column:2;grid-row:1}
+  .prow .ans{grid-column:2;grid-row:2}
+  .prow .lvl{grid-column:2;grid-row:3;justify-self:start}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:var(--radius) var(--radius) 0 0;max-height:86vh}
+  dialog .db{overflow-y:auto;max-height:calc(86vh - 120px)}
+  dialog .db .row .btn{flex:1 1 auto;justify-content:center;min-height:48px}
+}
 .progress{background:var(--yellow)}
 .hero{position:relative;background:var(--deep);margin-bottom:48px}
 .hero::before{content:"";position:absolute;top:0;bottom:-48px;left:max(24%,calc(50% - 300px));right:max(0px,calc(50% - 720px));background:var(--panel)}
@@ -590,13 +634,13 @@ dialog .dh{background:var(--panel)}
   <div class="wrap">
     <a class="brand" href="#start" aria-label="Zum Anfang">Reaktionsfähigkeit</a>
     <nav class="main" aria-label="Abschnitte">
-      <a href="#kern">Kernbefund</a>
-      <a href="#weg">Vorgehen</a>
-      <a href="#standort">1 Standort</a>
-      <a href="#tage">2 Roadmap</a>
-      <a href="#felder">3 Handlungsfelder</a>
-      <a href="#evidenz">Evidenz</a>
-      <a href="#grenzen">Grenzen</a>
+      <a href="#kern"><span>Kernbefund</span></a>
+      <a href="#weg" class="nm"><span>Vorgehen</span></a>
+      <a href="#standort"><b>1</b><span>Standort</span><i id="nv-st"></i></a>
+      <a href="#tage"><b>2</b><span>Roadmap</span></a>
+      <a href="#felder"><b>3</b><span class="lg">Handlungsfelder</span><span class="sm">Felder</span></a>
+      <a href="#evidenz"><span>Evidenz</span></a>
+      <a href="#grenzen" class="nm"><span>Grenzen</span></a>
     </nav>
   </div>
   <div class="progress" id="prog"></div>
@@ -720,6 +764,7 @@ dialog .dh{background:var(--panel)}
         </select>
         <div class="meter" aria-hidden="true"><span id="meter"></span></div>
         <span class="hint" id="stand"></span>
+        <button type="button" class="btn small primary" id="naechste"></button>
       </div>
       <p class="basis" id="stufhin" hidden>Sie beurteilen das Unternehmen aus Ihrer Sicht. Wo Sie etwas anders sehen als die Geschäftsleitung oder es nicht wissen, ist das ein Befund für die Sitzung. Massgeblich für Startfeld und Roadmap ist der gemeinsame Stand aus dem Stufenvergleich.</p>
       <div id="fragen"></div>
@@ -1177,7 +1222,7 @@ function renderFragen(){
  $("#stufe").value=S.stufe;$("#stufhin").hidden=S.stufe==="GL";belst();stand();
 }
 function belst(){Q.forEach(q=>{const e=document.getElementById("bs-"+q.id);if(e){e.style.color=S.ans[q.id]==="W"?"var(--muted)":"";e.style.marginLeft=S.ans[q.id]==="W"?"0":"";}if(e)e.textContent=S.ans[q.id]==="W"?"Zählt wie A und erscheint im Stufenvergleich als «weiss es nicht».":nb(q.id)?`Ohne Beleg als ${EA[q.id]} gewertet.`:"";});}
-function stand(){const n=Q.filter(q=>S.ans[q.id]).length;$("#stand").textContent=`${n} von ${Q.length} beantwortet`;$("#meter").style.width=(100*n/Q.length)+"%";}
+function stand(){const n=Q.filter(q=>S.ans[q.id]).length;$("#stand").textContent=`${n} von ${Q.length} beantwortet`;$("#meter").style.width=(100*n/Q.length)+"%";const nv=document.getElementById("nv-st");if(nv)nv.textContent=n?n+"/"+Q.length:"";const nx=$("#naechste");if(nx){nx.textContent=n<Q.length?"Nächste offene Frage":"Auswerten";}}
 function code(stufe,a,b=S.bel){return "RF2-"+stufe+"-"+Q.map(q=>{const x=a[q.id];return !x?"-":x==="W"?"?":x!=="A"&&!b[q.id]?x.toLowerCase():x;}).join("");}
 // Kleinbuchstabe = Antwort ohne Beleg, Fragezeichen = «Weiss ich nicht». Codes der früheren Fassung (nur Grossbuchstaben) gelten als belegt.
 function parse(c){const m=c.trim().match(/^rf2-(gl|f2|f3)-([abc?-]{11})$/i);if(!m)return null;const a={},b={};Q.forEach((q,i)=>{const ch=m[2][i];if(ch==="?")a[q.id]="W";else if(ch!=="-"){a[q.id]=ch.toUpperCase();if(ch===ch.toUpperCase())b[q.id]=true;}});return{stufe:m[1].toUpperCase(),a,b,e:effOf(a,b)};}
@@ -1367,6 +1412,7 @@ addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style
 load();
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 $("#zumErgebnis").onclick=()=>{show("ergebnis");$("#standort").scrollIntoView();};
+$("#naechste").onclick=()=>{const q=Q.find(q=>!S.ans[q.id]);if(!q){$("#zumErgebnis").click();return;}const f=document.querySelector(`#fragen input[name="${q.id}"]`).closest(".q");const y=f.getBoundingClientRect().top+window.scrollY-($("#v-fragen .sb-top").offsetHeight+60);window.scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
 $("#leeren").onclick=()=>{if(confirm("Alle Antworten löschen?")){S.ans={};S.bel={};calcEA();save();renderFragen();update();renderHF();}};
 $("#stufe").onchange=e=>{S.stufe=e.target.value;$("#stufhin").hidden=S.stufe==="GL";save();};
 $("#vergleichen").onclick=vergleich;
