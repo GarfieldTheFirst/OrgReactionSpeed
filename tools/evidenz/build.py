@@ -11,9 +11,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--db', required=True, help='Evidenzdatenbank.json')
 ap.add_argument('--vorlage', required=True, help='template.html')
 ap.add_argument('--aus', required=True, help='Ausgabe: Evidenz-Browser als HTML')
-ap.add_argument('--zulieferung', help='Ordner mit den CSV 1 bis 5 des Autorenteams (Zuordnung zu Fassung 14)')
+ap.add_argument('--kodierbuch', help='Kodierbuch als CSV (Kürzel, Name, Bereich, Definition, Ausprägungen)')
 ap.add_argument('--leitfaden', help='leitfaden.json, erzeugt mit leitfaden.js aus index.html')
-ap.add_argument('--ueberleitung', help='ueberleitung_lf15.json')
+ap.add_argument('--rueckfuehrung', help='rueckfuehrung_lf15.json: Massnahmen mit Prinzip, Fragen und Belegen (Anhang E der Arbeit)')
 ap.add_argument('--validierung', help='Validierungsevidenz als JSON')
 ap.add_argument('--belege', help='Ausgabe: belege.js für die Belegansicht des Leitfadens')
 A = ap.parse_args()
@@ -38,116 +38,45 @@ for e in sorted(E, key=lambda e: (fidx[e['fall_id']], e['evidenz_id'])):
     })
 byid = {r['id']: r for r in rows}
 
-# ---------- Zulieferung des Autorenteams und Überleitung auf die Fassung des Leitfadens
+# ---------- Aussagen und Massnahmen der Schlussfassung mit ihren Belegen
 aus, mas, kb, names, hinweis_zuordnung, fassung = [], [], {}, {}, '', ''
-if A.zulieferung:
-    def rd(n):
-        return list(csv.DictReader(open(glob.glob(os.path.join(A.zulieferung, '*%d_*.csv' % n))[0], encoding='utf-8-sig')))
-    ZA, ZB, ZC, ZM, ZP = (rd(i) for i in range(1, 6))
-    units = collections.defaultdict(list)
-    for r in rows:
-        for a in r['a']:
-            units[a].append(r['id'])
-    cover = json.dumps(j['fallabdeckung'], ensure_ascii=False)
-    def norm(x):
-        m = re.match(r'ID (\d{2}) P(\d{4})$', x.strip()); assert m, x
-        return 'ID-%s-P%s' % m.groups()
-    SN = {'Evidenzeinheit': 0, 'Nachbarabsatz hat Evidenzeinheit': 1, 'nur Indikator oder Abdeckung': 2, 'nicht in der Datenbank': 3}
-    geliefert = {norm(r['Belegstelle']): SN[r['Status in Evidenzdatenbank L002']] for r in ZP}
-    def nachbarn(k, w):
-        i, n = k[:5], int(k[-4:])
-        return sorted({u for o in range(-w, w + 1) if o for u in units.get('%s-P%04d' % (i, n + o), [])})
-    def status(k):
-        """0 Evidenzeinheit, 1 Nachbarabsatz, 2 ohne aktive Evidenzeinheit, 3 nicht in der Datenbank. Massgeblich ist die Prüfung des Autorenteams, wo sie vorliegt."""
-        if k in units: return 0, units[k]
-        st = geliefert.get(k)
-        if st is None:
-            st = 1 if nachbarn(k, 1) else (2 if k in cover else 3)
-        if st == 1:
-            nb = nachbarn(k, 1) or nachbarn(k, 2)
-            assert nb, k
-            return 1, nb
-        return st, []
-    abw = [k for k, st in geliefert.items() if (st == 0) != (k in units)]
-    print('Status laut Zulieferung gegen diesen Datenstand: Abweichungen', len(abw), abw[:8])
-    def refs(stellen, rolle=0):
-        out, seen = [], set()
-        for k in stellen:
-            if k in seen: continue
-            seen.add(k); st, ids = status(k)
-            out.append([k, st, ids, rolle])
-        return sorted(out, key=lambda x: x[0])
-    split = lambda cell: [norm(y) for y in cell.split(';') if y.strip()]
-    alt = collections.defaultdict(lambda: {0: [], 1: []})          # Aussagen der Fassung 14
-    for r in ZA:
-        alt[r['Aussage']][{'stützt': 0, 'schränkt ein': 1}[r['Rolle']]] += split(r['Belegstellen'])
-    altbeg = {r['Aussage']: r for r in ZB}
-    altm = {r['Massnahme']: split(r['Belegstellen']) for r in ZM}
-    def am(prefix):
-        hit = [k for k in altm if k.startswith(prefix)]
-        assert len(hit) == 1, (prefix, hit)
-        return altm[hit[0]]
+if A.kodierbuch:
+    ZC = list(csv.DictReader(open(A.kodierbuch, encoding='utf-8-sig')))
     kb = {r['Kürzel']: {'n': r['Name'], 'b': r['Bereich'], 'd': r['Definition'], 'a': r['Ausprägungen']} for r in ZC}
     assert set(kb) == set(codes), set(kb) ^ set(codes)
     names = {k: v['n'] for k, v in kb.items()}
-
-    if A.leitfaden and A.ueberleitung:
-        L = json.load(open(A.leitfaden, encoding='utf-8')); U = json.load(open(A.ueberleitung, encoding='utf-8'))
-        fassung = L.get('fassung', '')
-        hinweis_zuordnung = ('Die Zuordnung der Belegstellen stammt aus der Zulieferung des Autorenteams zu Fassung 14 und ist nach dem Inhalt der Massnahmen '
-                             'auf die Schlussfassung übergeleitet. Der Leitfaden nennt je Prinzip und Zusammenhang die Zahl der Gespräche nach der weiten Zählung der Arbeit. '
-                             'Diese Zahl ist höher als die Zahl der hier einzeln aufgeführten Gespräche.')
-        # Massnahmen der Schlussfassung
-        pm = collections.defaultdict(list)
-        for hf, f in sorted(L['HF'].items(), key=lambda x: int(x[0])):
-            for n, text in enumerate(f['m'], 1):
-                key = '%s-%d' % (hf, n)
-                p = U['prinzip_der_massnahme'].get(key) or ('P%d' % f['p'][0] if len(f['p']) == 1 else None)
-                assert p, key
-                st = [s for pre in U['massnahmen'].get(key, []) for s in am(pre)]
-                r = refs(st)
-                mas.append({'id': key, 'm': text, 'p': [p], 'hf': int(hf), 'r': r, 'h': '' if r else 'keine Belegstelle zugeordnet'})
-                pm[p] += st
-        for p, pres in U['prinzip_ohne_massnahme'].items():
-            for pre in pres: pm[p] += am(pre)
-        for pre in U['nicht_uebergeleitet']: am(pre)
-        benutzt = {pre for v in list(U['massnahmen'].values()) + list(U['prinzip_ohne_massnahme'].values()) for pre in v} | set(U['nicht_uebergeleitet'])
-        offen = [k for k, v in altm.items() if v and not any(k.startswith(b) for b in benutzt)]
-        assert not offen, offen
-        # Aussagen der Schlussfassung
-        aus.append({'k': 'Kernbefund', 't': 'Kernbefund', 'w': L['kern'], 'b': altbeg['Kernbefund']['Begründung'], 'bl': 'Begründung',
-                    'r': refs(alt['Kernbefund'][0]) + refs(alt['Kernbefund'][1], 1)})
-        for z in L['ZUS']:
-            k = 'Zusammenhang %d' % z['n']; u = U['aussagen'][k]
-            if 'wie' in u:
-                st, ein = pm[u['wie']], []
-            else:
-                st = [s for a in u['alt'] for s in alt[a][0]]; ein = [s for a in u['alt'] for s in alt[a][1]]
-            aus.append({'k': k, 't': ('Voraussetzung' if z.get('v') else k), 'kurz': ('V' if z.get('v') else 'Z%d' % z['n']), 'art': 'z',
-                        'w': z['t'], 'x': z['a'], 'r': refs(st) + refs([s for s in ein if s not in st], 1)})
-        for n, text in enumerate(L['P'], 1):
-            k = 'P%d' % n; titel, _, rest = text.partition('. ')
-            ein = [s for a in U['aussagen'][k]['einschraenkend_aus'] for s in alt[a][1]]
-            aus.append({'k': k, 't': k, 'kurz': k, 'art': 'p', 'w': titel + '.', 'x': rest, 'b': L['EV'][str(n)]['k'], 'bl': 'Befund aus den Gesprächen',
-                        'r': refs([s for s in pm[k] if s not in ein]) + refs(ein, 1)})
-    else:
-        # Fassung 14, unverändert nach der Zulieferung
-        for r in ZA:
-            k = r['Aussage']; rolle = {'stützt': 0, 'schränkt ein': 1}[r['Rolle']]
-            cur = next((a for a in aus if a['k'] == k), None)
-            if not cur:
-                z = k.startswith('Zusammenhang')
-                cur = {'k': k, 't': k, 'kurz': k.replace('Zusammenhang ', 'Z'), 'art': 'z' if z else ('p' if k.startswith('P') else ''),
-                       'w': altbeg[k]['Wortlaut'], 'b': altbeg[k]['Begründung'], 'bl': 'Begründung', 'r': []}
-                aus.append(cur)
-            cur['r'] += refs(split(r['Belegstellen']), rolle)
-        for r in ZM:
-            mas.append({'id': '', 'm': r['Massnahme'], 'p': [x.strip() for x in r['Prinzip'].split(',')], 'r': refs(split(r['Belegstellen'])), 'h': r['Hinweis']})
-    allr = [x for a in aus for x in a['r']] + [x for m in mas for x in m['r']]
-    print(len(aus), 'Aussagen,', len(mas), 'Massnahmen (davon', sum(1 for m in mas if not m['r']), 'ohne Belegstelle),', len(allr), 'Verweise; Status', dict(collections.Counter(x[1] for x in allr)))
-    for a in aus:
-        st = [x for x in a['r'] if not x[3]]
-        print('  %-15s %2d Stellen, %2d mit Einheit, %2d Gespräche, %d einschränkend' % (a['k'], len(st), sum(1 for x in st if x[1] == 0), len({x[0][:5] for x in st}), len(a['r']) - len(st)))
+if A.leitfaden and A.rueckfuehrung:
+    L = json.load(open(A.leitfaden, encoding='utf-8')); R = json.load(open(A.rueckfuehrung, encoding='utf-8'))
+    fassung = 'Schlussfassung LF15'
+    hinweis_zuordnung = ('Die Belege je Massnahme stammen aus der Rückführungstabelle der Arbeit (Anhang E). Je Prinzip stehen die Belege seiner Massnahmen. '
+                         'Die Zahl der Gespräche je Zusammenhang und Prinzip stammt aus der Auszählung der Evidenzstärke in der Arbeit. '
+                         'Die Listen der Einheiten zu dieser Auszählung sind hier noch nicht hinterlegt, deshalb führt der Kernbefund und führen die Zusammenhänge keine einzelnen Belege.')
+    def refs(ids):
+        out = []
+        for i in ids:
+            assert i in byid, i
+            if not any(x[2] == [i] for x in out): out.append(['%s %s' % (byid[i]['f'], i), 0, [i], 0])
+        return sorted(out, key=lambda x: (fidx[byid[x[2][0]]['f']], x[2][0]))
+    rm = {m['id']: m for m in R}
+    pm = collections.defaultdict(list)
+    for hf, f in sorted(L['HF'].items(), key=lambda x: int(x[0])):
+        for n, text in enumerate(f['m'], 1):
+            m = rm.pop('%s-%d' % (hf, n))
+            assert int(m['prinzip'][1:]) in f['p'], m
+            mas.append({'id': m['id'], 't': m['titel'], 'm': text, 'p': [m['prinzip']], 'hf': int(hf), 'fr': m['fragen'], 'r': refs(m['belege']), 'h': ''})
+            pm[m['prinzip']] += m['belege']
+    assert not rm, rm
+    offen = 'Die Liste der Einheiten aus der Auszählung der Evidenzstärke ist noch nicht hinterlegt.'
+    aus.append({'k': 'Kernbefund', 't': 'Kernbefund', 'w': L['kern'], 'r': [], 'offen': offen})
+    for z in L['ZUS']:
+        aus.append({'k': 'Zusammenhang %d' % z['n'], 't': ('Voraussetzung' if z.get('v') else 'Zusammenhang %d' % z['n']), 'kurz': ('V' if z.get('v') else 'Z%d' % z['n']), 'art': 'z',
+                    'w': z['t'], 'x': z['a'], 'z': 'Gespräche: %d weit, %d streng' % (z['g'], z['gs']), 'r': [], 'offen': offen})
+    for n, text in enumerate(L['P'], 1):
+        k = 'P%d' % n; titel, _, rest = text.partition('. ')
+        aus.append({'k': k, 't': k, 'kurz': k, 'art': 'p', 'w': titel + '.', 'x': rest, 'b': L['EV'][str(n)]['k'], 'bl': 'Befund aus den Gesprächen',
+                    'z': 'Gespräche: %d weit' % L['EV'][str(n)]['g'], 'rl': 'Belege der Massnahmen dieses Prinzips', 'r': refs(pm[k])})
+    allr = [x for m in mas for x in m['r']]
+    print(len(aus), 'Aussagen,', len(mas), 'Massnahmen (davon', sum(1 for m in mas if not m['r']), 'ohne Beleg),', len(allr), 'Verweise auf', len({x[2][0] for x in allr}), 'Einheiten aus', len({byid[x[2][0]]['i'] for x in allr}), 'Gesprächen')
 
 # ---------- Validierungsevidenz: nur kodierte Befunde, keine wörtlichen Belege, keine Gesprächsdaten
 val = None
@@ -203,11 +132,12 @@ if A.belege and aus:
         return [{'f': r['f'], 'g': GNAME[r['g']], 't': r['p']} for r in out]
     bel = {}
     for a in aus:
+        if not a['r']: continue
         st = [x for x in a['r'] if not x[3]]; ein = [x for x in a['r'] if x[3]]
-        ids = sorted({x[0][:5] for x in st})
+        ids = sorted({byid[u]['i'] for x in st for u in x[2]})
         bel[a['k']] = {'w': a['w'], 'b': a.get('b') or a.get('x') or '', 'n': len(st), 'i': len(ids), 'u': sum(1 for x in st if x[1] == 0),
                        'gr': [GNAME[g] for g in ('Etabliert', 'Experte', 'AI-First') if g in {igr[i] for i in ids}],
-                       'e': len(ein), 'p': pick(st, 3), 'x': pick(ein, 1)}
+                       'e': len(ein), 'p': pick(st, 3), 'x': pick(ein, 1), 'h': a.get('rl', ''), 'z': a.get('z', '')}
     js = 'window.RF_BELEGE=' + json.dumps({'stand': data['stand'], 'fassung': fassung, 'aus': bel}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
     open(A.belege, 'w', encoding='utf-8').write(js)
     print('Belegansicht:', len(bel), 'Aussagen,', sum(len(v['p']) + len(v['x']) for v in bel.values()), 'Paraphrasen,', len(js), 'Zeichen; ohne Paraphrase:', [k for k, v in bel.items() if not v['p']])

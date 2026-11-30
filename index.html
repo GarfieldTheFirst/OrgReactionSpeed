@@ -932,7 +932,7 @@ dialog .dh{background:var(--panel)}
 
 <div id="druck" aria-hidden="true"></div>
 
-<div id="belbar" hidden>Belegansicht des Autorenteams. Die Belegzeichen neben den Aussagen öffnen die Belegstellen. Die Zuordnung ist aus Fassung 14 übergeleitet. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
+<div id="belbar" hidden>Belegansicht des Autorenteams. Die Belegzeichen neben den Prinzipien öffnen die Belege ihrer Massnahmen. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
 
 <dialog id="dlg">
   <div class="dh"><div class="mono" id="dlg-n"></div><h3 id="dlg-t" style="margin:6px 0 0"></h3></div>
@@ -1045,10 +1045,10 @@ const GRP=n=>n===3?"alle drei Gruppen":n===1?"eine Gruppe":"zwei Gruppen";
 const litK=a=>a.map(x=>LIT[x].k).join("; ");
 /* ---------- Belegansicht: nur mit ?belege in der Adresse. Die Daten liegen in evidenz/belege.js und werden sonst nicht geladen. ---------- */
 let BEL=null;
-const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
+const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Beleg":"Belege"}</button>`:"";
 function openBeleg(k){const a=BEL.aus[k],d=$("#dlg"),q=(x,c)=>`<p class="bq${c?" ein":""}"><small>${esc(x.f)} · ${esc(x.g)}</small>${esc(x.t)}</p>`;
  $("#dlg-n").textContent="Belege · "+(k==="Zusammenhang 5"?"Voraussetzung":k);$("#dlg-t").textContent=a.w;
- $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.n} stützende ${a.n===1?"Belegstelle":"Belegstellen"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}. Davon ${a.u} mit eigener Evidenzeinheit.</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
+ $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.h?esc(a.h)+": ":""}${a.n} ${a.n===1?"Beleg":"Belege"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}.${a.z?" In der Auszählung der Arbeit "+esc(a.z.replace("Gespräche: ",""))+".":""}</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
  $("#dlg-r").innerHTML=`<a class="btn small primary" href="evidenz/index.html#a=${encodeURIComponent(k)}" target="_blank" rel="noopener">Alle Belege ansehen</a><button class="btn small">Schliessen</button>`;
  $("#dlg-r").querySelector("button").onclick=()=>d.close();
  if(d.showModal&&!d.open)d.showModal();}

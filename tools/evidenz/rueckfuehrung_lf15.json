@@ -1,0 +1,325 @@
+[
+ {
+  "id": "1-1",
+  "titel": "Die Geschäftsleitung nutzt selbst Agenten",
+  "prinzip": "P1",
+  "fragen": [
+   "F1"
+  ],
+  "belege": [
+   "EDB-000179",
+   "EDB-000127"
+  ]
+ },
+ {
+  "id": "1-2",
+  "titel": "Geschützte Weiterbildung der Geschäftsleitung",
+  "prinzip": "P1",
+  "fragen": [
+   "F1"
+  ],
+  "belege": [
+   "EDB-000078",
+   "EDB-000137"
+  ]
+ },
+ {
+  "id": "1-3",
+  "titel": "Ergebnisverantwortung mit Budget bei einem Mitglied der Geschäftsleitung",
+  "prinzip": "P1",
+  "fragen": [
+   "F2"
+  ],
+  "belege": [
+   "EDB-000118",
+   "EDB-000120",
+   "EDB-000127",
+   "EDB-000382"
+  ]
+ },
+ {
+  "id": "2-1",
+  "titel": "Kundensignale wöchentlich bündeln",
+  "prinzip": "P8",
+  "fragen": [
+   "F4"
+  ],
+  "belege": [
+   "EDB-000220",
+   "EDB-000276",
+   "EDB-000405"
+  ]
+ },
+ {
+  "id": "2-2",
+  "titel": "Kundenwissen ins System",
+  "prinzip": "P8",
+  "fragen": [
+   "F4"
+  ],
+  "belege": [
+   "EDB-000271",
+   "EDB-000402"
+  ]
+ },
+ {
+  "id": "2-3",
+  "titel": "Probleme erheben statt Wünsche an KI",
+  "prinzip": "P8",
+  "fragen": [
+   "F6"
+  ],
+  "belege": [
+   "EDB-000303"
+  ]
+ },
+ {
+  "id": "2-4",
+  "titel": "Aufzeichnung von Kundengesprächen vorab vereinbaren",
+  "prinzip": "P8",
+  "fragen": [
+   "F6"
+  ],
+  "belege": [
+   "EDB-000280",
+   "EDB-000283",
+   "EDB-000307"
+  ]
+ },
+ {
+  "id": "3-1",
+  "titel": "Governance-Prüfung zu Beginn",
+  "prinzip": "P2",
+  "fragen": [
+   "F8"
+  ],
+  "belege": [
+   "EDB-000090",
+   "EDB-000091"
+  ]
+ },
+ {
+  "id": "3-2",
+  "titel": "Wenige benannte Freigabeinstanzen",
+  "prinzip": "P2",
+  "fragen": [
+   "F7"
+  ],
+  "belege": [
+   "EDB-000338",
+   "EDB-000219",
+   "EDB-000410"
+  ]
+ },
+ {
+  "id": "3-3",
+  "titel": "Kleine Vorhaben mit Stoppentscheid",
+  "prinzip": "P4",
+  "fragen": [
+   "F12"
+  ],
+  "belege": [
+   "EDB-000061",
+   "EDB-000077",
+   "EDB-000257",
+   "EDB-000207"
+  ]
+ },
+ {
+  "id": "3-4",
+  "titel": "Erprobungsteam mit Testumgebung",
+  "prinzip": "P4",
+  "fragen": [
+   "F12"
+  ],
+  "belege": [
+   "EDB-000110",
+   "EDB-000259"
+  ]
+ },
+ {
+  "id": "3-5",
+  "titel": "Geklärtes geht an die Linie",
+  "prinzip": "P4",
+  "fragen": [
+   "F12"
+  ],
+  "belege": [
+   "EDB-000093"
+  ]
+ },
+ {
+  "id": "3-6",
+  "titel": "Durchlaufzeit und Wartezeit messen",
+  "prinzip": "P2",
+  "fragen": [
+   "F8",
+   "F10"
+  ],
+  "belege": [
+   "EDB-000147",
+   "EDB-000031",
+   "EDB-000256"
+  ]
+ },
+ {
+  "id": "4-1",
+  "titel": "Datenverantwortung am Prozess",
+  "prinzip": "P3",
+  "fragen": [
+   "F11"
+  ],
+  "belege": [
+   "EDB-000046",
+   "EDB-000386"
+  ]
+ },
+ {
+  "id": "4-2",
+  "titel": "Schnittstellen einmal bauen und wiederverwenden",
+  "prinzip": "P3",
+  "fragen": [
+   "F11"
+  ],
+  "belege": [
+   "EDB-000036",
+   "EDB-000037"
+  ]
+ },
+ {
+  "id": "4-3",
+  "titel": "Schutzklassen für Daten",
+  "prinzip": "P3",
+  "fragen": [
+   "F11"
+  ],
+  "belege": [
+   "EDB-000091"
+  ]
+ },
+ {
+  "id": "4-4",
+  "titel": "Regeln und Identitäten für Agenten",
+  "prinzip": "P3",
+  "fragen": [
+   "F11"
+  ],
+  "belege": [
+   "EDB-000157",
+   "EDB-000189",
+   "EDB-000098"
+  ]
+ },
+ {
+  "id": "4-5",
+  "titel": "Wenige Plattformen",
+  "prinzip": "P3",
+  "fragen": [
+   "F11"
+  ],
+  "belege": [
+   "EDB-000368",
+   "EDB-000387"
+  ]
+ },
+ {
+  "id": "5-1",
+  "titel": "Autonomie nach Schadenspotenzial",
+  "prinzip": "P5",
+  "fragen": [
+   "F13"
+  ],
+  "belege": [
+   "EDB-000318",
+   "EDB-000258",
+   "EDB-000382"
+  ]
+ },
+ {
+  "id": "5-2",
+  "titel": "Keine Zusagen durch Agenten",
+  "prinzip": "P5",
+  "fragen": [
+   "F13"
+  ],
+  "belege": [
+   "EDB-000199",
+   "EDB-000202"
+  ]
+ },
+ {
+  "id": "5-3",
+  "titel": "Dashboards, Alerts und Protokolle",
+  "prinzip": "P5",
+  "fragen": [
+   "F13"
+  ],
+  "belege": [
+   "EDB-000201",
+   "EDB-000273"
+  ]
+ },
+ {
+  "id": "5-4",
+  "titel": "Aufgaben ohne Agent beherrschen",
+  "prinzip": "P5",
+  "fragen": [
+   "F13"
+  ],
+  "belege": [
+   "EDB-000134",
+   "EDB-000114"
+  ]
+ },
+ {
+  "id": "5-5",
+  "titel": "Nach Fehlern die Regeln ändern",
+  "prinzip": "P5",
+  "fragen": [
+   "F13"
+  ],
+  "belege": [
+   "EDB-000201",
+   "EDB-000295",
+   "EDB-000090"
+  ]
+ },
+ {
+  "id": "6-1",
+  "titel": "Schulung für alle Mitarbeitenden",
+  "prinzip": "P6",
+  "fragen": [
+   "F14"
+  ],
+  "belege": [
+   "EDB-000208",
+   "EDB-000310"
+  ]
+ },
+ {
+  "id": "6-2",
+  "titel": "Champions in den Bereichen",
+  "prinzip": "P6",
+  "fragen": [
+   "F14"
+  ],
+  "belege": [
+   "EDB-000125",
+   "EDB-000297"
+  ]
+ },
+ {
+  "id": "6-3",
+  "titel": "Nutzen nicht an Stellenabbau binden",
+  "prinzip": "P7",
+  "fragen": [
+   "F14"
+  ],
+  "belege": [
+   "EDB-000040",
+   "EDB-000041",
+   "EDB-000042",
+   "EDB-000415"
+  ]
+ }
+]
