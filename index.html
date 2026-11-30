@@ -809,6 +809,7 @@ dialog .dh{background:var(--panel)}
         <span class="hint" id="stand"></span>
         <button type="button" class="btn small primary" id="naechste"></button>
       </div>
+      <p class="hint" id="nummernhinweis" style="margin:10px 0 0">Die Fragen sind nach Handlungsfeldern geordnet. Die Nummern stammen aus früheren Fassungen, F3, F5 und F9 sind entfallen.</p>
       <p class="basis" id="stufhin" hidden>Sie beurteilen das Unternehmen aus Ihrer Sicht. Wo Sie etwas anders sehen als die Geschäftsleitung oder es nicht wissen, ist das ein Befund für die Sitzung. Massgeblich für Startfeld und Roadmap ist der gemeinsame Stand aus dem Stufenvergleich.</p>
       <div id="fragen"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
@@ -1086,17 +1087,17 @@ const FAELLE=[
  {"n": 5, "t": "Die Vorstudie", "m": "15 Abteilungen", "p": [2], "b": "In einer Bank geht eine Vorstudie an 15 Fachabteilungen und wird mehrfach in der Geschäftsleitung rapportiert. Eine Vorstudie für eine zentrale Datenbasis war nach drei Monaten noch nicht unterzeichnet."},
  {"n": 6, "t": "Der Verkaufsplan bestimmt das Gespräch", "m": "3 Kampagnen", "p": [8], "b": "Banken richten das Gespräch mit Kunden nach Darstellung einer befragten Person an drei Jahreskampagnen aus. Kunden werden der Kampagne zugeordnet, Wissen über sie bleibt bei den Betreuenden, und Kunden wandern ab, nachdem sie ihren Wunsch mehrfach geäussert haben."}];
 const Q=[
- {g:"Führung",id:"F1",t:"Hat jedes Mitglied der Geschäftsleitung in den letzten drei Monaten selbst mit einem Agenten gearbeitet?",o:["nein oder vereinzelt", "ja, in einer Schulung", "ja, im eigenen Arbeitsalltag"],hf:1},
- {g:"Führung",id:"F2",t:"Wo liegt die Verantwortung für agentische KI?",o:["nicht festgelegt, bei Einzelnen oder im IT-Betrieb", "in einer zentralen Digital- oder KI-Einheit", "bei einem GL-Mitglied mit Budget- und Ergebnisverantwortung"],hf:1},
- {g:"Erkennen",id:"F4",t:"Wie wird das Bild vom Kunden und vom Markt nachgeführt?",o:["gar nicht oder über einzelne Kontakte, ohne Rhythmus", "zyklisch, etwa quartalsweise oder entlang des Verkaufsplans", "laufend, aus erfassten Signalen"],hf:2},
- {g:"Erkennen",id:"F6",t:"Woher kam der Anstoss zu den letzten drei Angebotsanpassungen?",o:["aus dem Verkaufsplan oder anderer interner Planung", "aus einzelnen Kundenanfragen", "aus systematisch erfassten Signalen aus Kundenkontakt oder Markt"],hf:2},
- {g:"Entscheiden und Freigeben",id:"F7",t:"Wer entscheidet bei einer typischen Angebotsanpassung abschliessend?",o:["unklar oder mehrere Gremien", "klar, aber mehr als drei Freigaben", "eine benannte Person mit Frist, Eskalation nach Risiko geregelt"],hf:3},
- {g:"Entscheiden und Freigeben",id:"F8",t:"Wie viele Vorhaben warten auf eine Freigabe durch Sicherheit, Recht oder Datenschutz, und wie viele schafft diese Stelle pro Woche?",o:["unbekannt", "bekannt, die Warteschlange wächst", "bekannt, der Durchsatz wächst mit"],hf:3},
- {g:"Entscheiden und Freigeben",id:"F10",t:"Wie lange dauerte die letzte Anpassung vom erkannten Bedarf bis zum produktiven Einsatz, und ging sie schneller als eine vergleichbare frühere Anpassung?",o:["unbekannt", "bekannt, gleich schnell oder langsamer", "bekannt, schneller"],hf:3},
- {g:"Entscheiden und Freigeben",id:"F12",t:"Wo wird Neues erprobt, und wie gelangt es in die Linie?",o:["in einzelnen Initiativen", "in einem zentralen Team ohne Übergabe", "in einem Team mit GL-Auftrag und festgelegter Übergabe"],hf:3},
- {g:"Umbauen",id:"F11",t:"Haben Agenten eine eigene Identität, einen fachlichen Eigner, eine Berechtigung nach Schutzklasse der Daten und einen festgelegten Ort der Datenverarbeitung?",o:["nein", "teilweise", "ja, vollständig geregelt"],hf:4,h:"Sind noch keine Agenten im Einsatz, wählen Sie A."},
- {g:"Umbauen",id:"F13",t:"Könnten Sie die Aufgaben Ihrer Agenten bei Bedarf auch ohne Agent selbst erledigen, und vergleichen Sie Ergebnisse stichprobenweise?",o:["nein", "teilweise", "ja, regelmässig geübt"],hf:5},
- {g:"Umbauen",id:"F14",t:"Woran wird der Nutzen eines Vorhabens gemessen?",o:["an wegfallenden Stellen oder gar nicht", "an gesparter Zeit, ohne Entscheid über frei werdende Kapazität", "an Ergebnissen für Kunden"],hf:6}];
+ {g:"Führung und Zuständigkeit",id:"F1",t:"Hat jedes Mitglied der Geschäftsleitung in den letzten drei Monaten selbst mit einem Agenten gearbeitet?",o:["nein oder vereinzelt", "ja, in einer Schulung", "ja, im eigenen Arbeitsalltag"],hf:1},
+ {g:"Führung und Zuständigkeit",id:"F2",t:"Wo liegt die Verantwortung für agentische KI?",o:["nicht festgelegt, bei Einzelnen oder im IT-Betrieb", "in einer zentralen Digital- oder KI-Einheit", "bei einem GL-Mitglied mit Budget- und Ergebnisverantwortung"],hf:1},
+ {g:"Kundensignale",id:"F4",t:"Wie wird das Bild vom Kunden und vom Markt nachgeführt?",o:["gar nicht oder über einzelne Kontakte, ohne Rhythmus", "zyklisch, etwa quartalsweise oder entlang des Verkaufsplans", "laufend, aus erfassten Signalen"],hf:2},
+ {g:"Kundensignale",id:"F6",t:"Woher kam der Anstoss zu den letzten drei Angebotsanpassungen?",o:["aus dem Verkaufsplan oder anderer interner Planung", "aus einzelnen Kundenanfragen", "aus systematisch erfassten Signalen aus Kundenkontakt oder Markt"],hf:2},
+ {g:"Entscheid, Freigabe und Erprobung",id:"F7",t:"Wer entscheidet bei einer typischen Angebotsanpassung abschliessend?",o:["unklar oder mehrere Gremien", "klar, aber mehr als drei Freigaben", "eine benannte Person mit Frist, Eskalation nach Risiko geregelt"],hf:3},
+ {g:"Entscheid, Freigabe und Erprobung",id:"F8",t:"Wie viele Vorhaben warten auf eine Freigabe durch Sicherheit, Recht oder Datenschutz, und wie viele schafft diese Stelle pro Woche?",o:["unbekannt", "bekannt, die Warteschlange wächst", "bekannt, der Durchsatz wächst mit"],hf:3},
+ {g:"Entscheid, Freigabe und Erprobung",id:"F10",t:"Wie lange dauerte die letzte Anpassung vom erkannten Bedarf bis zum produktiven Einsatz, und ging sie schneller als eine vergleichbare frühere Anpassung?",o:["unbekannt", "bekannt, gleich schnell oder langsamer", "bekannt, schneller"],hf:3},
+ {g:"Entscheid, Freigabe und Erprobung",id:"F12",t:"Wo wird Neues erprobt, und wie gelangt es in die Linie?",o:["in einzelnen Initiativen", "in einem zentralen Team ohne Übergabe", "in einem Team mit GL-Auftrag und festgelegter Übergabe"],hf:3},
+ {g:"Fundament und Regeln",id:"F11",t:"Haben Agenten eine eigene Identität, einen fachlichen Eigner, eine Berechtigung nach Schutzklasse der Daten und einen festgelegten Ort der Datenverarbeitung?",o:["nein", "teilweise", "ja, vollständig geregelt"],hf:4,h:"Sind noch keine Agenten im Einsatz, wählen Sie A."},
+ {g:"Autonomie und Kontrolle",id:"F13",t:"Könnten Sie die Aufgaben Ihrer Agenten bei Bedarf auch ohne Agent selbst erledigen, und vergleichen Sie Ergebnisse stichprobenweise?",o:["nein", "teilweise", "ja, regelmässig geübt"],hf:5},
+ {g:"Menschen und Anreize",id:"F14",t:"Woran wird der Nutzen eines Vorhabens gemessen?",o:["an wegfallenden Stellen oder gar nicht", "an gesparter Zeit, ohne Entscheid über frei werdende Kapazität", "an Ergebnissen für Kunden"],hf:6}];
 /* Massnahme -> Fragen der Standortbestimmung (leerzeichengetrennt), Kurztitel, [alt = Alternative, nicht in die Roadmap] */
 const MQ={
  1:[["F1", "GL nutzt selbst Agenten"], ["F1", "Geschützte Weiterbildung der GL"], ["F2", "Ergebnisverantwortung bei einem GL-Mitglied"]],
@@ -1442,7 +1443,7 @@ function buildDruck(){
    <div class="d-two"><div><div class="d-lab">Indikator</div>${f.ind}</div><div class="w"><div class="d-lab">Warnsignal</div>${f.warn}</div></div>
    <p class="d-fr">Fragen der Standortbestimmung: ${fr.map(q=>q.id+(EA[q.id]?" ("+EA[q.id]+")":"")).join(", ")}</p></div>`;});
  h+=sec("Schritt 3","Handlungsfelder",H("#felder h2"),b,true);
- h+=sec("Übersicht","Prinzipien","Zwölf Prinzipien",`<ol class="d-prinz">${P.map((t,i)=>`<li><span class="n">P${i+1}</span><span>${esc(t)}<small>Handlungsfeld ${PHF[i].join(", ")}</small></span></li>`).join("")}</ol>`);
+ h+=sec("Übersicht","Prinzipien","Acht Prinzipien",`<ol class="d-prinz">${P.map((t,i)=>`<li><span class="n">P${i+1}</span><span>${esc(t)}<small>Handlungsfeld ${PHF[i].join(", ")}</small></span></li>`).join("")}</ol>`);
  h+=sec("Evidenz","Methodik und Quellen",H("#evidenz h2"),`<p class="d-intro">${H("#evidenz .intro")}</p>
   <div class="d-weg d-chain">${[...document.querySelectorAll("#evidenz .cstep")].map(c=>`<div><span class="d-lab">${c.querySelector(".mono").textContent}</span><b>${c.querySelector("h3").textContent}</b><ul>${c.querySelector("ul").innerHTML}</ul></div>`).join("")}</div>
   <h3 class="d-h3">Vier Zusammenhänge und eine Voraussetzung</h3>${ZUS.map(z=>`<div class="d-zus"><b>${z.n} · ${esc(z.t)}.</b> ${esc(z.a)} <small>${ZZ(z)}; ${esc(litK(z.lit))}</small></div>`).join("")}
