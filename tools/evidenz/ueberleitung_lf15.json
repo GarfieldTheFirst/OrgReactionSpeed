@@ -1,0 +1,54 @@
+{
+ "hinweis": "Überleitung der Belegzuordnung von Fassung 14 (zwölf Prinzipien, fünf Zusammenhänge, Zulieferung des Autorenteams vom 22.11.2026) auf die Schlussfassung LF15. Die Überleitung ist eine Setzung nach dem Inhalt der Massnahmen und vom Autorenteam zu prüfen. Schlüssel der Massnahmen: Handlungsfeld-Nummer der Massnahme im Leitfaden. Werte: Anfang des Massnahmentitels aus der Zulieferung.",
+ "aussagen": {
+  "Kernbefund": {"alt": ["Kernbefund"]},
+  "Zusammenhang 1": {"alt": ["Zusammenhang 1"]},
+  "Zusammenhang 2": {"alt": ["Zusammenhang 2"]},
+  "Zusammenhang 3": {"alt": ["Zusammenhang 3", "Zusammenhang 5"]},
+  "Zusammenhang 4": {"alt": ["Zusammenhang 4"]},
+  "Zusammenhang 5": {"wie": "P3"},
+  "P1": {"einschraenkend_aus": []},
+  "P2": {"einschraenkend_aus": ["P3"]},
+  "P3": {"einschraenkend_aus": []},
+  "P4": {"einschraenkend_aus": []},
+  "P5": {"einschraenkend_aus": ["P7"]},
+  "P6": {"einschraenkend_aus": []},
+  "P7": {"einschraenkend_aus": []},
+  "P8": {"einschraenkend_aus": []}
+ },
+ "massnahmen": {
+  "1-1": ["GL nutzt selbst Agenten"],
+  "1-2": ["GL nutzt selbst Agenten"],
+  "1-3": ["Verantwortung bei GL statt IT-Betrieb"],
+  "2-1": ["Signale aus dem Kundenkontakt erfassen", "Signale auch für unbetreute Kunden"],
+  "3-1": ["Governance-Prüfung zu Beginn"],
+  "3-2": ["Entscheidungsmatrix mit Frist"],
+  "3-3": ["Enddatum und Abbruchkriterium", "Kleine, messbare Vorhaben", "Skalierung als eigener GL-Entscheid"],
+  "3-4": ["Erprobungsteam mit GL-Auftrag", "Geschützte Testumgebungen"],
+  "3-5": ["Erprobungsteam mit GL-Auftrag"],
+  "3-6": ["Durchsatz der Freigabestellen messen"],
+  "4-1": ["Datenstrategie, Datenprodukte"],
+  "4-2": ["Schnittstellen einmal bauen"],
+  "4-3": ["Governance-Prüfung zu Beginn"],
+  "4-4": ["Zugriffsregeln für Agenten neu fassen", "Agentenregister, Dashboards und Alerts"],
+  "4-5": ["Wenige Plattformen mit gemeinsamer Kontrolle"],
+  "5-1": ["Autonomie nach Schadenspotenzial"],
+  "5-2": ["Keine Zusagen durch Agenten"],
+  "5-3": ["Agentenregister, Dashboards und Alerts"],
+  "5-4": ["Fähigkeitserhalt, Stichprobenvergleich"],
+  "6-1": ["Kompetenzentwicklung mit Basis- und Folgemessung"],
+  "6-2": ["Champions in den Bereichen"],
+  "6-3": ["Verwendung frei werdender Kapazität"]
+ },
+ "prinzip_ohne_massnahme": {
+  "P1": ["Erwartungen schriftlich festhalten", "Standortbestimmung über mehrere Führungsstufen"],
+  "P2": ["Portfolio mit Nicht-Liste", "Freigabestellen agentisch unterstützen", "Prüfschwelle agentischer Prüfungen", "Einführung nicht an Sitzungsrhythmus binden", "Kapazität für Spezifikation ausbauen", "Einführung beim Kunden mitplanen", "Betriebsbudget beim Prozessverantwortlichen", "Kleinere Vorhaben durch kundennahe Rollen"],
+  "P4": ["Früher Prototyp im Ideeneingang", "Prozess vom Agenten her entwerfen", "Virtuelles Team in der Linie"],
+  "P6": ["Betroffene als Lehrende", "Neue Aufgabe und Anerkennung"],
+  "P7": ["Neue Aufgabe und Anerkennung", "Dienstleister prüfen Abrechnung nach Ergebnis"]
+ },
+ "prinzip_der_massnahme": {
+  "3-1": "P2", "3-2": "P2", "3-6": "P2", "3-3": "P4", "3-4": "P4", "3-5": "P4", "6-1": "P6", "6-2": "P6", "6-3": "P7"
+ },
+ "nicht_uebergeleitet": ["Reaktionsschwelle je Angebot", "Allgemeiner Einstieg in drei Schritten"]
+}

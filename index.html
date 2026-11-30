@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#0f4a3c">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Reaktionsfähig mit agentischer KI · Leitfaden für die Geschäftsleitung</title>
 <meta name="description" content="Leitfaden für Geschäftsleitungen etablierter Unternehmen: veränderte Kundenbedürfnisse wiederholt schneller erfüllen, ohne mit jedem Vorhaben langsamer zu werden. Mit interaktiver Standortbestimmung.">
 <style>
@@ -109,6 +112,7 @@ section.dark{background:var(--alt)}
 .seg{height:100%;flex:none;box-shadow:inset -2px 0 0 #fff}
 .s0{background:#c9cfcc repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 7px)}.s1{background:#b9cdc4}.s2{background:var(--warn)}.s3{background:#d9827b}.s4{background:var(--ok)}.s5{background:#86a99a}
 .seg.wait,.legend i.wait{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.6) 0 3px,transparent 3px 7px)}
+.seg.cyc{width:3px;margin:-5px 3px;height:auto;background:var(--fg);box-shadow:none}
 .track .ref{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--fg)}
 .frow .note{font-size:.85rem;color:var(--muted);line-height:1.35}
 .frow .note b{display:block;color:var(--fg)}
@@ -719,7 +723,7 @@ dialog .dh{background:var(--panel)}
         </div>
       </div>
       <div id="flowrows"></div>
-      <figcaption class="hint">Schematische Darstellung von Zusammenhang 1 der Auswertung, keine Messwerte. Jede Zeile ändert eine Grösse gegenüber der Zeile darüber. Gestrichelte Linie: Dauer ohne Agenten.</figcaption>
+      <figcaption class="hint">Schematische Darstellung von Zusammenhang 1 der Auswertung, keine Messwerte. Jede Zeile ändert eine Grösse gegenüber der Zeile darüber. Zeile 4 zeigt zwei Anpassungen hintereinander, getrennt durch einen Strich. Gestrichelte Linie: Dauer ohne Agenten.</figcaption>
     </figure>
     <div class="erwart">
       <div class="mono" style="color:var(--accent)">Realistische Erwartungen</div>
@@ -907,7 +911,7 @@ dialog .dh{background:var(--panel)}
 
 <div id="druck" aria-hidden="true"></div>
 
-<div id="belbar" hidden>Belegansicht des Autorenteams. Der Evidenz-Browser folgt noch der Nummerierung von Fassung 14 und ist deshalb hier nur beim Kernbefund verknüpft. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
+<div id="belbar" hidden>Belegansicht des Autorenteams. Die Belegzeichen neben den Aussagen öffnen die Belegstellen. Die Zuordnung ist aus Fassung 14 übergeleitet. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
 
 <dialog id="dlg">
   <div class="dh"><div class="mono" id="dlg-n"></div><h3 id="dlg-t" style="margin:6px 0 0"></h3></div>
@@ -1019,9 +1023,9 @@ const GRP=n=>n===3?"alle drei Gruppen":n===1?"eine Gruppe":"zwei Gruppen";
 const litK=a=>a.map(x=>LIT[x].k).join("; ");
 /* ---------- Belegansicht: nur mit ?belege in der Adresse. Die Daten liegen in evidenz/belege.js und werden sonst nicht geladen. ---------- */
 let BEL=null;
-const bz=k=>BEL&&BEL.aus[k]&&k==="Kernbefund"?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
+const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
 function openBeleg(k){const a=BEL.aus[k],d=$("#dlg"),q=(x,c)=>`<p class="bq${c?" ein":""}"><small>${esc(x.f)} · ${esc(x.g)}</small>${esc(x.t)}</p>`;
- $("#dlg-n").textContent="Belege · "+k;$("#dlg-t").textContent=a.w;
+ $("#dlg-n").textContent="Belege · "+(k==="Zusammenhang 5"?"Voraussetzung":k);$("#dlg-t").textContent=a.w;
  $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.n} stützende ${a.n===1?"Belegstelle":"Belegstellen"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}. Davon ${a.u} mit eigener Evidenzeinheit.</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
  $("#dlg-r").innerHTML=`<a class="btn small primary" href="evidenz/index.html#a=${encodeURIComponent(k)}" target="_blank" rel="noopener">Alle Belege ansehen</a><button class="btn small">Schliessen</button>`;
  $("#dlg-r").querySelector("button").onclick=()=>d.close();
@@ -1046,7 +1050,7 @@ const BAR=[
  ["Transforming","Aufnahmefähigkeit der Kunden","","neu, Einzelfall"],
  ["Transforming","Agenten als Koordinationslast","","neu"]];
 function renderEvidenz(){
- $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span><h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
+ $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span>${bz("Zusammenhang "+z.n)}<h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
  $("#bartab").innerHTML=`<tr><th>Mikrofundament</th><th>Barriere</th><th>Quelle</th><th>Befund</th></tr>`+BAR.map(b=>`<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td>${b[2]?esc(LIT[b[2]].k):"<span class='hint'>Erhebung</span>"}</td><td><span class="evb ${b[3].startsWith("neu")?"n":b[3]==="mittelbar"?"e":"z"}">${b[3]}</span></td></tr>`).join("");
  $("#evtab").innerHTML=`<tr><th>Prinzip</th><th>Stärke</th><th>Gespräche</th><th>Literatur</th><th>Handlungsfeld</th></tr>`+P.map((t,i)=>{const e=EV[i+1];return `<tr><td><b>P${i+1}</b> ${esc(t)}${bz("P"+(i+1))}</td><td><span class="evb ${e.st}">${e.st==="z"?"Zusammenhang "+e.z.join(", "):STK[e.st]}</span></td><td>${e.g}, ${GRP(e.gr)}</td><td>${e.lit.length?esc(litK(e.lit)):`<span class='hint'>${esc(e.lt||"")}</span>`}</td><td>${PHF[i].join(", ")}</td></tr>`;}).join("");
  $("#litliste").innerHTML=Object.values(LIT).sort((a,b)=>a.f.localeCompare(b.f,"de")).map(l=>`<li>${esc(l.f).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2')}</li>`).join("");
@@ -1127,12 +1131,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const STG=["Warten","Signal erkennen","Entscheiden","Spezifizieren, freigeben","Umsetzen","Beim Kunden einführen"];
 const FLOW=[
  {l:"1 · Ohne Agenten",s:"Ausgangslage",seg:[[1,7],[0,6],[2,8],[0,8],[3,10],[4,40],[5,9]],n:"Umsetzen ist der Engpass",d:""},
- {l:"2 · Neu: Agenten",s:"Arbeit in jedem Schritt kürzer, Warten unverändert",seg:[[1,4],[0,6],[2,5],[0,8],[3,6],[4,8],[5,6]],n:"Engpass wandert",d:"Warten vor Entscheid und Freigabe bestimmt die Dauer"},
- {l:"3 · Neu: mehr Vorhaben",s:"Organisation unverändert",seg:[[1,4],[0,22],[2,5],[0,40],[3,6],[4,8],[5,6]],n:"Langsamer als ohne Agenten",d:"Warteschlangen vor Entscheid und Freigabe wachsen",c:"bad"},
- {l:"4 · Neu: Organisation wächst mit",s:"Entscheidungsrechte, Prüfkapazität, Signale",seg:[[1,4],[0,2],[2,5],[0,3],[3,6],[4,8],[5,6]],n:"Wiederholt schneller",d:"Warten fällt weitgehend weg",c:"good"}];
+ {l:"2 · Neu: Agenten",s:"Arbeit kürzer, Entscheid und Sitzungsrhythmus unverändert",seg:[[1,4],[0,9],[2,8],[0,5],[3,6],[4,8],[5,6]],n:"Engpass wandert",d:"Der Entscheid fällt am selben Termin wie zuvor, davor wird länger gewartet"},
+ {l:"3 · Neu: mehr Vorhaben",s:"Organisation unverändert",seg:[[1,4],[0,22],[2,8],[0,40],[3,6],[4,8],[5,6]],n:"Langsamer als ohne Agenten",d:"Warteschlangen vor Entscheid und Freigabe wachsen",c:"bad"},
+ {l:"4 · Neu: Organisation wächst mit",s:"Entscheide häufiger und kürzer, Prüfkapazität wächst mit",seg:[[1,4],[0,2],[2,4],[0,2],[3,6],[4,8],[5,6],[9,0],[1,4],[0,2],[2,4],[0,2],[3,6],[4,8],[5,6]],n:"Wiederholt schneller",d:"Zwei Anpassungen in kürzerer Zeit als eine ohne Agenten",c:"good"}];
 const REF=FLOW[0].seg.reduce((s,x)=>s+x[1],0);
 function renderFlow(){
- $("#flowrows").innerHTML=FLOW.map(r=>`<div class="frow ${r.c||""}"><div class="lbl">${r.l}<small>${r.s}</small></div><div class="track">${r.seg.map(([k,w])=>`<span class="seg s${k}" style="width:${w}%" title="${STG[k]}"></span>`).join("")}<i class="ref" style="left:${REF}%"></i></div><div class="note"><b>${r.n}</b>${r.d}</div></div>`).join("");
+ $("#flowrows").innerHTML=FLOW.map(r=>`<div class="frow ${r.c||""}"><div class="lbl">${r.l}<small>${r.s}</small></div><div class="track">${r.seg.map(([k,w])=>k===9?`<span class="seg cyc" title="Nächste Anpassung"></span>`:`<span class="seg s${k}" style="width:${w}%" title="${STG[k]}"></span>`).join("")}<i class="ref" style="left:${REF}%"></i></div><div class="note"><b>${r.n}</b>${r.d}</div></div>`).join("");
 }
 
 /* ---------- Priorisierung ---------- */
