@@ -262,6 +262,12 @@ th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 .evbar>a{align-self:center;padding:0 20px;font-weight:700;font-size:.85rem;white-space:nowrap}
 @media (max-width:860px){.evbar{grid-template-columns:1fr}.evbar>div{border-right:0;border-bottom:1px solid #e3ece8}.evbar>a{padding:14px 18px}}
 .evnote{margin-top:-8px}
+.regel{margin:-4px 0 18px;font-size:.9rem;max-width:80ch}
+.regel summary{cursor:pointer;color:var(--accent);font-weight:700}
+.regel ol{margin:10px 0 8px;padding-left:22px}
+.regel li{margin-bottom:5px}
+.regel p{margin:0;color:var(--muted)}
+@media print{.regel{display:none}}
 .frame{margin:14px 0 0;max-width:62ch;color:var(--muted)}
 .vorab{margin:22px 0 26px;padding:20px 22px;background:var(--mist);border-top:5px solid var(--deep)}
 .blick{margin-top:14px;background:#fff;border:1px solid #cddbd4;padding:24px 26px}
@@ -275,7 +281,7 @@ th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 .bl-next{margin:8px 0 0;padding-left:22px}
 .bl-next li{margin-bottom:4px}
 @media (max-width:760px){.blick{padding:18px 16px}.bl-row{grid-template-columns:30px minmax(0,1fr) auto;gap:6px 12px}.bl-row .ans{grid-column:2/4;text-align:left}.bl-row .lvl{grid-column:3;grid-row:1}}
-.worum{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+.worum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .worum>div{background:var(--mist);border-top:5px solid var(--deep);padding:24px 26px;line-height:1.6}
 .worum>div:first-child{background:var(--lemon)}
 .worum b{display:block;font-size:1.15rem;letter-spacing:.04em;margin-bottom:8px}
@@ -312,7 +318,11 @@ details.ev .faelle-mini{margin-top:8px}
 .cstep ul{margin:0;padding-left:16px;font-size:.88rem;color:var(--muted)}
 .cstep li{margin-bottom:4px}
 @media (max-width:900px){.chain{grid-template-columns:1fr}.chain .arrow{height:36px}.chain .arrow svg{transform:rotate(90deg)}}
-.zus{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.zus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.zcard.vor{grid-column:1/-1;background:var(--mist);border-top:5px solid var(--deep)}
+.zcard.vor p{max-width:90ch}
+@media (max-width:1100px){.zus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.zus{grid-template-columns:minmax(0,1fr)}}
 .zcard{background:#fff;border:1px solid #cddbd4;padding:20px 22px}
 .zcard .mono{color:var(--accent)}
 .zcard h3{font-weight:700;font-size:1.1rem;color:var(--fg);margin:6px 0 8px}
@@ -694,6 +704,7 @@ dialog .dh{background:var(--panel)}
       <div><b>Ein Beispiel</b>Ein Grillstand verkauft Schweinswürste. Immer mehr Gäste fragen nach Halal-Würsten. Mehr Würste zu braten oder sie günstiger herzustellen, hilft hier nicht. Der Stand muss das neue Bedürfnis bemerken und seinen Ablauf umbauen: ein zweites Sortiment, getrennt hergestellt und getrennt gebraten. Um diese Fähigkeit geht es im Leitfaden.</div>
       <div><b>Was ein Kundensignal ist</b>Ein Hinweis darauf, dass sich ein Bedürfnis verschiebt. Am Grillstand sind es die Fragen nach Halal-Würsten. Im Unternehmen sind es gehäufte Anfragen nach etwas, das Sie nicht anbieten, oder wiederkehrende Beschwerden.</div>
       <div><b>Und die Effizienz?</b>Die meisten erwarten von agentischer KI zuerst tiefere Kosten und mehr Tempo im Innern. Dieser Leitfaden setzt beim Kunden an. Er fragt, wie schnell Ihr Unternehmen ein verändertes Bedürfnis erkennt und sein Angebot anpasst. Wer im Gremium um Zustimmung wirbt, benennt den erwarteten Nutzen als kürzere Reaktion auf Kunden. Ob es dazu einen formalen Business Case braucht, hängt von der Reife des Unternehmens ab.</div>
+      <div><b>Für wen und was vorausgesetzt ist</b>Der Leitfaden ist für etablierte, grosse Unternehmen mit informationsdichtem Geschäftsmodell entwickelt, etwa Finanzdienstleister, wissensintensive Dienstleister und Softwareanbieter. Wie gut er auf andere Geschäftsmodelle passt, ist nicht untersucht. Vorausgesetzt ist erste eigene Erfahrung mit generativer KI. Fehlt sie in der Geschäftsleitung, beginnt die Arbeit bei Handlungsfeld 1, bevor Agenten eingeführt werden.</div>
     </div>
   </div>
 </section>
@@ -766,6 +777,15 @@ dialog .dh{background:var(--panel)}
     <div class="sec-head"><span class="mono">Schritt 1 · Standortbestimmung</span><h2>Wo steht Ihr Unternehmen heute?</h2></div>
     <p class="intro"><b>Alle elf Fragen beziehen sich auf eine Angebotsanpassung</b>, also darauf, wie Ihr Unternehmen ein verändertes Kundenbedürfnis erkennt, darüber entscheidet und es erfüllt. Massgeblich ist der heutige Zustand, nicht die Absicht. Die Antworten B und C zählen nur mit Beleg. Wer keinen Fall und keine Zahl nennen kann, wird eine Stufe tiefer gewertet. Wer eine Frage nicht beantworten kann, wählt «Weiss ich nicht».</p>
     <p class="hint evnote">Die Fragen übersetzen die Kategorien, nach denen die Gespräche ausgewertet wurden, in beobachtbare Stufen. Die Regel für das Startfeld war vor der Erhebung festgelegt. <a href="#evidenz">Herleitung</a></p>
+    <details class="regel"><summary>Regel für das Startfeld anzeigen</summary>
+      <ol>
+        <li>Ist F1 oder F2 auf der tiefsten Stufe A beantwortet, ist Handlungsfeld 1 das Startfeld. Alle übrigen Felder setzen Entscheide der Geschäftsleitung voraus.</li>
+        <li>Sonst ist es das Feld mit den meisten Antworten auf Stufe A. Bei Gleichstand entscheidet der Anteil der A-Antworten im Feld, danach der Anteil der B-Antworten.</li>
+        <li>Gibt es keine Antwort auf Stufe A, schlägt der Leitfaden das Feld mit dem höchsten Anteil an B-Antworten vor. Die Sitzung bestätigt den Vorschlag.</li>
+        <li>Stehen alle Antworten auf Stufe C, legt die Sitzung das Startfeld fest.</li>
+      </ol>
+      <p>Gewertet werden die Antworten nach der Belegregel: B und C ohne Beleg zählen eine Stufe tiefer, «Weiss ich nicht» zählt wie A.</p>
+    </details>
     <div class="weg-meta vorab" id="vorab">
       <div><b>Getrennt ausfüllen, gemeinsam vergleichen</b>Mehrere Personen aus der Geschäftsleitung und aus weiteren Führungsstufen füllen getrennt aus. Jede erhält einen Ergebniscode. Die Abweichungen zwischen den Codes eröffnen die Sitzung.</div>
       <div><b>Was ein Agent ist</b>Ein KI-System, das ein Ziel selbstständig in Schritte zerlegt, dafür auf Daten und Werkzeuge zugreift und die Schritte ohne Einzelanweisung ausführt. Ein Chatbot beantwortet eine Frage, ein Agent erledigt eine Aufgabe.</div>
@@ -868,6 +888,7 @@ dialog .dh{background:var(--panel)}
     <p class="hint" style="margin-top:12px">Branchen der Gespräche: Sensorik und Messtechnik, Detailhandel, Telekommunikation und IT-Dienstleistungen, Wirtschaftsprüfung und Beratung, Management- und IT-Beratung, IT-Beratung und digitale Transformation, Softwareentwicklung, Unternehmenssoftware, KI-Software, Bankwesen.</p>
 
     <h3 class="rm-h">Vier Zusammenhänge und eine Voraussetzung</h3>
+    <p class="hint">Je Zusammenhang steht, wie viele der 13 Gespräche ihn in der weiten und in der strengen Zählung der Arbeit stützen.</p>
     <div class="zus" id="zusliste"></div>
 
     <h3 class="rm-h">Barrieren: Literatur und Befund</h3>
@@ -1001,13 +1022,14 @@ const LIT={
  wil:{k:"Williamson 1981",f:"Williamson, O. E. (1981). The Economics of Organization: The Transaction Cost Approach. American Journal of Sociology, 87(3), 548–577. https://doi.org/10.1086/227496"},
  win:{k:"Winter et al. 2008",f:"Winter, R., Müller, J., & Gericke, A. (2008). Business Engineering: der St. Galler Ansatz zum Veränderungsmanagement. OrganisationsEntwicklung, 27(2), 40–47."},
  b11:{k:"Bahrami & Evans 2011",f:"Bahrami, H., & Evans, S. (2011). Super-Flexibility for Real-Time Adaptation: Perspectives from Silicon Valley. California Management Review, 53(3), 21–39. https://doi.org/10.1525/cmr.2011.53.3.21"}};
-// Vier Zusammenhänge und eine Voraussetzung; g = Gespräche (null = wegen Zuschnitt der Unterlage nicht sicher zählbar), gr = Gruppen
+// Vier Zusammenhänge und eine Voraussetzung; g = Gespräche in der weiten Zählung, gs = in der strengen Zählung (Tabelle zur Belegstärke der Arbeit), gr = Gruppen
+const ZZ=z=>`Gespräche: ${z.g} weit, ${z.gs} streng · ${GRP(z.gr)}`;
 const ZUS=[
- {"n": 1, "t": "Engpass bei Entscheid und Freigabe", "a": "Wird die Umsetzung schneller, bestimmen Entscheid, Spezifikation und Freigabe die Dauer einer Anpassung. Steigt zudem die Zahl der Vorhaben, wächst an diesen Stellen die Wartezeit; im Einzelfall verschiebt sich der Engpass bis zum Kunden.", "g": 12, "gr": 3, "lit": ["wil", "kle", "coh"], "s": "tragfähigster Befund"},
- {"n": 2, "t": "Führungskette", "a": "Fehlt der Geschäftsleitung das Verständnis für Möglichkeiten und Grenzen agentischer Systeme, wird das Thema delegiert, und die Entscheide über Struktur und Zuständigkeit bleiben aus.", "g": 10, "gr": 3, "lit": ["coh", "bah"], "s": "in der strengen Zählung ein Gespräch"},
- {"n": 3, "t": "Kontrolle und Risiko", "a": "Mehr Autonomie verlangt wirksame Kontrolle und schwächt zugleich die Fähigkeit, auf der diese Kontrolle beruht. Agenten ohne geklärte Verantwortung erzeugen zudem selbst Abstimmungsbedarf.", "g": 10, "gr": 3, "lit": ["par", "kle"]},
- {"n": 4, "t": "Anreiz- und Ertragslogik", "a": "Wie der Nutzen verbucht wird, bestimmt, ob die Beteiligten die Anpassung mittragen. Eine Bewilligung nur bei Stellenabbau bremst sie.", "g": 8, "gr": 3, "lit": ["win"]},
- {"n": 5, "v": 1, "t": "Daten- und Systemzugang", "a": "Agenten brauchen Zugang zu Daten und Systemen. Ohne geklärte Verantwortung für Daten und ohne Schnittstellen greift keiner der vier Hebel. Die Voraussetzung gilt für alle Gruppen und erklärt keinen Unterschied zwischen ihnen.", "g": 8, "gr": 3, "lit": ["hen"]}];
+ {"n": 1, "t": "Engpass bei Entscheid und Freigabe", "a": "Wird die Umsetzung schneller, bestimmen Entscheid, Spezifikation und Freigabe die Dauer einer Anpassung. Steigt zudem die Zahl der Vorhaben, wächst an diesen Stellen die Wartezeit; im Einzelfall verschiebt sich der Engpass bis zum Kunden.", "g": 12, "gs": 7, "gr": 3, "lit": ["wil", "kle", "coh"], "s": "neu gegenüber der Literatur"},
+ {"n": 2, "t": "Führungskette", "a": "Fehlt der Geschäftsleitung das Verständnis für Möglichkeiten und Grenzen agentischer Systeme, wird das Thema delegiert, und die Entscheide über Struktur und Zuständigkeit bleiben aus.", "g": 10, "gs": 1, "gr": 3, "lit": ["coh", "bah"]},
+ {"n": 3, "t": "Kontrolle und Risiko", "a": "Mehr Autonomie verlangt wirksame Kontrolle und schwächt zugleich die Fähigkeit, auf der diese Kontrolle beruht. Agenten ohne geklärte Verantwortung erzeugen zudem selbst Abstimmungsbedarf.", "g": 10, "gs": 9, "gr": 3, "lit": ["par", "kle"]},
+ {"n": 4, "t": "Anreiz- und Ertragslogik", "a": "Wie der Nutzen verbucht wird, bestimmt, ob die Beteiligten die Anpassung mittragen. Eine Bewilligung nur bei Stellenabbau bremst sie.", "g": 8, "gs": 5, "gr": 3, "lit": ["win"]},
+ {"n": 5, "v": 1, "t": "Daten- und Systemzugang", "a": "Agenten brauchen Zugang zu Daten und Systemen. Ohne geklärte Verantwortung für Daten und ohne Schnittstellen greift keiner der vier Hebel. Die Voraussetzung gilt für alle Gruppen und erklärt keinen Unterschied zwischen ihnen.", "g": 8, "gs": 7, "gr": 3, "lit": ["hen"]}];
 // Je Prinzip: Gespräche mit Belegen (aus der Spalte Good Practice gezählt), Gruppen, Stärke, Zusammenhänge, Literatur, Befund
 const EV={
  1:{"g": 6, "gr": 3, "st": "z", "z": [2], "lit": ["coh"], "k": "Wo die Geschäftsleitung selbst ausprobiert, Lernräume nutzt und Fachwissen ins Gremium holt, fallen Grundsatzentscheide in der Geschäftsleitung statt im IT-Betrieb."},
@@ -1050,7 +1072,7 @@ const BAR=[
  ["Transforming","Aufnahmefähigkeit der Kunden","","neu, Einzelfall"],
  ["Transforming","Agenten als Koordinationslast","","neu"]];
 function renderEvidenz(){
- $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span>${bz("Zusammenhang "+z.n)}<h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
+ $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard${z.v?" vor":""}"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span>${bz("Zusammenhang "+z.n)}<h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${ZZ(z)} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
  $("#bartab").innerHTML=`<tr><th>Mikrofundament</th><th>Barriere</th><th>Quelle</th><th>Befund</th></tr>`+BAR.map(b=>`<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td>${b[2]?esc(LIT[b[2]].k):"<span class='hint'>Erhebung</span>"}</td><td><span class="evb ${b[3].startsWith("neu")?"n":b[3]==="mittelbar"?"e":"z"}">${b[3]}</span></td></tr>`).join("");
  $("#evtab").innerHTML=`<tr><th>Prinzip</th><th>Stärke</th><th>Gespräche</th><th>Literatur</th><th>Handlungsfeld</th></tr>`+P.map((t,i)=>{const e=EV[i+1];return `<tr><td><b>P${i+1}</b> ${esc(t)}${bz("P"+(i+1))}</td><td><span class="evb ${e.st}">${e.st==="z"?"Zusammenhang "+e.z.join(", "):STK[e.st]}</span></td><td>${e.g}, ${GRP(e.gr)}</td><td>${e.lit.length?esc(litK(e.lit)):`<span class='hint'>${esc(e.lt||"")}</span>`}</td><td>${PHF[i].join(", ")}</td></tr>`;}).join("");
  $("#litliste").innerHTML=Object.values(LIT).sort((a,b)=>a.f.localeCompare(b.f,"de")).map(l=>`<li>${esc(l.f).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2')}</li>`).join("");
@@ -1389,7 +1411,7 @@ function buildDruck(){
   <div class="d-foot"><ul class="d-facts">${H(".facts")}</ul><div class="d-imp">${imp}</div></div></div>`;
  // Kernbefund und Vorgehen
  if(voll)h+=sec(gm?"Konsenspapier":"Übersicht",gm?"Gemeinsamer Stand":"Ihr Ergebnis","Auf einen Blick",`<p class="d-intro">${gm?"Gemeinsamer Stand aus "+GEM.rs.length+" Ergebniscodes":STUFE[S.stufe]+", Ergebniscode "+code(S.stufe,S.ans)}. Empfohlenes Startfeld: ${st?"Handlungsfeld "+st+", "+esc(HF[st].t):"in der Sitzung festlegen"}.</p>${blick()}${gm?`<div class="d-lab" style="margin-top:8mm">Vereinbarte nächste Schritte: was, wer, bis wann</div><div class="d-line"></div><div class="d-line"></div><div class="d-line"></div><div class="d-line"></div>`:""}`)+`<div style="break-after:page"></div>`;
- h+=sec("Einstieg","Orientierung",H("#worum h2"),`<div class="d-weg">${[...document.querySelectorAll("#worum .worum>div")].map(d=>`<div>${d.innerHTML}</div>`).join("")}</div>`);
+ h+=sec("Einstieg","Orientierung",H("#worum h2"),`<div class="d-weg" style="grid-template-columns:repeat(2,1fr)">${[...document.querySelectorAll("#worum .worum>div")].map(d=>`<div>${d.innerHTML}</div>`).join("")}</div>`);
  h+=sec("01","Kernbefund",H("#kern h2"),`<p class="d-intro">${H("#kern .frame")}</p><p class="d-big">${H("#kern .big")}</p><ol class="d-kpts">${[...document.querySelectorAll("#kern .kpts li")].map(l=>`<li>${l.innerHTML}</li>`).join("")}</ol>
   ${$("#kern .flow").outerHTML}
   <div class="d-box"><div class="d-lab">${H("#kern .erwart .mono")}</div><p>${H("#kern .erwart p")}</p></div>`);
@@ -1423,7 +1445,7 @@ function buildDruck(){
  h+=sec("Übersicht","Prinzipien","Zwölf Prinzipien",`<ol class="d-prinz">${P.map((t,i)=>`<li><span class="n">P${i+1}</span><span>${esc(t)}<small>Handlungsfeld ${PHF[i].join(", ")}</small></span></li>`).join("")}</ol>`);
  h+=sec("Evidenz","Methodik und Quellen",H("#evidenz h2"),`<p class="d-intro">${H("#evidenz .intro")}</p>
   <div class="d-weg d-chain">${[...document.querySelectorAll("#evidenz .cstep")].map(c=>`<div><span class="d-lab">${c.querySelector(".mono").textContent}</span><b>${c.querySelector("h3").textContent}</b><ul>${c.querySelector("ul").innerHTML}</ul></div>`).join("")}</div>
-  <h3 class="d-h3">Vier Zusammenhänge und eine Voraussetzung</h3>${ZUS.map(z=>`<div class="d-zus"><b>${z.n} · ${esc(z.t)}.</b> ${esc(z.a)} <small>${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")}; ${esc(litK(z.lit))}</small></div>`).join("")}
+  <h3 class="d-h3">Vier Zusammenhänge und eine Voraussetzung</h3>${ZUS.map(z=>`<div class="d-zus"><b>${z.n} · ${esc(z.t)}.</b> ${esc(z.a)} <small>${ZZ(z)}; ${esc(litK(z.lit))}</small></div>`).join("")}
   <h3 class="d-h3">Barrieren: Literatur und Befund</h3><table>${H("#bartab")}</table>
   <h3 class="d-h3">Stärke der Belege je Prinzip</h3><table>${H("#evtab")}</table>
   <div class="d-two" style="margin-top:5mm">${[...document.querySelectorAll("#evidenz .card")].map(c=>`<div><div class="d-lab">${c.querySelector(".mono").textContent}</div><p>${c.querySelector("p").innerHTML}</p></div>`).join("")}</div>
