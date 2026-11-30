@@ -1442,7 +1442,7 @@ function buildDruck(){
    <div class="d-two"><div><div class="d-lab">Indikator</div>${f.ind}</div><div class="w"><div class="d-lab">Warnsignal</div>${f.warn}</div></div>
    <p class="d-fr">Fragen der Standortbestimmung: ${fr.map(q=>q.id+(EA[q.id]?" ("+EA[q.id]+")":"")).join(", ")}</p></div>`;});
  h+=sec("Schritt 3","Handlungsfelder",H("#felder h2"),b,true);
- h+=sec("Übersicht","Prinzipien","Zwölf Prinzipien",`<ol class="d-prinz">${P.map((t,i)=>`<li><span class="n">P${i+1}</span><span>${esc(t)}<small>Handlungsfeld ${PHF[i].join(", ")}</small></span></li>`).join("")}</ol>`);
+ h+=sec("Übersicht","Prinzipien","Acht Prinzipien",`<ol class="d-prinz">${P.map((t,i)=>`<li><span class="n">P${i+1}</span><span>${esc(t)}<small>Handlungsfeld ${PHF[i].join(", ")}</small></span></li>`).join("")}</ol>`);
  h+=sec("Evidenz","Methodik und Quellen",H("#evidenz h2"),`<p class="d-intro">${H("#evidenz .intro")}</p>
   <div class="d-weg d-chain">${[...document.querySelectorAll("#evidenz .cstep")].map(c=>`<div><span class="d-lab">${c.querySelector(".mono").textContent}</span><b>${c.querySelector("h3").textContent}</b><ul>${c.querySelector("ul").innerHTML}</ul></div>`).join("")}</div>
   <h3 class="d-h3">Vier Zusammenhänge und eine Voraussetzung</h3>${ZUS.map(z=>`<div class="d-zus"><b>${z.n} · ${esc(z.t)}.</b> ${esc(z.a)} <small>${ZZ(z)}; ${esc(litK(z.lit))}</small></div>`).join("")}
