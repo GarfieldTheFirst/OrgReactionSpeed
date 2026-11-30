@@ -112,6 +112,7 @@ section.dark{background:var(--alt)}
 .seg{height:100%;flex:none;box-shadow:inset -2px 0 0 #fff}
 .s0{background:#c9cfcc repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 3px,transparent 3px 7px)}.s1{background:#b9cdc4}.s2{background:var(--warn)}.s3{background:#d9827b}.s4{background:var(--ok)}.s5{background:#86a99a}
 .seg.wait,.legend i.wait{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.6) 0 3px,transparent 3px 7px)}
+.seg.cyc{width:3px;margin:-5px 3px;height:auto;background:var(--fg);box-shadow:none}
 .track .ref{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--fg)}
 .frow .note{font-size:.85rem;color:var(--muted);line-height:1.35}
 .frow .note b{display:block;color:var(--fg)}
@@ -722,7 +723,7 @@ dialog .dh{background:var(--panel)}
         </div>
       </div>
       <div id="flowrows"></div>
-      <figcaption class="hint">Schematische Darstellung von Zusammenhang 1 der Auswertung, keine Messwerte. Jede Zeile ändert eine Grösse gegenüber der Zeile darüber. Gestrichelte Linie: Dauer ohne Agenten.</figcaption>
+      <figcaption class="hint">Schematische Darstellung von Zusammenhang 1 der Auswertung, keine Messwerte. Jede Zeile ändert eine Grösse gegenüber der Zeile darüber. Zeile 4 zeigt zwei Anpassungen hintereinander, getrennt durch einen Strich. Gestrichelte Linie: Dauer ohne Agenten.</figcaption>
     </figure>
     <div class="erwart">
       <div class="mono" style="color:var(--accent)">Realistische Erwartungen</div>
@@ -1130,12 +1131,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const STG=["Warten","Signal erkennen","Entscheiden","Spezifizieren, freigeben","Umsetzen","Beim Kunden einführen"];
 const FLOW=[
  {l:"1 · Ohne Agenten",s:"Ausgangslage",seg:[[1,7],[0,6],[2,8],[0,8],[3,10],[4,40],[5,9]],n:"Umsetzen ist der Engpass",d:""},
- {l:"2 · Neu: Agenten",s:"Arbeit in jedem Schritt kürzer, Warten unverändert",seg:[[1,4],[0,6],[2,5],[0,8],[3,6],[4,8],[5,6]],n:"Engpass wandert",d:"Warten vor Entscheid und Freigabe bestimmt die Dauer"},
- {l:"3 · Neu: mehr Vorhaben",s:"Organisation unverändert",seg:[[1,4],[0,22],[2,5],[0,40],[3,6],[4,8],[5,6]],n:"Langsamer als ohne Agenten",d:"Warteschlangen vor Entscheid und Freigabe wachsen",c:"bad"},
- {l:"4 · Neu: Organisation wächst mit",s:"Entscheidungsrechte, Prüfkapazität, Signale",seg:[[1,4],[0,2],[2,5],[0,3],[3,6],[4,8],[5,6]],n:"Wiederholt schneller",d:"Warten fällt weitgehend weg",c:"good"}];
+ {l:"2 · Neu: Agenten",s:"Arbeit kürzer, Entscheid und Sitzungsrhythmus unverändert",seg:[[1,4],[0,9],[2,8],[0,5],[3,6],[4,8],[5,6]],n:"Engpass wandert",d:"Der Entscheid fällt am selben Termin wie zuvor, davor wird länger gewartet"},
+ {l:"3 · Neu: mehr Vorhaben",s:"Organisation unverändert",seg:[[1,4],[0,22],[2,8],[0,40],[3,6],[4,8],[5,6]],n:"Langsamer als ohne Agenten",d:"Warteschlangen vor Entscheid und Freigabe wachsen",c:"bad"},
+ {l:"4 · Neu: Organisation wächst mit",s:"Entscheide häufiger und kürzer, Prüfkapazität wächst mit",seg:[[1,4],[0,2],[2,4],[0,2],[3,6],[4,8],[5,6],[9,0],[1,4],[0,2],[2,4],[0,2],[3,6],[4,8],[5,6]],n:"Wiederholt schneller",d:"Zwei Anpassungen in kürzerer Zeit als eine ohne Agenten",c:"good"}];
 const REF=FLOW[0].seg.reduce((s,x)=>s+x[1],0);
 function renderFlow(){
- $("#flowrows").innerHTML=FLOW.map(r=>`<div class="frow ${r.c||""}"><div class="lbl">${r.l}<small>${r.s}</small></div><div class="track">${r.seg.map(([k,w])=>`<span class="seg s${k}" style="width:${w}%" title="${STG[k]}"></span>`).join("")}<i class="ref" style="left:${REF}%"></i></div><div class="note"><b>${r.n}</b>${r.d}</div></div>`).join("");
+ $("#flowrows").innerHTML=FLOW.map(r=>`<div class="frow ${r.c||""}"><div class="lbl">${r.l}<small>${r.s}</small></div><div class="track">${r.seg.map(([k,w])=>k===9?`<span class="seg cyc" title="Nächste Anpassung"></span>`:`<span class="seg s${k}" style="width:${w}%" title="${STG[k]}"></span>`).join("")}<i class="ref" style="left:${REF}%"></i></div><div class="note"><b>${r.n}</b>${r.d}</div></div>`).join("");
 }
 
 /* ---------- Priorisierung ---------- */
