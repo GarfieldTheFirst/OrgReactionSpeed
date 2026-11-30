@@ -413,6 +413,25 @@ header.top{background:var(--deep);border-bottom:1px solid rgba(255,255,255,.14)}
 nav.main a{color:#fff;font-size:1rem;letter-spacing:.04em}
 nav.main a:hover{color:#d9f2e6}
 nav.main a.on{color:#fff;border-bottom-color:var(--yellow)}
+/* Grafik je Handlungsfeld: Kette von den Fragen über die Massnahmen zum Prinzip, schmal untereinander, breit nebeneinander */
+.kette{margin:0 0 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.kette .kg{border:1px solid var(--line2);padding:12px 14px;min-width:0;background:#fff}
+.kette .kg.kz{border:2px solid var(--deep);background:var(--mist)}
+.kette h4{margin:0 0 8px;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.kette ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.kette li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:2px 8px;background:var(--mist);padding:6px 9px;font-size:.9rem;line-height:1.35}
+.kette li>span:first-child{flex:1 1 8em;min-width:0}
+.kette .kz p{margin:0 0 6px;font-size:.95rem;line-height:1.35}.kette .kz p:last-child{margin:0}
+.kette .kz b{color:var(--deep)}
+.kette .kp{justify-self:center;width:2px;height:18px;background:var(--deep);position:relative}
+.kette .kp::after{content:"";position:absolute;left:-4px;bottom:0;width:8px;height:8px;border-right:2px solid var(--deep);border-bottom:2px solid var(--deep);transform:rotate(45deg)}
+.kette figcaption{margin-top:10px}
+@media (min-width:1180px){
+  .kette{grid-template-columns:118px 22px minmax(0,1fr) 22px 190px;align-items:center}
+  .kette .kp{width:18px;height:2px;justify-self:center}
+  .kette .kp::after{left:auto;right:0;bottom:-4px;transform:rotate(-45deg)}
+  .kette figcaption{grid-column:1/-1}
+}
 /* Navigation: Ziffer und Stand gehören zu den drei Schritten, auf breiten Bildschirmen in einer Zeile */
 nav.main a b{font-weight:inherit;margin-right:.4em}
 nav.main a i,nav.main a .sm{display:none}
@@ -1313,6 +1332,14 @@ function renderHF(){
   <div class="mono" style="color:var(--accent)">${f.ph} · ${f.eb}${nAns()?` · Rang ${order().indexOf(k)+1} von 6`:""}</div>
   <h3>Handlungsfeld ${k}, ${f.t}</h3>
   <p class="ziel">${f.ziel}</p>
+  <figure class="kette" aria-label="Von den Fragen ${fr.join(", ")} über ${f.m.length} Massnahmen zu ${f.p.map(p=>"Prinzip "+p).join(" und ")}">
+   <div class="kg"><h4>Fragen</h4><ul>${fr.map(id=>`<li><span>${id}</span>${atag(id)}</li>`).join("")}</ul></div>
+   <span class="kp" aria-hidden="true"></span>
+   <div class="kg"><h4>Massnahmen</h4><ul>${MQ[k].map((m,i)=>`<li><span>${esc(m[1])}</span>${mtag(k,i)}</li>`).join("")}</ul></div>
+   <span class="kp" aria-hidden="true"></span>
+   <div class="kg kz"><h4>${f.p.length>1?"Prinzipien":"Prinzip"}</h4>${f.p.map(p=>`<p><b>P${p}</b> ${esc(P[p-1].split(". ")[0])}.</p>`).join("")}</div>
+   <figcaption class="hint">Welche Fragen auf das Feld verweisen, welche Massnahmen dazugehören und welchem Prinzip sie dienen. Die Reihenfolge der Massnahmen ist keine Abfolge.</figcaption>
+  </figure>
   <div class="mono muted" style="margin-bottom:8px">Prinzipien</div>
   <div class="hfprinz">${f.p.map(p=>`<div><b>P${p}</b><span>${esc(P[p-1])}${evDetails(p)}</span></div>`).join("")}</div>
   ${(()=>{const ord=HF[k].m.map((_,i)=>i),li=i=>{const on=S.chk[k+"-"+i],t=mtyp(k,i);return `<li class="${on?"chk":""}"><input type="checkbox" id="m${k}-${i}" ${on?"checked":""}><label for="m${k}-${i}"><span><b>${esc(MQ[k][i][1])}${t!=="R"?` <em class="eff ${t}">${EFF[t]}</em>`:` <em class="eff pk" data-p="${PKOF[k+"-"+i]}" title="${esc(PAK[PKOF[k+"-"+i]-1].t)}">Paket ${PKOF[k+"-"+i]}</em>`}</b><small>${esc(f.m[i])}</small></span></label>${mtag(k,i)}</li>`;};
