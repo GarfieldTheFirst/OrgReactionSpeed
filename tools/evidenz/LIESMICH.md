@@ -7,16 +7,16 @@ node tools/evidenz/leitfaden.js index.html > leitfaden.json
 ```
 
 ```bash
-python3 -I tools/evidenz/build.py --db <Evidenzdatenbank.json> --vorlage tools/evidenz/template.html --aus evidenz/index.html --zulieferung <Ordner mit den CSV 1 bis 5> --leitfaden leitfaden.json --ueberleitung tools/evidenz/ueberleitung_lf15.json --validierung <Validierungsevidenz.json> --belege evidenz/belege.js
+python3 -I tools/evidenz/build.py --db <Evidenzdatenbank.json> --vorlage tools/evidenz/template.html --aus evidenz/index.html --kodierbuch <Kodierbuch.csv> --leitfaden leitfaden.json --rueckfuehrung tools/evidenz/rueckfuehrung_lf15.json --validierung <Validierungsevidenz.json> --belege evidenz/belege.js
 ```
 
-Die Evidenzdatenbank, die Validierungsevidenz und die CSV der Zulieferung liegen beim Autorenteam und gehören nicht in dieses Repository. `leitfaden.json` ist ein Zwischenergebnis und gehört ebenfalls nicht hinein.
+Die Evidenzdatenbank (Stand L003), die Validierungsevidenz und das Kodierbuch liegen beim Autorenteam und gehören nicht in dieses Repository. `leitfaden.json` ist ein Zwischenergebnis und gehört ebenfalls nicht hinein.
 
 ## Woher die Zuordnung kommt
 
-Die Zulieferung des Autorenteams ordnet Belegstellen den Aussagen und Massnahmen von Fassung 14 zu (zwölf Prinzipien, fünf Zusammenhänge). `ueberleitung_lf15.json` leitet diese Zuordnung nach dem Inhalt der Massnahmen auf die Schlussfassung über. Wortlaut, Prinzipien, Zusammenhänge und Massnahmen liest `leitfaden.js` direkt aus `index.html`. Die Überleitung ist eine Setzung und vom Autorenteam zu prüfen. Liegt eine eigene Zuordnung zur Schlussfassung vor, ersetzt sie diese Datei.
+`rueckfuehrung_lf15.json` enthält die Rückführungstabelle aus Anhang E der Arbeit: je Massnahme das Prinzip, die Fragen und die Kennungen der Evidenzeinheiten. Wortlaut, Prinzipien, Zusammenhänge und Massnahmen liest `leitfaden.js` direkt aus `index.html`. Das Bauskript bricht ab, wenn eine Kennung in der Datenbank fehlt oder eine Massnahme nicht zum Leitfaden passt.
 
-Ohne `--leitfaden` und `--ueberleitung` zeigt der Browser die Zuordnung zu Fassung 14 unverändert.
+Je Prinzip zeigt der Browser die Belege seiner Massnahmen. Die Zahl der Gespräche je Zusammenhang und Prinzip stammt aus der Auszählung der Evidenzstärke und steht in `index.html` (`ZUS`, `EV`). Die Listen der Einheiten zu dieser Auszählung sind nicht hinterlegt. Kernbefund, Zusammenhänge und Voraussetzung führen deshalb keine einzelnen Belege.
 
 ## Validierung
 

@@ -108,6 +108,9 @@ mark{background:#f1f18a;color:inherit;padding:0 1px}
 .ueb .mehr{margin:12px 0 0}
 .note{background:#fbfbe6;border-left:5px solid var(--yellow);padding:12px 16px;margin:0 0 22px;font-size:.9rem;max-width:96ch}
 .as .x{margin:0 0 12px;max-width:80ch}
+.ms td b{display:block}
+.as .zz{font-size:.85rem;color:var(--muted);margin:0 0 4px}
+.as .off{font-size:.88rem;color:var(--soft);margin:12px 0 0;font-style:italic}
 .ms td small{display:block;color:var(--soft);font-size:.75rem;font-family:var(--mono)}
 .vbar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;margin:0 0 18px}
 .vbar h3{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
@@ -281,10 +284,12 @@ const ZN=a=>a.art==="z";
 function ref(r,ein){
  const lab=r[0].replace(/^ID-(\d+)-/,"ID $1 "),cl=`ref s${r[1]}${ein?" ein":""}`;
  return `<button type="button" class="${cl}" data-ids="${r[2].join(",")}" data-st="${r[1]}" data-lab="${lab}" aria-expanded="false" title="${SL[r[1]]}">${lab}</button>`;}
+const EI={};E.forEach(e=>EI[e.id]=e.i);
+const HASST=[...AUS,...MAS].some(a=>a.r.some(r=>r[1]!==0)), HASEIN=AUS.some(a=>a.r.some(r=>r[3]));
 function sum(rs){
- const gs=[...new Set(rs.map(r=>r[0].slice(0,5)))],grp=[...new Set(gs.map(i=>(FALL.find(f=>f.i===i)||{}).g))].filter(Boolean);
- return `${rs.length} ${rs.length===1?"Stelle":"Stellen"} aus ${gs.length} ${gs.length===1?"Gespräch":"Gesprächen"}, ${GR.filter(g=>grp.includes(g)).map(g=>GN[g]).join(", ")}`;}
-function mrow(m){return `<tr><td>${m.id?`<small>Handlungsfeld ${m.hf}, Massnahme ${m.id.split("-")[1]}</small>`:""}${esc(m.m)}${m.p.length>1&&m.p[0]!=="alle"?` <span class="hint">(${m.p.join(", ")})</span>`:""}</td><td>${m.r.length?`<div class="refs">${m.r.map(r=>ref(r)).join("")}</div>`:`<span class="hint">${esc(m.h||"keine Belegstelle")}</span>`}</td></tr>`;}
+ const gs=[...new Set(rs.flatMap(r=>r[2].length?r[2].map(i=>EI[i]):[r[0].slice(0,5)]))],grp=[...new Set(gs.map(i=>(FALL.find(f=>f.i===i)||{}).g))].filter(Boolean);
+ return `${rs.length} ${rs.length===1?"Beleg":"Belege"} aus ${gs.length} ${gs.length===1?"Gespräch":"Gesprächen"}, ${GR.filter(g=>grp.includes(g)).map(g=>GN[g]).join(", ")}`;}
+function mrow(m){return `<tr><td>${m.id?`<small>Handlungsfeld ${m.hf}, Massnahme ${m.id.split("-")[1]}${(m.fr||[]).length?" · "+m.fr.join(", "):""}</small>`:""}${m.t?`<b>${esc(m.t)}</b>`:""}${esc(m.m)}${m.p.length>1&&m.p[0]!=="alle"?` <span class="hint">(${m.p.join(", ")})</span>`:""}</td><td>${m.r.length?`<div class="refs">${m.r.map(r=>ref(r)).join("")}</div>`:`<span class="hint">${esc(m.h||"kein Beleg")}</span>`}</td></tr>`;}
 function acard(a){
  const st=a.r.filter(r=>!r[3]),ein=a.r.filter(r=>r[3]),ms=MAS.filter(m=>m.p.includes(a.k));
  const ids=[...new Set(a.r.flatMap(r=>r[1]===0?r[2]:[]))];
@@ -292,14 +297,16 @@ function acard(a){
  ${ZN(a)?"":`<p class="w">${esc(a.w)}</p>`}
  ${a.x?`<p class="x">${esc(a.x)}</p>`:""}
  ${a.b?`<div class="lab">${esc(a.bl||"Begründung")}</div><p class="b">${esc(a.b)}</p>`:""}
- <div class="lab">Stützende Belegstellen<small>${sum(st)}</small></div><div class="refs">${st.map(r=>ref(r)).join("")}</div>
+ ${a.z?`<p class="zz">${esc(a.z)}</p>`:""}
+ ${st.length?`<div class="lab">${esc(a.rl||"Stützende Belegstellen")}<small>${sum(st)}</small></div><div class="refs">${st.map(r=>ref(r)).join("")}</div>`:""}
+ ${a.offen&&!a.r.length?`<p class="off">${esc(a.offen)}</p>`:""}
  ${ein.length?`<div class="lab">Einschränkende Belegstellen<small>${sum(ein)}</small></div><div class="refs">${ein.map(r=>ref(r,1)).join("")}</div>`:""}
  ${ids.length?`<p style="margin:14px 0 0"><button class="btn" data-ids="${ids.join(",")}" data-st="0" data-lab="Alle ${ids.length} Evidenzeinheiten dieser Aussage" data-all="${ids.length}" aria-expanded="false">Alle ${ids.length} Evidenzeinheiten zeigen</button></p>`:""}
  ${ms.length?`<details><summary>${ms.length} ${ms.length===1?"Massnahme":"Massnahmen"} zu diesem Prinzip</summary><table class="ms">${ms.map(mrow).join("")}</table></details>`:""}</article>`;}
 function ueber(alle){
  const kern=AUS.find(a=>a.k==="Kernbefund"),zs=AUS.filter(ZN),ps=AUS.filter(a=>a.art==="p"),vz=zs.filter(a=>a.kurz==="V").length;
- const li=a=>{const n=a.r.filter(r=>!r[3]).length;return `<li><button type="button" data-j="${aid(a.k)}"><b>${esc(a.kurz||a.k)}</b><span>${esc(a.w)}</span><small>${n} ${n===1?"Stelle":"Stellen"}</small></button></li>`;};
- return `<section class="ueb" aria-label="Übersicht">${kern?`<div class="kern"><div class="lab">Kernbefund</div><p>${esc(kern.w)}</p><button type="button" data-j="${aid(kern.k)}">Belegstellen ansehen</button></div>`:""}
+ const li=a=>{const n=a.r.filter(r=>!r[3]).length;return `<li><button type="button" data-j="${aid(a.k)}"><b>${esc(a.kurz||a.k)}</b><span>${esc(a.w)}</span><small>${a.z?esc(a.z.replace("Gespräche: ","")):n+(n===1?" Beleg":" Belege")}</small></button></li>`;};
+ return `<section class="ueb" aria-label="Übersicht">${kern?`<div class="kern"><div class="lab">Kernbefund</div><p>${esc(kern.w)}</p><button type="button" data-j="${aid(kern.k)}">Zur Aussage</button></div>`:""}
  <div class="cols"><div><h3>${zs.length-vz} Zusammenhänge${vz?" und eine Voraussetzung":""}</h3><ol>${zs.map(li).join("")}</ol>${alle?`<p class="mehr"><button type="button" class="chip" data-j="a-alle">Übergreifende Elemente des Leitfadens</button></p>`:""}</div>
  <div><h3>${ps.length} Prinzipien</h3><ol>${ps.map(li).join("")}</ol></div></div></section>`;}
 function aussagen(){
@@ -308,8 +315,8 @@ function aussagen(){
  $("#v-aussagen").innerHTML=`<p class="hint" style="margin-top:0;max-width:86ch">Der Kernbefund, die Zusammenhänge und die Prinzipien des Leitfadens${D.fassung?" ("+esc(D.fassung)+")":""} im Überblick. Ein Klick auf eine Zeile führt zur Aussage mit ihren Belegstellen.</p>
  ${D.hinweis?`<p class="note">${esc(D.hinweis)}</p>`:""}
  ${ueber(alle.length)}
- <p class="hint" style="max-width:86ch">Ein Klick auf eine Belegstelle klappt die Evidenzeinheit direkt darunter auf, ein zweiter Klick schliesst sie wieder.</p>
- <div class="leg"><span class="ref s0">ID 01 P0098</span> Evidenzeinheit zu diesem Absatz <span class="ref s1">ID 01 P0097</span> Evidenzeinheit im angrenzenden Absatz <span class="ref s2">ID 05 P0140</span> Absatz ohne aktive Evidenzeinheit <span class="ref s0 ein">ID 01 P0037</span> schränkt die Aussage ein</div>
+ <p class="hint" style="max-width:86ch">Ein Klick auf einen Beleg klappt die Evidenzeinheit direkt darunter auf, ein zweiter Klick schliesst sie wieder.</p>
+ ${HASST||HASEIN?`<div class="leg"><span class="ref s0">Beleg</span> Evidenzeinheit ${HASST?`<span class="ref s1">Beleg</span> Evidenzeinheit im angrenzenden Absatz <span class="ref s2">Beleg</span> Absatz ohne aktive Evidenzeinheit `:""}${HASEIN?`<span class="ref s0 ein">Beleg</span> schränkt die Aussage ein`:""}</div>`:""}
  ${AUS.map(acard).join("")}
  ${alle.length?`<article class="as" id="a-alle"><div class="hd"><h2>Übergreifende Elemente des Leitfadens</h2></div><table class="ms">${alle.map(mrow).join("")}</table></article>`:""}`;
  const v=$("#v-aussagen");
@@ -385,12 +392,11 @@ function hinweise(){
  <li><b>Absatz der Kodierfassung.</b> Die Fundstelle, etwa ID-01-P0035 für Absatz 35 im Gespräch ID 01. Die Kodierfassungen liegen beim Autorenteam.</li>
  <li><b>Fall.</b> ET steht für etablierte Unternehmen, EX für Experten, AI für AI-First Firms.</li></ul>
  <h2>Aussagen des Leitfadens und ihre Belegstellen</h2>
- <p>Die Ansicht «Aussagen des Leitfadens» führt den Kernbefund, die Zusammenhänge und die Prinzipien auf die Stellen in den Gesprächen zurück. ${esc(D.hinweis||"Die Zuordnung stammt vom Autorenteam.")}</p>
- <ul><li><b>Evidenzeinheit zu diesem Absatz.</b> Der zitierte Absatz ist in der Datenbank als Evidenzeinheit kodiert. Der Klick klappt sie unter der Stelle auf.</li>
+ <p>Die Ansicht «Aussagen des Leitfadens» zeigt den Kernbefund, die Zusammenhänge, die Prinzipien und die Massnahmen des Leitfadens mit ihren Belegen. ${esc(D.hinweis||"Die Zuordnung stammt vom Autorenteam.")}</p>
+ ${HASST?`<ul><li><b>Evidenzeinheit zu diesem Absatz.</b> Der zitierte Absatz ist in der Datenbank als Evidenzeinheit kodiert. Der Klick klappt sie unter der Stelle auf.</li>
  <li><b>Evidenzeinheit im angrenzenden Absatz.</b> Der zitierte Absatz selbst trägt keine Einheit, der Absatz davor oder danach schon. Der Klick zeigt diese benachbarte Einheit.</li>
- <li><b>Absatz ohne aktive Evidenzeinheit.</b> Die Stelle ist in der Arbeit zitiert, in diesem Datenstand aber nicht als aktive Einheit geführt. Sie lässt sich nur in der Kodierfassung nachlesen.</li>
- <li><b>Einschränkende Belegstelle.</b> Eine Stelle, die der Aussage widerspricht oder ihre Reichweite begrenzt.</li></ul>
- <p>Die Zahl der Gespräche je Aussage zählt die hier aufgeführten Belegstellen aus. Sie ist kein Mass für das Gewicht eines Befunds.</p>
+ <li><b>Absatz ohne aktive Evidenzeinheit.</b> Die Stelle ist in der Arbeit zitiert, in diesem Datenstand aber nicht als aktive Einheit geführt. Sie lässt sich nur in der Kodierfassung nachlesen.</li></ul>`:""}
+ <p>Ein Beleg ist eine Evidenzeinheit, benannt mit Fall und Kennung, etwa ET-02 EDB-000090. Die Zahl der Belege je Massnahme ist kein Mass für das Gewicht eines Befunds.</p>
  ${Object.keys(KB).length?`<h2>Kodierbuch</h2><div class="scroll"><table class="kb"><thead><tr><th>Code</th><th>Name</th><th>Bereich</th><th>Definition</th><th>Ausprägungen</th></tr></thead><tbody>${CODES.map(c=>KB[c]?`<tr><td>${c}</td><td>${esc(KB[c].n)}</td><td>${esc(KB[c].b)}</td><td>${esc(KB[c].d)}</td><td>${esc(KB[c].a)}</td></tr>`:"").join("")}</tbody></table></div>`:""}
  ${VAL?`<h2>Validierung</h2><p>Die Ansicht «Validierung» zeigt ${VAL.d.length} kodierte Befunde aus ${VAL.faelle.length} Validierungsgesprächen zum Leitfaden (Datenstand ${esc(VAL.stand)}). Ein Urteil hält fest, ob ein Prüfkriterium aus Sicht der befragten Person erfüllt ist. Ein Indiz ist eine Beobachtung, die ein Urteil stützt oder einschränkt. Ein Änderungswunsch ist ausdrücklich geäussert oder aus Kritik abgeleitet. Befunde mit dem Vermerk «getrennt zu berichten» gehen nicht in die gemeinsame Auswertung ein. Wörtliche Aussagen und das Datum der Gespräche sind nicht enthalten, weil sie für eine Veröffentlichung nicht freigegeben sind.</p>`:""}
  <h2>Grenzen der Daten</h2><ul>${D.grenzen.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>
