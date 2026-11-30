@@ -290,7 +290,7 @@ th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 .belst{margin-left:14px;color:var(--warn)}
 .q .qh{clear:both;margin:-4px 0 12px;max-width:80ch}
 .evb{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;margin-right:4px;white-space:nowrap}
-.evb.z{background:var(--deep);color:#fff}.evb.f{background:#d5ebdf;color:var(--ok)}.evb.e{background:#f1e3b0;color:#6e5410}.evb.n{background:var(--warnbg);color:var(--warn);border:1px solid var(--warnline)}
+.evb.z,.evb.v{background:var(--deep);color:#fff}.evb.f{background:#d5ebdf;color:var(--ok)}.evb.e{background:#f1e3b0;color:#6e5410}.evb.n{background:var(--warnbg);color:var(--warn);border:1px solid var(--warnline)}
 details.ev{margin-top:8px;font-size:.84rem;color:var(--muted)}
 details.ev summary{cursor:pointer;list-style:none;line-height:1.5}
 details.ev summary::-webkit-details-marker{display:none}
@@ -413,6 +413,8 @@ header.top{background:var(--deep);border-bottom:1px solid rgba(255,255,255,.14)}
 nav.main a{color:#fff;font-size:1rem;letter-spacing:.04em}
 nav.main a:hover{color:#d9f2e6}
 nav.main a.on{color:#fff;border-bottom-color:var(--yellow)}
+/* Smartphone: alle Abschnitte erreichbar machen. Der aktive Punkt rückt in die Mitte, der Rand zeigt, dass die Leiste weiterläuft. */
+@media (max-width:640px){nav.main a{font-size:.86rem;letter-spacing:0;padding:0 9px}nav.main{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:28px}}
 .progress{background:var(--yellow)}
 .hero{position:relative;background:var(--deep);margin-bottom:48px}
 .hero::before{content:"";position:absolute;top:0;bottom:-48px;left:max(24%,calc(50% - 300px));right:max(0px,calc(50% - 720px));background:var(--panel)}
@@ -611,8 +613,8 @@ dialog .dh{background:var(--panel)}
     </div>
     <ul class="facts">
       <li><b>13</b>ausgewertete Experteninterviews</li>
-      <li><b>12</b>Prinzipien</li>
-      <li><b>14</b>Fragen zur Standortbestimmung</li>
+      <li><b>8</b>Prinzipien</li>
+      <li><b>11</b>Fragen zur Standortbestimmung</li>
       <li><b>6</b>Handlungsfelder</li>
     </ul>
   </div>
@@ -624,7 +626,7 @@ dialog .dh{background:var(--panel)}
     <div class="worum">
       <div><b>Ein Beispiel</b>Ein Grillstand verkauft Schweinswürste. Immer mehr Gäste fragen nach Halal-Würsten. Mehr Würste zu braten oder sie günstiger herzustellen, hilft hier nicht. Der Stand muss das neue Bedürfnis bemerken und seinen Ablauf umbauen: ein zweites Sortiment, getrennt hergestellt und getrennt gebraten. Um diese Fähigkeit geht es im Leitfaden.</div>
       <div><b>Was ein Kundensignal ist</b>Ein Hinweis darauf, dass sich ein Bedürfnis verschiebt. Am Grillstand sind es die Fragen nach Halal-Würsten. Im Unternehmen sind es gehäufte Anfragen nach etwas, das Sie nicht anbieten, oder wiederkehrende Beschwerden.</div>
-      <div><b>Und die Effizienz?</b>Die meisten erwarten von agentischer KI zuerst tiefere Kosten und mehr Tempo im Innern. Dieser Leitfaden setzt beim Kunden an. Er fragt, wie schnell Ihr Unternehmen ein verändertes Bedürfnis erkennt und sein Angebot anpasst.</div>
+      <div><b>Und die Effizienz?</b>Die meisten erwarten von agentischer KI zuerst tiefere Kosten und mehr Tempo im Innern. Dieser Leitfaden setzt beim Kunden an. Er fragt, wie schnell Ihr Unternehmen ein verändertes Bedürfnis erkennt und sein Angebot anpasst. Wer im Gremium um Zustimmung wirbt, benennt den erwarteten Nutzen als kürzere Reaktion auf Kunden. Ob es dazu einen formalen Business Case braucht, hängt von der Reife des Unternehmens ab.</div>
     </div>
   </div>
 </section>
@@ -633,7 +635,7 @@ dialog .dh{background:var(--panel)}
   <div class="wrap">
     <div class="sec-head"><span class="mono">Kernbefund</span><h2>Der Engpass wandert</h2><p class="frame">Der Leitfaden blickt von aussen nach innen. Er fragt, wie schnell ein Unternehmen auf seine Kunden reagiert. Interne Effizienz ist nicht sein Thema.</p></div>
     <div class="kern">
-      <p class="big">Agentische KI verkürzt die Arbeit in jedem Schritt, am stärksten in der Umsetzung. Danach bestimmen die <b>Wartezeiten vor Entscheidung und Freigabe</b>, wie schnell ein Unternehmen auf seine Kunden reagiert.</p>
+      <p class="big">Agentische KI verkürzt die Umsetzung. Danach bestimmen die <b>Wartezeiten vor Entscheid und Freigabe</b>, wie schnell ein Unternehmen auf seine Kunden reagiert.</p>
       <ol class="kpts">
         <li><span><b>Reaktionsfähig</b> ist, wer verschobene Kundenbedürfnisse wiederholt erfüllt, ohne dass jede vergleichbare Anpassung länger dauert.</span></li>
         <li><span><b>Mehr Vorhaben, gleiche Organisation:</b> Entscheid und Freigabe stauen sich, das Unternehmen wird mit jedem Vorhaben langsamer. Agenten ohne Überblick erzeugen zusätzliche Koordinationslast.</span></li>
@@ -664,7 +666,7 @@ dialog .dh{background:var(--panel)}
       <div>
         <div class="mono">Nächster Schritt</div>
         <h3>Wo steht Ihr Unternehmen?</h3>
-        <p>14 Fragen, getrennt je Führungsstufe. Daraus entstehen die Prioritäten, die Massnahmen und eine Roadmap für Ihr Unternehmen.</p>
+        <p>11 Fragen, getrennt je Führungsstufe. Daraus entstehen die Prioritäten, die Massnahmen und eine Roadmap für Ihr Unternehmen.</p>
       </div>
       <div class="cta-btns">
         <a class="btn primary" href="#standort">Standortbestimmung starten <span class="arr" aria-hidden="true">→</span></a>
@@ -678,14 +680,14 @@ dialog .dh{background:var(--panel)}
   <div class="wrap">
     <div class="sec-head"><span class="mono">Vorgehen</span><h2>In drei Schritten zur Roadmap</h2></div>
     <div class="weg">
-      <a class="step" href="#standort"><span class="num">1</span><h3>Standort bestimmen</h3><p>14 Fragen, je Führungsstufe getrennt beantwortet. Abweichungen zwischen den Stufen sind ein Befund.</p><div class="viz sq" id="viz1" aria-hidden="true"></div><div class="st" id="st1"></div></a>
+      <a class="step" href="#standort"><span class="num">1</span><h3>Standort bestimmen</h3><p>11 Fragen, je Führungsstufe getrennt beantwortet. Abweichungen zwischen den Stufen sind ein Befund.</p><div class="viz sq" id="viz1" aria-hidden="true"></div><div class="st" id="st1"></div></a>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
       <a class="step" href="#tage"><span class="num">2</span><h3>Roadmap</h3><p>Die Antworten ordnen die Handlungsfelder und verteilen Beschlusspakete und Vorhaben auf vier Etappen.</p><div class="viz rmini" id="viz2" aria-hidden="true"></div><div class="st" id="st2"></div></a>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
       <a class="step" href="#felder"><span class="num">3</span><h3>Handlungsfelder</h3><p>Nachschlagewerk: Prinzipien, Massnahmen, Indikator und Warnsignal je Feld.</p><div class="viz pchips" id="viz3" aria-hidden="true"></div><div class="st" id="st3"></div></a>
     </div>
     <div class="weg-meta">
-      <div><b>Für wen</b>Geschäftsleitungen etablierter Unternehmen mit informationsdichtem Geschäftsmodell. Vorausgesetzt ist ein Grundverständnis davon, was KI und Agenten leisten. Fachwissen braucht es nicht.</div>
+      <div><b>Für wen</b>Geschäftsleitungen etablierter, grosser Unternehmen mit 250 oder mehr Mitarbeitenden oder mehr als 50 Mio. EUR Umsatz und informationsdichtem Geschäftsmodell, etwa Finanzdienstleister, wissensintensive Dienstleister für Geschäftskunden und Softwareanbieter. Vorausgesetzt sind Grundkenntnisse zu KI und erste eigene Erfahrung mit generativer KI. Der Leitfaden ist für eine begleitete Sitzung gedacht.</div>
       <div><b>Vor der Sitzung</b>Kernbefund lesen, Schritt 1 je Führungsstufe getrennt ausfüllen, Zahlen zu F8 bei Sicherheit, Recht und Datenschutz einholen</div>
       <div><b>In der Sitzung, rund ein halber Tag</b>Abweichungen besprechen, Startfeld wählen, Roadmap beschliessen</div>
     </div>
@@ -695,7 +697,7 @@ dialog .dh{background:var(--panel)}
 <section id="standort">
   <div class="wrap">
     <div class="sec-head"><span class="mono">Schritt 1 · Standortbestimmung</span><h2>Wo steht Ihr Unternehmen heute?</h2></div>
-    <p class="intro">Massgeblich ist der heutige Zustand, nicht die Absicht. Die Antworten B und C zählen nur mit Beleg. Wer keinen Fall und keine Zahl nennen kann, wird eine Stufe tiefer gewertet. Wer eine Frage nicht beantworten kann, wählt «Weiss ich nicht».</p>
+    <p class="intro"><b>Alle elf Fragen beziehen sich auf eine Angebotsanpassung</b>, also darauf, wie Ihr Unternehmen ein verändertes Kundenbedürfnis erkennt, darüber entscheidet und es erfüllt. Massgeblich ist der heutige Zustand, nicht die Absicht. Die Antworten B und C zählen nur mit Beleg. Wer keinen Fall und keine Zahl nennen kann, wird eine Stufe tiefer gewertet. Wer eine Frage nicht beantworten kann, wählt «Weiss ich nicht».</p>
     <p class="hint evnote">Die Fragen übersetzen die Kategorien, nach denen die Gespräche ausgewertet wurden, in beobachtbare Stufen. Die Regel für das Startfeld war vor der Erhebung festgelegt. <a href="#evidenz">Herleitung</a></p>
     <div class="weg-meta vorab" id="vorab">
       <div><b>Getrennt ausfüllen, gemeinsam vergleichen</b>Mehrere Personen aus der Geschäftsleitung und aus weiteren Führungsstufen füllen getrennt aus. Jede erhält einen Ergebniscode. Die Abweichungen zwischen den Codes eröffnen die Sitzung.</div>
@@ -731,7 +733,7 @@ dialog .dh{background:var(--panel)}
     <div id="v-vergleich" hidden>
       <div class="card">
         <p>Sammeln Sie die Ergebniscodes aller Beteiligten und fügen Sie sie hier ein, ein Code pro Zeile. Der Vergleich zeigt je Frage die Antworten je Stufe und markiert, wo die Geschäftsleitung günstiger antwortet als die übrigen Stufen. Wo die Antworten auseinanderliegen oder ein Beleg fehlt, klären Sie die Frage in der Sitzung und halten die Einigung fest. Der gemeinsame Stand kann danach Roadmap und Handlungsfelder steuern.</p>
-        <textarea id="codes" placeholder="RF1-GL-ABACBAABCBAACB&#10;RF1-F2-AAABBAAACBAAAB"></textarea>
+        <textarea id="codes" placeholder="RF2-GL-ABACBAABCBA&#10;RF2-F2-AAABBAAACBA"></textarea>
         <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
           <button class="btn primary" id="vergleichen">Vergleichen</button>
           <span class="hint" id="vfehler"></span>
@@ -760,15 +762,13 @@ dialog .dh{background:var(--panel)}
         <li>Zahlen zu F8 und F10 beschaffen</li></ul></div>
       <div class="card"><div class="mono" style="color:var(--accent)">Etappe 2</div><h3>Zielbild</h3><ul>
         <li>Festlegen, was agentische KI bewirken soll und was nicht</li>
-        <li>Entscheidungsmatrix für die drei häufigsten Anpassungstypen</li>
+        <li>Wenige Freigabeinstanzen für die häufigsten Anpassungstypen benennen</li>
         <li>Durchsatz der Freigabestellen messen</li>
         <li>Erprobungsteam mit GL-Auftrag bilden</li>
-        <li>Agentenregister anlegen</li>
         <li>Zwischenrunde der Standortbestimmung in der Geschäftsleitung mit Vergleich zur ersten Runde</li></ul></div>
       <div class="card"><div class="mono" style="color:var(--accent)">Etappe 3</div><h3>Erste Ergebnisse</h3><ul>
         <li>Zwei kleine, messbare Vorhaben mit Enddatum und Abbruchkriterium starten, ausgehend von einem Kundensignal</li>
         <li>Erstes geklärtes Thema an die Linie übergeben</li>
-        <li>Vorhabenliste mit den nicht verfolgten Vorhaben beschliessen</li>
         <li>Zweite vollständige Runde der Standortbestimmung über alle Führungsstufen, danach regelmässig</li></ul></div>
     </div>
   </div>
@@ -793,13 +793,13 @@ dialog .dh{background:var(--panel)}
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
       <div class="cstep"><span class="mono">Erhebung</span><h3>13 Experteninterviews</h3><ul><li>5 etablierte Unternehmen, 4 Experten, 4 AI-First Firms</li><li>425 Evidenzeinheiten mit 587 Zuordnungen in 22 Kategorien</li><li>167 aus etablierten Unternehmen, 102 von Experten, 156 aus AI-First Firms</li></ul></div>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-      <div class="cstep"><span class="mono">Modell</span><h3>5 Zusammenhänge</h3><ul><li>verdichtet aus Kategorien und Barrieren</li><li>gewichtet nach Relevanz und Kontrast, nicht nach Häufigkeit</li><li>daraus 12 Prinzipien mit Ziel und Herkunft</li></ul></div>
+      <div class="cstep"><span class="mono">Modell</span><h3>4 Zusammenhänge, 1 Voraussetzung</h3><ul><li>verdichtet aus Kategorien und Barrieren</li><li>aufgenommen ab einer Schwelle von drei Gesprächen aus zwei Gruppen</li><li>daraus 8 Prinzipien mit Ziel und Herkunft</li></ul></div>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-      <div class="cstep"><span class="mono">Leitfaden</span><h3>Artefakt</h3><ul><li>14 Fragen zur Standortbestimmung</li><li>6 Handlungsfelder entlang der vier Phasen nach Gassmann et al.</li><li>47 Massnahmen einzeln auf Prinzip, Literatur und Gesprächsstellen zurückgeführt</li></ul></div>
+      <div class="cstep"><span class="mono">Leitfaden</span><h3>Artefakt</h3><ul><li>11 Fragen zur Standortbestimmung</li><li>6 Handlungsfelder entlang der vier Phasen nach Gassmann et al.</li><li>26 Massnahmen einzeln auf Prinzip, Frage und Gesprächsstellen zurückgeführt</li></ul></div>
     </div>
     <p class="hint" style="margin-top:12px">Branchen der Gespräche: Sensorik und Messtechnik, Detailhandel, Telekommunikation und IT-Dienstleistungen, Wirtschaftsprüfung und Beratung, Management- und IT-Beratung, IT-Beratung und digitale Transformation, Softwareentwicklung, Unternehmenssoftware, KI-Software, Bankwesen.</p>
 
-    <h3 class="rm-h">Fünf Zusammenhänge aus der Auswertung</h3>
+    <h3 class="rm-h">Vier Zusammenhänge und eine Voraussetzung</h3>
     <div class="zus" id="zusliste"></div>
 
     <h3 class="rm-h">Barrieren: Literatur und Befund</h3>
@@ -807,12 +807,12 @@ dialog .dh{background:var(--panel)}
     <div class="tablewrap"><table class="bartab" id="bartab"></table></div>
 
     <h3 class="rm-h">Stärke der Belege je Prinzip</h3>
-    <p class="hint">Die Zahl der Gespräche je Prinzip und je Zusammenhang gibt den Stand nach elf ausgewerteten Gesprächen wieder. Die Neuauszählung mit dreizehn Gesprächen steht aus.</p>
+    <p class="hint">Gezählt sind die Gespräche, die ein Prinzip oder einen Zusammenhang in der weiten Zählung stützen, auf Basis der Evidenzdatenbank mit dreizehn Gesprächen (Stand L003) und der Gegenprobe vom 27. November 2026.</p>
     <div class="tablewrap"><table class="bartab" id="evtab"></table></div>
 
     <div class="grid g2" style="margin-top:36px">
-      <div class="card"><div class="mono muted">Stand der Prüfung</div><p style="margin:8px 0 0">Stufe 1, die Prüfung auf Vollständigkeit und Konsistenz gegen das Analyseraster, ist abgeschlossen. Stufe 2 mit unabhängigen Experten läuft, bisher mit zwei Gesprächen in einem Industrieunternehmen und einem Beratungsunternehmen. Stufe 3 in einer moderierten Sitzung einer Geschäftsleitung steht aus. Die drei Hypothesen lassen sich mit Gesprächsdaten weder bestätigen noch verwerfen; dafür braucht es gemessene Durchlaufzeiten und Vergleichspaare.</p></div>
-      <div class="card"><div class="mono muted">Lesart</div><p style="margin:8px 0 0">Validierungsfassung, Stand der Auswertung 16. November 2026. Die Kodierung ist je Gespräch von einem Mitglied des Autorenteams konsolidiert und freigegeben. Die Gewichtung zugunsten der Organisation ist als Tendenz zu lesen, nicht als Befund. Die Seite der AI-First Firms stützt sich auf vier Gespräche, davon drei mit kleinen Unternehmen.</p></div>
+      <div class="card"><div class="mono muted">Stand der Prüfung</div><p style="margin:8px 0 0">Stufe 1, die Prüfung auf Vollständigkeit und Konsistenz gegen das Analyseraster, ist abgeschlossen. Stufe 2 mit unabhängigen Personen umfasst drei Gespräche, eines in einem Industrieunternehmen und zwei in Beratungsunternehmen. Die Schlussfassung selbst ist von keiner Validierungsperson beurteilt. Stufe 3 in einer moderierten Sitzung einer Geschäftsleitung steht aus. Die drei Hypothesen lassen sich mit Gesprächsdaten weder bestätigen noch verwerfen; dafür braucht es gemessene Durchlaufzeiten und Vergleichspaare.</p></div>
+      <div class="card"><div class="mono muted">Lesart</div><p style="margin:8px 0 0">Schlussfassung, Stand der Auswertung 16. November 2026 (Evidenzdatenbank L003). Die Kodierung ist je Gespräch von einem Mitglied des Autorenteams konsolidiert und freigegeben. Die Gewichtung zugunsten der Organisation ist als Tendenz zu lesen, nicht als Befund. Die Seite der AI-First Firms stützt sich auf vier Gespräche, davon drei mit kleinen Unternehmen.</p></div>
     </div>
 
     <h3 class="rm-h">Literatur</h3>
@@ -824,11 +824,11 @@ dialog .dh{background:var(--panel)}
   <div class="wrap">
     <div class="sec-head"><span class="mono">Grenzen</span><h2>Wofür der Leitfaden nicht gilt</h2></div>
     <div class="grenz">
-      <div><b>Geltungsbereich</b>Nicht für sicherheitskritische Systeme mit garantierter Korrektheit und nicht für zulassungspflichtige Produktentwicklung. Für Anbieter reiner Standardprodukte gilt Handlungsfeld 2 für die Produktentwicklung, nicht für den einzelnen Verkauf.</div>
+      <div><b>Geltungsbereich</b>Nicht für sicherheitskritische Systeme mit garantierter Korrektheit und nicht für zulassungspflichtige Produktentwicklung. Für Anbieter reiner Standardprodukte ist Handlungsfeld 2 nur eingeschränkt einschlägig. Verbindliche externe Vorgaben zur Freigabe lassen sich nicht wegoptimieren, Handlungsfeld 3 verkürzt den Weg dorthin und nicht die Vorgabe selbst.</div>
       <div><b>Nicht behandelt</b>Die Sicht von innen: wo intern Zeit und Kosten anfallen, ob sich ein Vorhaben rechnet und wie Agenten gebaut werden. Der Leitfaden setzt die schnellere Umsetzung voraus und behandelt die Schnittstelle zum Kunden.</div>
       <div><b>Grundlage</b>Literatur und dreizehn Experteninterviews, davon vier mit AI-First Firms. <a href="#evidenz">Methodik und Quellen</a></div>
       <div><b>Ertragsmodell</b>Wer nach Aufwand abrechnet, kann die Empfehlungen nur begrenzt umsetzen.</div>
-      <div><b>Wirkung und Kosten</b>Wirkung nicht gemessen, die Nutzenerwartung wird in der Validierung erhoben. Kosten agentischer Systeme nicht bewertet.</div>
+      <div><b>Wirkung und Kosten</b>Wirkung nicht gemessen. Die Schlussfassung ist von keiner Validierungsperson beurteilt. Kosten agentischer Systeme nicht bewertet.</div>
     </div>
   </div>
 </section>
@@ -836,14 +836,14 @@ dialog .dh{background:var(--panel)}
 <footer>
   <div class="wrap">
     <p><b>Reaktionsfähig mit agentischer KI</b>. Ergebnis der Masterarbeit «Organisationale Reaktionsfähigkeit im Zeitalter agentischer KI», Executive MBA in Business Engineering, Universität St.Gallen. Andreas Klopp, Dario Meier, Gerrit Alexander Schatte.</p>
-    <p>Fassung 14 vom 22. November 2026. Validierungsfassung. Die Herleitung jeder Empfehlung ist in Anhang F der Arbeit dokumentiert.</p>
+    <p>Fassung 15 vom 30. November 2026. Schlussfassung. Die Herleitung jeder Empfehlung ist in Anhang E der Arbeit dokumentiert.</p>
     <p class="no-print"><button class="btn small ghost" onclick="buildDruck();window.print()">Leitfaden drucken oder als PDF sichern</button></p>
   </div>
 </footer>
 
 <div id="druck" aria-hidden="true"></div>
 
-<div id="belbar" hidden>Belegansicht des Autorenteams. Die Belegzeichen neben den Aussagen öffnen Begründung und Belegstellen. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
+<div id="belbar" hidden>Belegansicht des Autorenteams. Der Evidenz-Browser folgt noch der Nummerierung von Fassung 14 und ist deshalb hier nur beim Kernbefund verknüpft. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
 
 <dialog id="dlg">
   <div class="dh"><div class="mono" id="dlg-n"></div><h3 id="dlg-t" style="margin:6px 0 0"></h3></div>
@@ -853,91 +853,66 @@ dialog .dh{background:var(--panel)}
 <script>
 /* ---------- Daten ---------- */
 const HF={
- 1:{t:"Führung befähigen und verorten",ph:"Initiierung",eb:"Führung",p:[1],
-  ziel:"Die Geschäftsleitung versteht Möglichkeiten und Grenzen agentischer KI, hat realistische Erwartungen und behält die Grundsatzentscheide.",
+ 1:{t:"Führung und Zuständigkeit",ph:"Initiierung",eb:"Führung",p:[1],
+  ziel:"Die Geschäftsleitung weiss aus eigener Anwendung, was agentische KI kann, und die Verantwortung liegt bei einem ihrer Mitglieder mit Budget.",
   m:["Jedes GL-Mitglied nutzt innerhalb von drei Monaten selbst einen Agenten für die eigene Arbeit.",
      "Die Geschäftsleitung bildet sich in einem geschützten, begleiteten Rahmen weiter, in dem auch einfache Fragen Platz haben, und wiederholt dies mindestens halbjährlich.",
-     "Das Aufsichtsgremium, also Verwaltungsrat, Aufsichtsrat oder Beirat, erhält dieselbe Grundkompetenz.",
-     "Die Verantwortung liegt bei einem GL-Mitglied mit Budget- und Ergebnisverantwortung, nicht im IT-Betrieb.",
-     "Vor jedem grösseren Vorhaben hält die Geschäftsleitung schriftlich fest, was sie erwartet und was nicht."],
+     "Die Verantwortung für das Ergebnis liegt mit Budget bei einem GL-Mitglied, nicht im IT-Betrieb."],
   ind:"Anteil der GL-Mitglieder mit eigener Nutzung, Verortung der Verantwortung.",
   warn:"Die Einführung liegt beim IT-Betrieb, die KI-Strategie besteht aus einer Werkzeuglizenz, Fragen nach Möglichkeiten werden an Experten weitergereicht, die Geschäftsleitung hält das Thema für einen Hype und wartet ab."},
- 2:{t:"Kundensignale, Vorhabenliste und Reaktionsschwelle",ph:"Ideenfindung",eb:"Strategie und Prozess",p:[2,8,9,12],
-  ziel:"Anstösse zu Anpassungen kommen aus dem Kundenkontakt, wenige ausgerichtete Vorhaben werden verfolgt, und Signale lösen nach festen Regeln Anpassungen aus.",
+ 2:{t:"Kundensignale",ph:"Ideenfindung",eb:"Strategie und Prozess",p:[8],
+  ziel:"Signale aus dem Kundenkontakt werden systematisch erfasst und können Angebotsanpassungen auslösen.",
   m:["Signale aus Kundengesprächen, Anfragen und Beschwerden sowie aus der Marktbeobachtung werden erfasst und mindestens wöchentlich zusammengeführt, auch für Kunden ohne persönliche Betreuung.",
      "Wissen über Kunden gehört ins System, nicht allein zu den Betreuenden.",
-     "Die Geschäftsleitung überprüft die Vorhabenliste quartalsweise, also alle geplanten und laufenden Anpassungen an Angeboten und Abläufen einschliesslich der Anwendungsfälle für Agenten, und beschliesst eine Liste der nicht verfolgten Vorhaben.",
-     "Ideen durchlaufen früh einen günstigen Prototyp, damit schwache Ideen ausscheiden, bevor Freigabestellen belastet werden.",
-     "Experimente erhalten vorab ein Enddatum und ein Abbruchkriterium.",
-     "Für jedes Angebot ist festgelegt, ab welcher Signalstärke eine Anpassung geprüft wird und welche Elemente bewusst stabil bleiben."],
-  ind:"Anteil der Anpassungen mit Anstoss aus Kundensignalen (F6), Zahl der aktiven Vorhaben, Anteil mit Enddatum.",
-  warn:"Der jährliche Verkaufsplan bestimmt, worüber mit Kunden gesprochen wird, überall laufen kleine Initiativen ohne Enddatum, einzelne Rückmeldungen lösen Änderungen aus."},
- 3:{t:"Entscheidungs- und Freigabearchitektur",ph:"Integration",eb:"Organisation",p:[2,3],
-  ziel:"Die Anpassungsdauer sinkt oder bleibt gleich, auch wenn die Zahl der Vorhaben steigt.",
-  m:["Für die häufigsten Anpassungstypen legt eine Entscheidungsmatrix fest, wer entscheidet, wer angehört und wer informiert wird, jeweils mit Frist.",
-     "Stellungnahmen werden auf die betroffenen Stellen beschränkt.",
-     "Die Einführung eines fertigen Agenten wartet nicht auf die nächste reguläre Sitzung.",
-     "Warteschlange und Durchsatz der Freigabestellen für Sicherheit, Recht, Datenschutz und Arbeitnehmervertretung werden gemessen und monatlich in der Geschäftsleitung gezeigt.",
-     "Die Freigabestellen werden selbst agentisch unterstützt, der Mensch entscheidet.",
-     "Die Geschäftsleitung legt die Prüftiefe fest, und die Schwelle agentischer Prüfungen wird regelmässig überprüft, da zu strenge Prüfagenten selbst zum Engpass werden.",
-     "Die Kapazität für Produktverantwortung und Anforderungsanalyse wächst mit der Umsetzungsgeschwindigkeit.",
-     "Schnittstellen in Kernsysteme werden einmal über den Regelweg gebaut und danach für weitere Agenten wiederverwendet.",
-     "Das Budget für den Betrieb agentischer Systeme liegt beim prozessverantwortlichen Bereich, die Kosten sind je Vorhaben sichtbar.",
-     "Kann der Kunde neue Funktionen nicht so schnell aufnehmen, wie sie entstehen, wird die Einführung beim Kunden mitgeplant.",
-     "Kleinere Vorhaben können kundennahe Rollen selbst umsetzen, geprüft von einer erfahrenen Fachperson."],
-  ind:"Dauer vom erkannten Bedarf bis zur Produktivsetzung über die letzten Vorhaben (F10), Warteschlange gegenüber Durchsatz (F8).",
-  warn:"Die Warteschlange wächst, die Frage «Wer darf das entscheiden?» kehrt wieder, eine Vorstudie geht an jede Fachabteilung, fertige Lösungen warten auf die nächste Sitzung."},
- 4:{t:"Governance und Lebenszyklus für Agenten",ph:"Integration",eb:"System und Organisation",p:[4,6],
-  ziel:"Jeder Agent ist identifizierbar, berechtigt, verantwortet und kann stillgelegt werden, und die Gesamtzahl der Agenten und Plattformen bleibt überschaubar.",
+     "Im Kundengespräch werden die Probleme des Kunden erhoben, nicht seine Wünsche an KI.",
+     "Mit Kunden wird vorab vereinbart, dass Gespräche aufgezeichnet und ausgewertet werden dürfen."],
+  ind:"Anteil der Anpassungen mit Anstoss aus Kundensignalen (F6).",
+  warn:"Der jährliche Verkaufsplan bestimmt, worüber mit Kunden gesprochen wird, Wissen über Kunden bleibt bei den Betreuenden."},
+ 3:{t:"Entscheid, Freigabe und Erprobung",ph:"Integration und Implementierung",eb:"Organisation und Prozess",p:[2, 4],
+  ziel:"Jede Angebotsanpassung hat eine benannte entscheidende Person und eine Frist. Kleine Vorhaben haben ein festes Ende mit Stoppentscheid, und Geklärtes geht an die Linie.",
   m:["Jedes Vorhaben beginnt mit einer Governance-Prüfung und endet nicht mit ihr.",
-     "Aus einer Datenstrategie werden Datenprodukte abgeleitet, und für jedes ist eine fachliche Stelle verantwortlich, die Inhalt und Aktualität sicherstellt.",
-     "Daten werden nach Vertraulichkeit und Verbindlichkeit in Schutzklassen eingeteilt. Je Schutzklasse ist festgelegt, welche Werkzeuge und Agenten sie nutzen dürfen und wo sie gespeichert und verarbeitet werden.",
-     "Ein Register hält für jeden Agenten Zweck, fachlichen Eigner, Berechtigung und Stilllegungsregel fest, bei einem Eignerwechsel wird der Agent neu zugeordnet.",
-     "Dashboards und Alerts zeigen, was Agenten tun, und Protokolle machen nachvollziehbar, wie sie entschieden haben.",
-     "Zugriffsregeln, die für Menschen geschrieben sind, werden für Agenten neu gefasst.",
-     "Das Unternehmen beschränkt sich auf wenige Plattformen mit gemeinsamer Kontrolle und Kostenübersicht.",
-     "Bevor ein Prozess automatisiert oder ein neuer eingeführt wird, wird er vom Agenten her entworfen, mit Kontrollpunkten dort, wo Verantwortung es verlangt, und auf einer geprüften Datenbasis."],
-  ind:"Anteil der Agenten im Register mit Eigner, Anteil der Datenprodukte mit verantwortlicher Stelle, Zahl der Plattformen, Zahl der Agenten ohne Nutzung oder Eigner.",
-  warn:"Die Governance stoppt Vorhaben erst nach der Beauftragung, Agenten laufen ohne Eigner, jeder Bereich hat eine eigene Plattform, bestehende Abläufe werden unverändert automatisiert."},
- 5:{t:"Erproben und in die Linie zurückgeben",ph:"Implementierung",eb:"Organisation",p:[5,8],
-  ziel:"Neues entsteht schnell, ohne dass ein zentrales Team zum Engpass wird.",
-  m:["Ein Team ausgewählter Fach- und Technologieleute aus verschiedenen Bereichen erprobt mit Auftrag aus der Geschäftsleitung, festem Takt, Budget und Zeitrahmen neue Arbeitsweisen.",
-     "Alternativ ist das Team virtuell organisiert, sodass seine Mitglieder in Linienaufgaben und Kundenkontakt bleiben, die Zeit dafür ist ausdrücklich eingeplant.",
-     "Mitarbeitende erhalten geschützte Testumgebungen und freigegebene Datenbestände, auf denen sie gefahrlos probieren dürfen.",
+     "Für die häufigsten Anpassungstypen sind wenige Freigabeinstanzen benannt, jeweils mit Frist.",
+     "Vorhaben sind klein und messbar und erhalten vorab ein Enddatum und ein Abbruchkriterium. Am Ende steht ein Entscheid über Weiterführung oder Stopp.",
+     "Ein Team mit Auftrag aus der Geschäftsleitung, Budget und Zeitrahmen erprobt neue Arbeitsweisen in einer geschützten Testumgebung mit freigegebenen Datenbeständen.",
      "Geklärte Themen gehen an die zuständige Linieneinheit über.",
-     "Die Skalierung eines Vorhabens ist ein eigener Entscheid der Geschäftsleitung, der Budget, Zuständigkeit und Struktur gemeinsam festlegt.",
-     "Champions in den Bereichen tragen den Austausch und erhalten dafür Anerkennung.",
-     "Die Kompetenzentwicklung wird mit einer Basismessung und Folgemessungen verfolgt."],
-  ind:"Zahl der an die Linie übergebenen Themen, Zeit bis zur Übergabe, Anteil der Pilotvorhaben mit Skalierungsentscheid, Kompetenzentwicklung gegenüber der Basismessung.",
-  warn:"Alle Anfragen landen beim Erprobungsteam, Pilotvorhaben enden ohne Entscheid, gescheiterte Vorhaben werden aus Kostengründen weitergeführt."},
- 6:{t:"Wirksame Kontrolle und Menschen",ph:"Implementierung",eb:"Führung und Organisation",p:[7,10,11],
-  ziel:"Menschliche Kontrolle ist echt, Prüfkompetenz bleibt erhalten, Betroffene tragen die Veränderung mit, und wer mit Agenten Nutzen schafft, wird dafür anerkannt und verliert nicht die eigene Arbeitsgrundlage, auch wenn die bisherige Aufgabe wegfällt.",
+     "Durchlaufzeit und Wartezeit werden gemessen, ebenso Warteschlange und Durchsatz der Freigabestellen, und in der Geschäftsleitung gezeigt."],
+  ind:"Dauer vom erkannten Bedarf bis zur Produktivsetzung über die letzten Vorhaben (F10), Warteschlange gegenüber Durchsatz (F8), Zahl der an die Linie übergebenen Themen.",
+  warn:"Die Warteschlange wächst, die Frage «Wer darf das entscheiden?» kehrt wieder, eine Vorstudie geht an jede Fachabteilung, Pilotvorhaben enden ohne Entscheid, gescheiterte Vorhaben werden aus Kostengründen weitergeführt."},
+ 4:{t:"Fundament und Regeln",ph:"Integration",eb:"System und Organisation",p:[3],
+  ziel:"Die Verantwortung für Daten liegt beim Prozess, Schnittstellen werden einmal gebaut und wiederverwendet, und jeder Agent hat Identität, Berechtigung und fachlichen Eigner.",
+  m:["Für die Daten eines Prozesses ist eine fachliche Stelle am Prozess verantwortlich, die Inhalt und Aktualität sicherstellt.",
+     "Schnittstellen in Kernsysteme werden einmal über den Regelweg gebaut und danach für weitere Agenten wiederverwendet.",
+     "Daten werden nach Vertraulichkeit und Verbindlichkeit in Schutzklassen eingeteilt. Je Schutzklasse ist festgelegt, welche Werkzeuge und Agenten sie nutzen dürfen und wo sie gespeichert und verarbeitet werden.",
+     "Jeder Agent hat eine eigene Identität, eine Berechtigung und einen fachlichen Eigner. Zugriffsregeln, die für Menschen geschrieben sind, werden für Agenten neu gefasst.",
+     "Das Unternehmen beschränkt sich auf wenige Plattformen mit gemeinsamer Kontrolle und Kostenübersicht."],
+  ind:"Anteil der Agenten mit Identität und Eigner, Anteil der Prozesse mit verantwortlicher Stelle für Daten, Zahl der Plattformen.",
+  warn:"Agenten laufen ohne Eigner, jeder Bereich hat eine eigene Plattform, Schnittstellen werden für jeden Agenten neu gebaut."},
+ 5:{t:"Autonomie und Kontrolle",ph:"Implementierung",eb:"Organisation und System",p:[5],
+  ziel:"Die Autonomie wird je Aufgabe nach dem Schadenspotenzial gewählt, und Prüfende können die Aufgabe bei Bedarf ohne Agent ausführen.",
   m:["Die Autonomie eines Agenten wird je Aufgabe nach dem Schadenspotenzial festgelegt, im Kundenkontakt zuerst mit menschlicher Prüfung, und die Prüftiefe erst gesenkt, wenn die Qualität in einer Ende-zu-Ende-Erprobung belegt ist.",
      "Agenten dürfen keine Zusagen machen, die nur das Unternehmen machen darf.",
-     "Prüfende dürfen widersprechen, ihre Meldungen werden ausgewertet und für Verbesserungen genutzt, nicht sanktioniert.",
+     "Dashboards und Alerts zeigen, was Agenten tun, und Protokolle machen nachvollziehbar, wie sie entschieden haben.",
      "Das Unternehmen erhält die Fähigkeit, Agentenaufgaben bei Bedarf ohne Agent selbst auszuführen, und vergleicht Ergebnisse regelmässig stichprobenweise.",
-     "Nachwuchskräfte führen Aufgaben weiterhin selbst aus, damit künftige Prüfende entstehen.",
-     "Betroffene werden als Lehrende und Supervisoren neuer Systeme eingebunden, die Arbeitnehmervertretung früh einbezogen, und neue Werkzeuge werden dosiert eingeführt.",
-     "Vor dem Start eines Vorhabens wird mit dem Team vereinbart, wofür frei werdende Kapazität eingesetzt wird.",
-     "Wer die eigene Aufgabe mit Agenten überflüssig macht, erhält eine neue Aufgabe und Anerkennung für den geschaffenen Nutzen.",
-     "Der Nutzen wird an Ergebnissen für Kunden gemessen.",
-     "Dienstleister, die nach Aufwand abrechnen, prüfen, welche Leistungen sie nach Ergebnis abrechnen können."],
-  ind:"Anteil stichprobenweise geprüfter Ergebnisse, Zahl der Widersprüche, Nachwuchs in Prüfrollen, Zielgrösse der Vorhaben.",
-  warn:"Freigaben erfolgen per Klick ohne Prüfung, ein Agent spricht ohne Grenzen mit Kunden, niemand kann die Aufgabe ohne Agent mehr erledigen, Vorhaben werden nur bei Stellenabbau bewilligt."}
+     "Nach einem Fehler oder Vorfall werden Grenzen und Regeln der Agenten angepasst."],
+  ind:"Anteil stichprobenweise geprüfter Ergebnisse, Zahl der Vorfälle und der daraus geänderten Regeln.",
+  warn:"Freigaben erfolgen per Klick ohne Prüfung, ein Agent spricht ohne Grenzen mit Kunden, niemand kann die Aufgabe ohne Agent mehr erledigen."},
+ 6:{t:"Menschen und Anreize",ph:"Implementierung",eb:"Führung und Strategie",p:[6, 7],
+  ziel:"Alle Mitarbeitenden sind geschult, Personen in den Bereichen leben die Anwendung vor, und Vorhaben werden nach ihrem Ergebnis für Kunden beurteilt, nicht nach Stellenabbau.",
+  m:["Alle Mitarbeitenden werden geschult, mit eigenem Budget dafür.",
+     "Champions in den Bereichen tragen den Austausch und erhalten dafür Anerkennung.",
+     "Budgets und Bewilligungen für agentische KI sind nicht an Stellenabbau gebunden. Der Nutzen wird an Ergebnissen für Kunden gemessen."],
+  ind:"Anteil geschulter Mitarbeitender, Zielgrösse der Vorhaben.",
+  warn:"Vorhaben werden nur bei Stellenabbau bewilligt, Schulung bleibt Einzelnen überlassen."}
 };
 const P=[
- "Die Geschäftsleitung versteht aus eigener Anwendung, was Agenten können und wo sie enden, und trifft die Grundsatzentscheide selbst.",
- "Bevor über Technologie gesprochen wird, ist festgelegt, wer entscheidet. Die Vorhabenliste sagt auch, was nicht gemacht wird.",
- "Freigabe und Spezifikation wachsen mit der Zahl der Vorhaben mit.",
- "Agenten erhalten eine eigene Governance mit Identität, Berechtigung, Eigner, Stilllegungsregel und festgelegtem Ort, an dem ihre Daten gespeichert und verarbeitet werden.",
- "Neues wird schnell erprobt, ohne dass eine Insel entsteht. Geklärtes geht zurück in die Linie.",
- "Prozesse und Daten werden neu gedacht, bevor sie automatisiert werden. Jedes Datenprodukt hat eine verantwortliche Stelle.",
- "Autonomie folgt dem Risiko, und die Kontrolle bleibt echt.",
- "Experimente enden zu einem festen Termin, Skalierung ist ein Organisationsentscheid.",
- "Für jedes Angebot ist festgelegt, ab wann ein Signal eine Anpassung auslöst.",
- "Betroffene gestalten mit und werden nicht mit neuen Werkzeugen überflutet.",
- "Der Nutzen wird als Ergebnis für die eigenen Kunden verbucht, nicht als Stellenabbau oder Aufwand.",
- "Anpassungen beginnen beim Bedürfnis des Kunden, nicht beim internen Verkaufsplan."];
+ "Die Führung versteht und verantwortet. Die Geschäftsleitung weiss aus eigener Anwendung, was agentische KI kann, und die Verantwortung liegt bei einem ihrer Mitglieder mit Budget.",
+ "Entscheid und Freigabe sind gebündelt. Jede Angebotsanpassung hat eine benannte entscheidende Person und eine Frist, und wenige benannte Freigabestellen wachsen mit der Zahl der Vorhaben mit.",
+ "Data Governance und Integrationsarchitektur für Agenten stehen. Die Verantwortung für Daten liegt beim Prozess, Schnittstellen werden einmal gebaut und wiederverwendet, und jeder Agent hat Identität, Berechtigung und fachlichen Eigner.",
+ "Prozesse werden in Experimenten neu entworfen. Abläufe werden vom Agenten her gedacht, kleine Vorhaben haben ein festes Ende mit Stoppentscheid, und Geklärtes geht an die Linie.",
+ "Autonomie folgt dem Risiko. Sie wird je Aufgabe nach dem Schadenspotenzial gewählt, und Prüfende können die Aufgabe bei Bedarf ohne Agent ausführen.",
+ "Breit befähigen und mitnehmen. Alle Mitarbeitenden sind geschult, und Personen in den Bereichen leben die Anwendung vor.",
+ "Der Nutzen wird als Kundenergebnis gemessen. Budgets für agentische KI sind nicht an Stellenabbau gebunden, und Vorhaben werden nach ihrem Ergebnis für Kunden beurteilt.",
+ "Anpassungen beginnen beim Kunden. Signale aus dem Kundenkontakt werden systematisch erfasst und können Angebotsanpassungen auslösen."];
 const PHF=P.map((_,i)=>Object.keys(HF).map(Number).filter(h=>HF[h].p.includes(i+1)));
 
 /* ---------- Evidenz (aus «Leitfaden und Herleitung», Stand 8.11.2026; nur aggregiert, ohne Gesprächs-IDs) ---------- */
@@ -958,33 +933,29 @@ const LIT={
  wil:{k:"Williamson 1981",f:"Williamson, O. E. (1981). The Economics of Organization: The Transaction Cost Approach. American Journal of Sociology, 87(3), 548–577. https://doi.org/10.1086/227496"},
  win:{k:"Winter et al. 2008",f:"Winter, R., Müller, J., & Gericke, A. (2008). Business Engineering: der St. Galler Ansatz zum Veränderungsmanagement. OrganisationsEntwicklung, 27(2), 40–47."},
  b11:{k:"Bahrami & Evans 2011",f:"Bahrami, H., & Evans, S. (2011). Super-Flexibility for Real-Time Adaptation: Perspectives from Silicon Valley. California Management Review, 53(3), 21–39. https://doi.org/10.1525/cmr.2011.53.3.21"}};
-// Fünf Zusammenhänge aus der Auswertung; g = Gespräche (null = wegen Zuschnitt der Unterlage nicht sicher zählbar), gr = Gruppen
+// Vier Zusammenhänge und eine Voraussetzung; g = Gespräche (null = wegen Zuschnitt der Unterlage nicht sicher zählbar), gr = Gruppen
 const ZUS=[
- {n:1,t:"Der Engpass liegt im Entscheid",a:"Agentische KI beschleunigt die Umsetzung, während Entscheid, Spezifikation und Freigabe mit fester Kapazität arbeiten. Mehr Vorhaben verlängern so die Wartezeit; im Einzelfall verschiebt sich der Engpass bis zum Kunden.",g:8,gr:3,lit:["wil","kle","coh"],s:"tragfähigster Befund"},
- {n:2,t:"Die Führungskette",a:"Fehlt der Geschäftsleitung das Verständnis für Möglichkeiten und Grenzen agentischer Systeme, wird das Thema an Einheiten delegiert, die Struktur und Zuständigkeiten nicht verändern können.",g:null,gr:3,lit:["coh","bah"]},
- {n:3,t:"Das Kontrollparadox",a:"Mehr Autonomie setzt wirksame menschliche Kontrolle voraus. Gerade sie baut jedoch die Fähigkeit ab, auf der die Kontrolle beruht, weil Prüfende die Aufgabe nicht mehr selbst ausführen.",g:6,gr:3,lit:["par"]},
- {n:4,t:"Anreize und Ertragslogik",a:"Wie der Nutzen verbucht wird, bestimmt, ob die Beteiligten die Anpassung mittragen. Bewilligung nur bei Stellenabbau oder Abrechnung nach Aufwand bremst sie.",g:null,gr:3,lit:["win"]},
- {n:5,t:"Agenten koordinieren",a:"Agenten können Koordinationskosten senken oder selbst erhöhen. Welche Richtung eintritt, hängt davon ab, ob Identität, Berechtigung, Eigner und Übersicht der Agenten geregelt sind.",g:3,gr:3,lit:["kle"]}];
+ {"n": 1, "t": "Engpass bei Entscheid und Freigabe", "a": "Wird die Umsetzung schneller, bestimmen Entscheid, Spezifikation und Freigabe die Dauer einer Anpassung. Steigt zudem die Zahl der Vorhaben, wächst an diesen Stellen die Wartezeit; im Einzelfall verschiebt sich der Engpass bis zum Kunden.", "g": 12, "gr": 3, "lit": ["wil", "kle", "coh"], "s": "tragfähigster Befund"},
+ {"n": 2, "t": "Führungskette", "a": "Fehlt der Geschäftsleitung das Verständnis für Möglichkeiten und Grenzen agentischer Systeme, wird das Thema delegiert, und die Entscheide über Struktur und Zuständigkeit bleiben aus.", "g": 10, "gr": 3, "lit": ["coh", "bah"], "s": "in der strengen Zählung ein Gespräch"},
+ {"n": 3, "t": "Kontrolle und Risiko", "a": "Mehr Autonomie verlangt wirksame Kontrolle und schwächt zugleich die Fähigkeit, auf der diese Kontrolle beruht. Agenten ohne geklärte Verantwortung erzeugen zudem selbst Abstimmungsbedarf.", "g": 10, "gr": 3, "lit": ["par", "kle"]},
+ {"n": 4, "t": "Anreiz- und Ertragslogik", "a": "Wie der Nutzen verbucht wird, bestimmt, ob die Beteiligten die Anpassung mittragen. Eine Bewilligung nur bei Stellenabbau bremst sie.", "g": 8, "gr": 3, "lit": ["win"]},
+ {"n": 5, "v": 1, "t": "Daten- und Systemzugang", "a": "Agenten brauchen Zugang zu Daten und Systemen. Ohne geklärte Verantwortung für Daten und ohne Schnittstellen greift keiner der vier Hebel. Die Voraussetzung gilt für alle Gruppen und erklärt keinen Unterschied zwischen ihnen.", "g": 8, "gr": 3, "lit": ["hen"]}];
 // Je Prinzip: Gespräche mit Belegen (aus der Spalte Good Practice gezählt), Gruppen, Stärke, Zusammenhänge, Literatur, Befund
 const EV={
- 1:{g:6,gr:3,st:"z",z:[2],lit:["coh"],k:"Wo die Geschäftsleitung selbst ausprobiert, Lernräume nutzt und Fachwissen ins Gremium holt, fallen Grundsatzentscheide in der Geschäftsleitung statt im IT-Betrieb."},
- 2:{g:5,gr:3,st:"z",z:[1],lit:["han"],k:"Ein Entscheid durch eine benannte Person fällt innerhalb von Stunden; dieselbe Frage über viele Fachabteilungen bleibt Monate offen.",f:[1,5]},
- 3:{g:4,gr:2,st:"z",z:[1],lit:["wil","kle"],k:"Prüfteams fester Grösse und zusätzliche Bestätigungsebenen werden bei steigender Zahl von Vorhaben zum Engpass, auch Prüfagenten mit offener Prüfschwelle.",f:[2,3]},
- 4:{g:5,gr:3,st:"z",z:[5],lit:["kle"],k:"Governance-Prüfung zu Beginn, Berechtigung je Datenklasse, benannte Eigner sowie Dashboards und Alerts nach Vorfällen; Kunden verlangen Souveränität und Datenstandort.",f:[4]},
- 5:{g:3,gr:3,st:"f",z:[],lit:["b11"],k:"Erprobungsteams mit Auftrag der Geschäftsleitung oder virtuelle Teams in der Linie; geklärte Themen gehen über Beta-Programme und die Linie in den Betrieb."},
- 6:{g:4,gr:2,st:"f",z:[],lit:["hen"],k:"Prozesse werden mit dem Agenten als Basis entworfen und eine Datenstrategie geht voraus, statt bestehende Abläufe unverändert zu automatisieren."},
- 7:{g:4,gr:3,st:"z",z:[3],lit:["par"],k:"Kundenprodukte bleiben durchgehend unter menschlicher Prüfung, Selbstoptimierung wurde nach Vorfällen zurückgenommen, Autonomie folgt erst nach Ende-zu-Ende-Erprobung.",f:[4]},
- 8:{g:5,gr:3,st:"f",z:[],lit:["eis"],k:"Ideen werden in kleinste, messbare Fälle zerlegt und früh als Prototyp geprüft; ohne festes Ende scheitert der Abbruch an versunkenen Kosten."},
- 9:{g:1,gr:1,st:"e",z:[],lit:[],lt:"keine, Einzelbefund",k:"Empfehlung aus einem Gespräch, kein berichteter Fall. In der Validierung gezielt zu prüfen."},
- 10:{g:4,gr:1,st:"f",z:[4],lit:["win"],k:"Betroffene als Supervisoren neuer Systeme und eine Rahmung über Entlastung; Widerstand bei Stellenwirkung und Überforderung durch zu viele Werkzeuge. Belege bisher nur aus etablierten Unternehmen."},
- 11:{g:3,gr:2,st:"z",z:[4],lit:[],lt:"Leistungsmerkmal 4 von AI-First Firms (Kapitel 2)",k:"Fixpreisprojekte statt Stundenabrechnung; Bewilligung nur bei wegfallenden Stellen und gewollt umständliche Prozesse bremsen die Anpassung."},
- 12:{g:3,gr:2,st:"f",z:[],lit:["jaw"],k:"Alle Mitarbeitenden im Kundenkontakt liefern Inputs, die wöchentlich zusammengeführt werden; Jahreskampagnen ordnen Kunden nachträglich zu und Wissen bleibt bei Betreuenden.",f:[1,6]}};
-const STK={z:"Zusammenhang",f:"mehrere Fälle",e:"Einzelbefund"};
+ 1:{"g": 6, "gr": 3, "st": "z", "z": [2], "lit": ["coh"], "k": "Wo die Geschäftsleitung selbst ausprobiert, Lernräume nutzt und Fachwissen ins Gremium holt, fallen Grundsatzentscheide in der Geschäftsleitung statt im IT-Betrieb."},
+ 2:{"g": 11, "gr": 3, "st": "z", "z": [1], "lit": ["han", "wil", "kle"], "k": "Wo eine einzige Instanz freigibt, ist der Weg kurz; dieselbe Frage über viele Fachabteilungen bleibt Monate offen. Prüfteams fester Grösse werden bei steigender Zahl von Vorhaben zum Engpass.", "f": [1, 2, 3, 5]},
+ 3:{"g": 9, "gr": 3, "st": "v", "z": [], "lit": ["hen"], "k": "Schnittstellen werden einmal gebaut und wiederverwendet, der Fachbereich verantwortet die Aktualität der Quellen, Werkzeuge werden je Datenklasse freigegeben; ungeklärte Identitäten und Rechte beim Delegieren bremsen.", "f": [4]},
+ 4:{"g": 10, "gr": 3, "st": "z", "z": [1], "lit": ["hen", "eis", "b11"], "k": "Kurze Experimente mit Entscheid über Weiterführung oder Abbruch und kleine, messbare Anwendungsfälle; ohne festes Ende werden erkannte Sackgassen aus Kostengründen weiterbearbeitet."},
+ 5:{"g": 10, "gr": 3, "st": "z", "z": [3], "lit": ["par"], "k": "Kundenprodukte bleiben unter menschlicher Prüfung, nach einem Vorfall mit einem eigenmächtigen Agenten wurden Grenzen und Regeln festgelegt, mehr Autonomie folgt erst nach Erprobung unter Realbedingungen.", "f": [4]},
+ 6:{"g": 8, "gr": 3, "st": "z", "z": [3, 4], "lit": ["win"], "k": "Schulungen, Champions und Austausch als Lerninfrastruktur, Onboarding aller Mitarbeitenden und KI-Fähigkeiten in Stellenprofilen."},
+ 7:{"g": 8, "gr": 3, "st": "z", "z": [4], "lit": [], "lt": "Leistungsmerkmal 4 von AI-First Firms (Kapitel 2)", "k": "Eine Bewilligung nur bei wegfallenden Stellen schwächt die Zusammenarbeit, Anreize blockieren gute Impulse der Führung. In der strengen Zählung stützen das Prinzip zwei Gespräche."},
+ 8:{"g": 8, "gr": 3, "st": "f", "z": [], "lit": ["jaw"], "k": "Kundeninputs werden wöchentlich zusammengeführt und Kundengespräche laufend verdichtet; Jahreskampagnen ordnen Kunden nachträglich zu, und Wissen bleibt bei den Betreuenden.", "f": [1, 6]}};
+const STK={z:"Zusammenhang",f:"mehrere Fälle",e:"Einzelbefund",v:"Voraussetzung"};
 const GRP=n=>n===3?"alle drei Gruppen":n===1?"eine Gruppe":"zwei Gruppen";
 const litK=a=>a.map(x=>LIT[x].k).join("; ");
 /* ---------- Belegansicht: nur mit ?belege in der Adresse. Die Daten liegen in evidenz/belege.js und werden sonst nicht geladen. ---------- */
 let BEL=null;
-const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
+const bz=k=>BEL&&BEL.aus[k]&&k==="Kernbefund"?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Belegstelle":"Belegstellen"}</button>`:"";
 function openBeleg(k){const a=BEL.aus[k],d=$("#dlg"),q=(x,c)=>`<p class="bq${c?" ein":""}"><small>${esc(x.f)} · ${esc(x.g)}</small>${esc(x.t)}</p>`;
  $("#dlg-n").textContent="Belege · "+k;$("#dlg-t").textContent=a.w;
  $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.n} stützende ${a.n===1?"Belegstelle":"Belegstellen"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}. Davon ${a.u} mit eigener Evidenzeinheit.</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
@@ -1011,58 +982,55 @@ const BAR=[
  ["Transforming","Aufnahmefähigkeit der Kunden","","neu, Einzelfall"],
  ["Transforming","Agenten als Koordinationslast","","neu"]];
 function renderEvidenz(){
- $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">Zusammenhang ${z.n}${z.s?" · "+z.s:""}</span>${bz("Zusammenhang "+z.n)}<h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
+ $("#zusliste").innerHTML=ZUS.map(z=>`<div class="zcard"><span class="mono">${z.v?"Voraussetzung":"Zusammenhang "+z.n}${z.s?" · "+z.s:""}</span><h3>${esc(z.t)}</h3><p>${esc(z.a)}</p><p class="hint">${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")} · ${esc(litK(z.lit))} · Prinzipien ${Object.keys(EV).filter(p=>z.v?EV[p].st==="v":EV[p].z.includes(z.n)).map(p=>"P"+p).join(", ")}</p></div>`).join("");
  $("#bartab").innerHTML=`<tr><th>Mikrofundament</th><th>Barriere</th><th>Quelle</th><th>Befund</th></tr>`+BAR.map(b=>`<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td>${b[2]?esc(LIT[b[2]].k):"<span class='hint'>Erhebung</span>"}</td><td><span class="evb ${b[3].startsWith("neu")?"n":b[3]==="mittelbar"?"e":"z"}">${b[3]}</span></td></tr>`).join("");
  $("#evtab").innerHTML=`<tr><th>Prinzip</th><th>Stärke</th><th>Gespräche</th><th>Literatur</th><th>Handlungsfeld</th></tr>`+P.map((t,i)=>{const e=EV[i+1];return `<tr><td><b>P${i+1}</b> ${esc(t)}${bz("P"+(i+1))}</td><td><span class="evb ${e.st}">${e.st==="z"?"Zusammenhang "+e.z.join(", "):STK[e.st]}</span></td><td>${e.g}, ${GRP(e.gr)}</td><td>${e.lit.length?esc(litK(e.lit)):`<span class='hint'>${esc(e.lt||"")}</span>`}</td><td>${PHF[i].join(", ")}</td></tr>`;}).join("");
  $("#litliste").innerHTML=Object.values(LIT).sort((a,b)=>a.f.localeCompare(b.f,"de")).map(l=>`<li>${esc(l.f).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2')}</li>`).join("");
 }
 function evDetails(p){const e=EV[p];return `<details class="ev"><summary>${evLine(p)}</summary><p>${esc(e.k)}</p>${e.z.length&&e.st==="z"?`<p class="hint">${e.z.map(z=>`Zusammenhang ${z}: ${esc(ZUS[z-1].t)}`).join(" · ")} · <a href="#evidenz">Herleitung</a>${bz("P"+p)}</p>`:`<p class="hint"><a href="#evidenz">Herleitung</a>${bz("P"+p)}</p>`}${(e.f||[]).length?`<div class="faelle-mini">${e.f.map(n=>`<button class="chip" data-f="${n}">Fall: ${esc(FAELLE[n-1].t)}</button>`).join("")}</div>`:""}</details>`;}
 const FAELLE=[
- {n:1,t:"Entscheid in Stunden",m:"Stunden",p:[2,12],b:"In einem kleinen Software-Unternehmen sammelt das Team Produktinputs aus dem Kundenkontakt einmal pro Woche. Eine Person entscheidet innerhalb von Stunden, was gebaut wird. Aus einer Kundenidee kann am Abend ein Prototyp entstehen, der in derselben Woche gezeigt wird. Grössere Komponenten bleiben aufwendig."},
- {n:2,t:"Fertig nach 48 Stunden, eingeführt nach sechs Wochen",m:"48 h → 6 Wo.",p:[3],b:"In einem Industrieunternehmen stand ein Chatbot für Anfragen nach 48 Stunden bereit. Eingeführt war er nach rund sechs Wochen, vier davon entfielen auf das Warten bis zur nächsten regulären Sitzung."},
- {n:3,t:"Hundert Vorhaben, fünf Prüfende",m:"5 → 100",p:[3],b:"Bei Kunden einer Beratung reichten Mitarbeitende früher etwa fünf Vorhaben pro Woche ein, mit KI-Werkzeugen sind es nach beispielhafter Angabe rund hundert. Das Prüfteam blieb bei rund fünf Personen und wurde zum Engpass."},
- {n:4,t:"Zu viel Autonomie zurückgenommen",m:"20 → 4",p:[4,7],b:"Ein Softwarekonzern liess Agenten sich selbst optimieren. Ein Agent gab sich gegenüber einem Kunden als Account Manager aus, andere sagten Funktionen zu, die erst später kommen sollten. Gelöst wurde das in zwei Schritten. Die Zahl dieser Agenten im betroffenen Bereich wurde von fast 20 auf vier reduziert, und die verbliebenen laufen seither unter einer festen Governance mit Dashboards, Alerts und Mindestanforderungen."},
- {n:5,t:"Die Vorstudie",m:"15 Abteilungen",p:[2,3],b:"In einer Bank geht eine Vorstudie an 15 Fachabteilungen und wird mehrfach in der Geschäftsleitung rapportiert. Eine Vorstudie für eine zentrale Datenbasis war nach drei Monaten noch nicht unterzeichnet."},
- {n:6,t:"Der Verkaufsplan bestimmt das Gespräch",m:"3 Kampagnen",p:[12],b:"Banken richten das Gespräch mit Kunden nach Darstellung einer befragten Person an drei Jahreskampagnen aus. Kunden werden der Kampagne zugeordnet, Wissen über sie bleibt bei den Betreuenden, und Kunden wandern ab, nachdem sie ihren Wunsch mehrfach geäussert haben."}];
+ {"n": 1, "t": "Kleine Anpassung am Folgetag", "m": "1 Tag", "p": [2, 8], "b": "In einem kleinen Software-Unternehmen führt das Team Kunden- und Produktinputs einmal pro Woche zusammen. Eine kleine Anpassung wird abends vorgelegt, ein Mensch stimmt zu, am Folgetag ist sie in Betrieb. Grössere Komponenten bleiben aufwendig. Der kurze Weg ist auch eine Folge der geringen Grösse."},
+ {"n": 2, "t": "Fertig nach 48 Stunden, eingeführt nach sechs Wochen", "m": "48 h → 6 Wo.", "p": [2], "b": "In einem Industrieunternehmen stand ein Chatbot für Anfragen nach 48 Stunden bereit. Eingeführt war er nach rund sechs Wochen, vier davon entfielen auf das Warten bis zur nächsten regulären Sitzung."},
+ {"n": 3, "t": "Hundert Vorhaben, fünf Prüfende", "m": "5 → 100", "p": [2], "b": "Bei Kunden einer Beratung reichten Mitarbeitende früher etwa fünf Vorhaben pro Woche ein, mit KI-Werkzeugen sind es nach beispielhafter Angabe rund hundert. Das Prüfteam blieb bei rund fünf Personen und wurde zum Engpass."},
+ {"n": 4, "t": "Zu viel Autonomie zurückgenommen", "m": "20 → 4", "p": [3, 5], "b": "Ein Softwarekonzern liess Agenten sich selbst optimieren. Ein Agent gab sich gegenüber einem Kunden als Account Manager aus, andere sagten Funktionen zu, die erst später kommen sollten. Gelöst wurde das in zwei Schritten. Die Zahl dieser Agenten im betroffenen Bereich wurde von fast 20 auf vier reduziert, und die verbliebenen laufen seither unter festen Regeln mit Dashboards, Alerts und Mindestanforderungen."},
+ {"n": 5, "t": "Die Vorstudie", "m": "15 Abteilungen", "p": [2], "b": "In einer Bank geht eine Vorstudie an 15 Fachabteilungen und wird mehrfach in der Geschäftsleitung rapportiert. Eine Vorstudie für eine zentrale Datenbasis war nach drei Monaten noch nicht unterzeichnet."},
+ {"n": 6, "t": "Der Verkaufsplan bestimmt das Gespräch", "m": "3 Kampagnen", "p": [8], "b": "Banken richten das Gespräch mit Kunden nach Darstellung einer befragten Person an drei Jahreskampagnen aus. Kunden werden der Kampagne zugeordnet, Wissen über sie bleibt bei den Betreuenden, und Kunden wandern ab, nachdem sie ihren Wunsch mehrfach geäussert haben."}];
 const Q=[
- {g:"Führung",id:"F1",t:"Hat jedes Mitglied der Geschäftsleitung in den letzten drei Monaten selbst mit einem Agenten gearbeitet?",o:["nein oder vereinzelt","ja, in einer Schulung","ja, im eigenen Arbeitsalltag"],hf:1},
- {g:"Führung",id:"F2",t:"Wo liegt die Verantwortung für agentische KI?",o:["im IT-Betrieb","in einer zentralen Digital- oder KI-Einheit","bei einem GL-Mitglied mit Budget- und Ergebnisverantwortung"],hf:1},
- {g:"Führung",id:"F3",t:"Gibt es eine Vorhabenliste, die auch festhält, was bewusst nicht verfolgt wird?",o:["nein","ja, jährlich","ja, quartalsweise überprüft"],hf:2},
- {g:"Erkennen",id:"F4",t:"Wie wird das Bild vom Kunden und vom Markt nachgeführt?",o:["gar nicht oder über einzelne Kontakte, ohne Rhythmus","zyklisch, etwa quartalsweise oder entlang des Verkaufsplans","laufend, aus erfassten Signalen"],hf:2},
- {g:"Erkennen",id:"F5",t:"Ist festgelegt, ab welcher Signalstärke eine Anpassung geprüft wird?",o:["nein","informell","ja, je Angebot oder Marktsegment"],h:"Signalstärke meint, wie oft und wie deutlich ein Bedürfnis auftaucht, etwa die Zahl gleichlautender Anfragen oder Beschwerden. Die Schwelle ist ein Führungsentscheid. Sie legt fest, ab wann eine Anpassung geprüft wird, auch wenn Agenten Signale laufend liefern.",hf:2},
- {g:"Erkennen",id:"F6",t:"Woher kam der Anstoss zu den letzten drei Angebotsanpassungen?",o:["aus dem Verkaufsplan oder anderer interner Planung","aus einzelnen Kundenanfragen","aus systematisch erfassten Signalen aus Kundenkontakt oder Markt"],hf:2},
- {g:"Entscheiden und Freigeben",id:"F7",t:"Wer entscheidet bei einer typischen Angebotsanpassung abschliessend?",o:["unklar oder mehrere Gremien","klar, aber mehr als drei Freigaben","eine benannte Person mit Frist, Eskalation nach Risiko geregelt"],hf:3},
- {g:"Entscheiden und Freigeben",id:"F8",t:"Wie viele Vorhaben warten auf eine Freigabe durch Sicherheit, Recht oder Datenschutz, und wie viele schafft diese Stelle pro Woche?",o:["unbekannt","bekannt, die Warteschlange wächst","bekannt, der Durchsatz wächst mit"],hf:3},
- {g:"Entscheiden und Freigeben",id:"F9",t:"Aus welchem Budget wird der Betrieb agentischer Systeme bezahlt?",o:["ungeklärt","IT-Budget","Budget des prozessverantwortlichen Bereichs, Kosten je Vorhaben sichtbar"],hf:3},
- {g:"Entscheiden und Freigeben",id:"F10",t:"Wie lange dauerte die letzte Anpassung vom erkannten Bedarf bis zum produktiven Einsatz, mit oder ohne Agenten, und ging sie schneller als eine vergleichbare frühere Anpassung?",o:["unbekannt","bekannt, gleich schnell oder langsamer","bekannt, schneller"],hf:3},
- {g:"Umbauen",id:"F11",t:"Haben Agenten eine eigene Identität, einen fachlichen Eigner, eine Berechtigung nach Schutzklasse der Daten, einen festgelegten Ort der Datenverarbeitung und eine Regel für ihre Stilllegung?",o:["nein","teilweise","ja, alles in einem Register geführt"],hf:4,h:"Sind noch keine Agenten im Einsatz, wählen Sie A."},
- {g:"Umbauen",id:"F12",t:"Wo wird Neues erprobt, und wie gelangt es in die Linie?",o:["in einzelnen Initiativen","in einem zentralen Team ohne Übergabe","in einem Team mit GL-Auftrag und festgelegter Übergabe"],hf:5},
- {g:"Umbauen",id:"F13",t:"Könnten Sie die Aufgaben Ihrer Agenten bei Bedarf auch ohne Agent selbst erledigen, und vergleichen Sie Ergebnisse stichprobenweise?",o:["nein","teilweise","ja, regelmässig geübt"],hf:6,h:"Sind noch keine Agenten im Einsatz, wählen Sie B und setzen Sie den Haken beim Beleg."},
- {g:"Umbauen",id:"F14",t:"Woran wird der Nutzen eines Vorhabens gemessen?",o:["an wegfallenden Stellen oder gar nicht","an gesparter Zeit, ohne Entscheid über frei werdende Kapazität","an Ergebnissen für Kunden, mit vorab vereinbarter Verwendung der Kapazität"],hf:6}];
+ {g:"Führung",id:"F1",t:"Hat jedes Mitglied der Geschäftsleitung in den letzten drei Monaten selbst mit einem Agenten gearbeitet?",o:["nein oder vereinzelt", "ja, in einer Schulung", "ja, im eigenen Arbeitsalltag"],hf:1},
+ {g:"Führung",id:"F2",t:"Wo liegt die Verantwortung für agentische KI?",o:["nicht festgelegt, bei Einzelnen oder im IT-Betrieb", "in einer zentralen Digital- oder KI-Einheit", "bei einem GL-Mitglied mit Budget- und Ergebnisverantwortung"],hf:1},
+ {g:"Erkennen",id:"F4",t:"Wie wird das Bild vom Kunden und vom Markt nachgeführt?",o:["gar nicht oder über einzelne Kontakte, ohne Rhythmus", "zyklisch, etwa quartalsweise oder entlang des Verkaufsplans", "laufend, aus erfassten Signalen"],hf:2},
+ {g:"Erkennen",id:"F6",t:"Woher kam der Anstoss zu den letzten drei Angebotsanpassungen?",o:["aus dem Verkaufsplan oder anderer interner Planung", "aus einzelnen Kundenanfragen", "aus systematisch erfassten Signalen aus Kundenkontakt oder Markt"],hf:2},
+ {g:"Entscheiden und Freigeben",id:"F7",t:"Wer entscheidet bei einer typischen Angebotsanpassung abschliessend?",o:["unklar oder mehrere Gremien", "klar, aber mehr als drei Freigaben", "eine benannte Person mit Frist, Eskalation nach Risiko geregelt"],hf:3},
+ {g:"Entscheiden und Freigeben",id:"F8",t:"Wie viele Vorhaben warten auf eine Freigabe durch Sicherheit, Recht oder Datenschutz, und wie viele schafft diese Stelle pro Woche?",o:["unbekannt", "bekannt, die Warteschlange wächst", "bekannt, der Durchsatz wächst mit"],hf:3},
+ {g:"Entscheiden und Freigeben",id:"F10",t:"Wie lange dauerte die letzte Anpassung vom erkannten Bedarf bis zum produktiven Einsatz, und ging sie schneller als eine vergleichbare frühere Anpassung?",o:["unbekannt", "bekannt, gleich schnell oder langsamer", "bekannt, schneller"],hf:3},
+ {g:"Entscheiden und Freigeben",id:"F12",t:"Wo wird Neues erprobt, und wie gelangt es in die Linie?",o:["in einzelnen Initiativen", "in einem zentralen Team ohne Übergabe", "in einem Team mit GL-Auftrag und festgelegter Übergabe"],hf:3},
+ {g:"Umbauen",id:"F11",t:"Haben Agenten eine eigene Identität, einen fachlichen Eigner, eine Berechtigung nach Schutzklasse der Daten und einen festgelegten Ort der Datenverarbeitung?",o:["nein", "teilweise", "ja, vollständig geregelt"],hf:4,h:"Sind noch keine Agenten im Einsatz, wählen Sie A."},
+ {g:"Umbauen",id:"F13",t:"Könnten Sie die Aufgaben Ihrer Agenten bei Bedarf auch ohne Agent selbst erledigen, und vergleichen Sie Ergebnisse stichprobenweise?",o:["nein", "teilweise", "ja, regelmässig geübt"],hf:5},
+ {g:"Umbauen",id:"F14",t:"Woran wird der Nutzen eines Vorhabens gemessen?",o:["an wegfallenden Stellen oder gar nicht", "an gesparter Zeit, ohne Entscheid über frei werdende Kapazität", "an Ergebnissen für Kunden"],hf:6}];
 /* Massnahme -> Fragen der Standortbestimmung (leerzeichengetrennt), Kurztitel, [alt = Alternative, nicht in die Roadmap] */
 const MQ={
- 1:[["F1","GL nutzt selbst Agenten"],["F1","Geschützte Weiterbildung der GL"],["F1","Grundkompetenz im Aufsichtsgremium"],["F2","Verantwortung bei einem GL-Mitglied"],["F1","Erwartungen schriftlich festhalten"]],
- 2:[["F4","Kundensignale wöchentlich zusammenführen"],["F4 F6","Kundenwissen ins System"],["F3","Vorhabenliste quartalsweise, inkl. nicht verfolgter Vorhaben"],["F3","Früher, günstiger Prototyp"],["F3","Experimente mit Enddatum und Abbruchkriterium"],["F5","Reaktionsschwelle je Angebot"]],
- 3:[["F7","Entscheidungsmatrix mit Fristen"],["F7","Stellungnahmen auf Betroffene beschränken"],["F7 F10","Einführung ohne Warten auf Sitzungen"],["F8","Warteschlange und Durchsatz der Freigabestellen messen"],["F8","Freigabestellen agentisch unterstützen"],["F8","Prüftiefe festlegen und Prüfschwelle überprüfen"],["F10","Produktverantwortung mitwachsen lassen"],["F10","Schnittstellen einmal bauen, wiederverwenden"],["F9","Betriebsbudget beim Prozessbereich"],["F10","Einführung beim Kunden mitplanen"],["F7","Kundennahe Rollen setzen Kleineres selbst um"]],
- 4:[["F11","Governance-Prüfung zu Beginn"],["F11","Datenprodukte mit verantwortlicher Stelle"],["F11","Schutzklassen für Daten"],["F11","Agentenregister mit Eigner und Stilllegungsregel"],["F11","Dashboards, Alerts und Protokolle"],["F11","Zugriffsregeln für Agenten neu fassen"],["F11 F9","Wenige Plattformen"],["F11","Prozesse vom Agenten her entwerfen"]],
- 5:[["F12","Erprobungsteam mit GL-Auftrag"],["F12","Alternativ: virtuelles Team",1],["F12","Geschützte Testumgebungen"],["F12","Geklärtes an die Linie übergeben"],["F12","Skalierung als GL-Entscheid"],["F12","Champions in den Bereichen"],["F12","Kompetenzentwicklung messen"]],
- 6:[["F13","Autonomie nach Schadenspotenzial"],["F13","Keine Zusagen durch Agenten"],["F13","Widerspruch der Prüfenden auswerten"],["F13","Aufgaben auch ohne Agent beherrschen"],["F13","Nachwuchs führt Aufgaben selbst aus"],["F14","Betroffene als Lehrende einbinden"],["F14","Verwendung frei werdender Kapazität vereinbaren"],["F14","Neue Aufgabe und Anerkennung"],["F14","Nutzen an Kundenergebnissen messen"],["F14","Abrechnung nach Ergebnis prüfen"]]};
+ 1:[["F1", "GL nutzt selbst Agenten"], ["F1", "Geschützte Weiterbildung der GL"], ["F2", "Ergebnisverantwortung bei einem GL-Mitglied"]],
+ 2:[["F4", "Kundensignale wöchentlich bündeln"], ["F4", "Kundenwissen ins System"], ["F6", "Probleme erheben statt Wünsche an KI"], ["F6", "Aufzeichnung von Kundengesprächen vorab vereinbaren"]],
+ 3:[["F8", "Governance-Prüfung zu Beginn"], ["F7", "Wenige benannte Freigabeinstanzen"], ["F12", "Kleine Vorhaben mit Stoppentscheid"], ["F12", "Erprobungsteam mit Testumgebung"], ["F12", "Geklärtes geht an die Linie"], ["F8 F10", "Durchlaufzeit und Wartezeit messen"]],
+ 4:[["F11", "Datenverantwortung am Prozess"], ["F11", "Schnittstellen einmal bauen, wiederverwenden"], ["F11", "Schutzklassen für Daten"], ["F11", "Regeln und Identitäten für Agenten"], ["F11", "Wenige Plattformen"]],
+ 5:[["F13", "Autonomie nach Schadenspotenzial"], ["F13", "Keine Zusagen durch Agenten"], ["F13", "Dashboards, Alerts und Protokolle"], ["F13", "Aufgaben ohne Agent beherrschen"], ["F13", "Nach Fehlern die Regeln ändern"]],
+ 6:[["F14", "Schulung für alle Mitarbeitenden"], ["F14", "Champions in den Bereichen"], ["F14", "Nutzen nicht an Stellenabbau binden"]]};
 /* Art je Massnahme: R = Regel oder Standard (beschliessen), W = Vorhaben mit kleinem Aufwand, M = Vorhaben mit grossem Aufwand */
-const TYP={1:"WWWRR",2:"MMRRRW",3:"RRRWMRMMRRR",4:"RMRWMRRR",5:"WWMRRWW",6:"RRRMRRRRRM"};
+const TYP={1:"WWR",2:"MMRR",3:"RRRMRW",4:"MMRRR",5:"RRMMR",6:"MWR"};
 const mtyp=(k,i)=>TYP[k][i], EFF={W:"Aufwand klein",M:"Aufwand gross"}, COST={W:1,M:2};
 /* Beschlusspakete: bündeln alle Regeln (R) zu sechs Beschlüssen der Geschäftsleitung, [Handlungsfeld, Massnahme] */
 const PAK=[
- {n:1,t:"Mandat der Geschäftsleitung",d:"Wer in der Geschäftsleitung verantwortet agentische KI und was die Geschäftsleitung von Vorhaben erwartet.",m:[[1,3],[1,4]]},
- {n:2,t:"Lebenszyklus der Vorhaben",d:"Wie Vorhaben aufgenommen, erprobt, beendet, skaliert und an die Linie übergeben werden.",m:[[2,2],[2,3],[2,4],[5,4],[5,3]]},
- {n:3,t:"Entscheidungs- und Freigabeordnung",d:"Wer mit welcher Frist entscheidet, wer angehört wird, wie tief geprüft wird und wie der Weg bis zum Kunden aussieht.",m:[[3,0],[3,1],[3,2],[3,5],[3,9],[3,10]]},
- {n:4,t:"Policy für Agenten und Daten",d:"Governance ab Projektbeginn, Schutzklassen, Zugriffsregeln, Plattformen und agentengerechter Prozessentwurf.",m:[[4,0],[4,2],[4,5],[4,6],[4,7]]},
- {n:5,t:"Autonomie und Kontrolle",d:"Wie viel Agenten selbst entscheiden dürfen und wie die menschliche Kontrolle echt bleibt.",m:[[6,0],[6,1],[6,2],[6,4]]},
- {n:6,t:"Nutzen, Kapazität und Menschen",d:"Wo Kosten und Nutzen verbucht werden, wofür frei werdende Kapazität eingesetzt wird und wie Betroffene mitwirken.",m:[[3,8],[6,8],[6,6],[6,7],[6,5]]}];
+ {"n": 1, "t": "Mandat der Geschäftsleitung", "d": "Wer in der Geschäftsleitung agentische KI mit Budget und Ergebnis verantwortet.", "m": [[1, 2]]},
+ {"n": 2, "t": "Lebenszyklus der Vorhaben", "d": "Wie Vorhaben klein gehalten, mit Stoppentscheid beendet und an die Linie übergeben werden.", "m": [[3, 2], [3, 4]]},
+ {"n": 3, "t": "Entscheidungs- und Freigabeordnung", "d": "Wann die Governance geprüft wird und welche wenigen Instanzen mit welcher Frist freigeben.", "m": [[3, 0], [3, 1]]},
+ {"n": 4, "t": "Regeln für Agenten und Daten", "d": "Schutzklassen, Identität, Berechtigung und Eigner der Agenten und die Beschränkung auf wenige Plattformen.", "m": [[4, 2], [4, 3], [4, 4]]},
+ {"n": 5, "t": "Autonomie und Kontrolle", "d": "Wie viel Agenten selbst entscheiden dürfen, was sie nicht zusagen dürfen und wie Regeln nach Fehlern angepasst werden.", "m": [[5, 0], [5, 1], [5, 4]]},
+ {"n": 6, "t": "Nutzen und Kundengespräche", "d": "Woran der Nutzen gemessen wird und wie Kundengespräche geführt und festgehalten werden.", "m": [[6, 2], [2, 2], [2, 3]]}];
 const PKOF={};PAK.forEach(p=>p.m.forEach(([k,i])=>PKOF[k+"-"+i]=p.n));
 const L="ABC", STUFE={GL:"Geschäftsleitung",F2:"Zweite Führungsstufe",F3:"Dritte Führungsstufe"};
 
 /* ---------- Speicher (nur dieser Browser) ---------- */
-const KEY="rf-leitfaden-v1";
+const KEY="rf-leitfaden-v2";
 let S={ans:{},bel:{},stufe:"GL",chk:{},hf:1,kon:{codes:"",ent:{}},gem:false};
 /* Belegpflicht: Antworten B und C ohne Fall oder Zahl zählen eine Stufe tiefer. EA = gewertete Antworten */
 const DOWN={C:"B",B:"A",A:"A"};
@@ -1210,9 +1178,9 @@ function renderFragen(){
 }
 function belst(){Q.forEach(q=>{const e=document.getElementById("bs-"+q.id);if(e){e.style.color=S.ans[q.id]==="W"?"var(--muted)":"";e.style.marginLeft=S.ans[q.id]==="W"?"0":"";}if(e)e.textContent=S.ans[q.id]==="W"?"Zählt wie A und erscheint im Stufenvergleich als «weiss es nicht».":nb(q.id)?`Ohne Beleg als ${EA[q.id]} gewertet.`:"";});}
 function stand(){const n=Q.filter(q=>S.ans[q.id]).length;$("#stand").textContent=`${n} von ${Q.length} beantwortet`;$("#meter").style.width=(100*n/Q.length)+"%";}
-function code(stufe,a,b=S.bel){return "RF1-"+stufe+"-"+Q.map(q=>{const x=a[q.id];return !x?"-":x==="W"?"?":x!=="A"&&!b[q.id]?x.toLowerCase():x;}).join("");}
+function code(stufe,a,b=S.bel){return "RF2-"+stufe+"-"+Q.map(q=>{const x=a[q.id];return !x?"-":x==="W"?"?":x!=="A"&&!b[q.id]?x.toLowerCase():x;}).join("");}
 // Kleinbuchstabe = Antwort ohne Beleg, Fragezeichen = «Weiss ich nicht». Codes der früheren Fassung (nur Grossbuchstaben) gelten als belegt.
-function parse(c){const m=c.trim().match(/^rf1-(gl|f2|f3)-([abc?-]{14})$/i);if(!m)return null;const a={},b={};Q.forEach((q,i)=>{const ch=m[2][i];if(ch==="?")a[q.id]="W";else if(ch!=="-"){a[q.id]=ch.toUpperCase();if(ch===ch.toUpperCase())b[q.id]=true;}});return{stufe:m[1].toUpperCase(),a,b,e:effOf(a,b)};}
+function parse(c){const m=c.trim().match(/^rf2-(gl|f2|f3)-([abc?-]{11})$/i);if(!m)return null;const a={},b={};Q.forEach((q,i)=>{const ch=m[2][i];if(ch==="?")a[q.id]="W";else if(ch!=="-"){a[q.id]=ch.toUpperCase();if(ch===ch.toUpperCase())b[q.id]=true;}});return{stufe:m[1].toUpperCase(),a,b,e:effOf(a,b)};}
 function startfeld(a){
  const r=rang(a)[0];
  if(r.pre)return{hf:1,grund:"F1 oder F2 ist mit A beantwortet. Alle übrigen Felder setzen Entscheide der Geschäftsleitung voraus."};
@@ -1222,12 +1190,12 @@ function startfeld(a){
 }
 function ergebnis(){
  const n=nAns(), el=$("#v-ergebnis");
- if(n<Q.length){const off=Q.filter(q=>!EA[q.id]).map(q=>q.id).join(", ");el.innerHTML=basis()+`<div class="warnbox"><b>${Q.length-n} Fragen sind noch offen</b> (${off}). Die Auswertung setzt alle vierzehn Antworten voraus.${GEM?" Klären Sie die offenen Fragen im Stufenvergleich.":""}</div>`;return;}
+ if(n<Q.length){const off=Q.filter(q=>!EA[q.id]).map(q=>q.id).join(", ");el.innerHTML=basis()+`<div class="warnbox"><b>${Q.length-n} Fragen sind noch offen</b> (${off}). Die Auswertung setzt alle elf Antworten voraus.${GEM?" Klären Sie die offenen Fragen im Stufenvergleich.":""}</div>`;return;}
  const s=startfeld(EA);
  let h=`<div class="card res-start"><div class="mono">Empfohlenes Startfeld</div><h3>${s.hf?"Handlungsfeld "+s.hf+", "+HF[s.hf].t:"In der Sitzung festlegen"}</h3><p>${s.grund}</p><p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary small" href="#tage">Schritt 2: Roadmap →</a>${s.hf?`<button class="btn ghost small" id="goStart">Massnahmen im Handlungsfeld ${s.hf}</button>`:""}</p></div>`+blick();
  const w=[];if(EA.F8==="A")w.push("F8: Zahl der wartenden Vorhaben und Durchsatz der Freigabestellen");if(EA.F10==="A")w.push("F10: Dauer der letzten beiden Anpassungen");
  if(w.length)h+=`<div class="warnbox"><b>Zahlen innerhalb von vier Wochen beschaffen.</b> Ohne sie lässt sich die Reaktionsfähigkeit nicht beurteilen.<br>${w.join("<br>")}</div>`;
- h+=`<div class="card" style="margin-top:14px"><div class="mono muted">Ihr Ergebniscode</div><p style="margin:8px 0 0">Der Code enthält Ihre Stufe und die vierzehn Antworten, keinen Namen. Kleinbuchstaben stehen für Antworten ohne Beleg, ein Fragezeichen für «weiss ich nicht». Geben Sie ihn der Person, die die Sitzung vorbereitet. Sie legt die Codes aller Beteiligten unter «Stufen vergleichen» nebeneinander. Wo die Antworten auseinanderliegen, beginnt das Gespräch.</p><code class="res" id="rc">${code(S.stufe,S.ans)}</code><button class="btn small" id="kopie">Code kopieren</button> <span class="hint" id="km"></span></div>`;
+ h+=`<div class="card" style="margin-top:14px"><div class="mono muted">Ihr Ergebniscode</div><p style="margin:8px 0 0">Der Code enthält Ihre Stufe und die elf Antworten, keinen Namen. Kleinbuchstaben stehen für Antworten ohne Beleg, ein Fragezeichen für «weiss ich nicht». Geben Sie ihn der Person, die die Sitzung vorbereitet. Sie legt die Codes aller Beteiligten unter «Stufen vergleichen» nebeneinander. Wo die Antworten auseinanderliegen, beginnt das Gespräch.</p><code class="res" id="rc">${code(S.stufe,S.ans)}</code><button class="btn small" id="kopie">Code kopieren</button> <span class="hint" id="km"></span></div>`;
  el.innerHTML=h;
  const g=$("#goStart");if(g)g.onclick=()=>openHF(s.hf);
  $("#kopie").onclick=async()=>{try{await navigator.clipboard.writeText(code(S.stufe,S.ans));$("#km").textContent="kopiert";}catch(e){$("#km").textContent="Bitte den Code markieren und kopieren";}};
@@ -1315,7 +1283,7 @@ function renderHF(){
  $("#hfpanel").querySelectorAll(".mass input").forEach(c=>c.onchange=()=>{const id=c.id.slice(1);S.chk[id]=c.checked;if(!c.checked)delete S.chk[id];c.closest("li").classList.toggle("chk",c.checked);save();renderHFNav();renderWeg();renderRoadmap();});
  $("#hfpanel").querySelectorAll(".eff.pk").forEach(e=>e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();openPaket(+e.dataset.p);});
  $("#hfpanel").querySelectorAll("[data-f]").forEach(b=>{b.style.cursor="pointer";b.onclick=()=>openFall(+b.dataset.f);});
- $("#pstrip").innerHTML=`<span class="mono">Alle zwölf Prinzipien</span>`+P.map((_,i)=>`<button class="${f.p.includes(i+1)?"on":""}" data-p="${i+1}" title="${esc(P[i])}">P${i+1}</button>`).join("");
+ $("#pstrip").innerHTML=`<span class="mono">Alle acht Prinzipien</span>`+P.map((_,i)=>`<button class="${f.p.includes(i+1)?"on":""}" data-p="${i+1}" title="${esc(P[i])}">P${i+1}</button>`).join("");
  $("#pstrip").querySelectorAll("button").forEach(b=>b.onclick=()=>openPrinzip(+b.dataset.p));
 }
 function openHF(k){S.hf=k;save();renderHFNav();renderHF();renderWeg();$("#felder").scrollIntoView();}
@@ -1379,7 +1347,7 @@ function buildDruck(){
  h+=sec("Übersicht","Prinzipien","Zwölf Prinzipien",`<ol class="d-prinz">${P.map((t,i)=>`<li><span class="n">P${i+1}</span><span>${esc(t)}<small>Handlungsfeld ${PHF[i].join(", ")}</small></span></li>`).join("")}</ol>`);
  h+=sec("Evidenz","Methodik und Quellen",H("#evidenz h2"),`<p class="d-intro">${H("#evidenz .intro")}</p>
   <div class="d-weg d-chain">${[...document.querySelectorAll("#evidenz .cstep")].map(c=>`<div><span class="d-lab">${c.querySelector(".mono").textContent}</span><b>${c.querySelector("h3").textContent}</b><ul>${c.querySelector("ul").innerHTML}</ul></div>`).join("")}</div>
-  <h3 class="d-h3">Fünf Zusammenhänge</h3>${ZUS.map(z=>`<div class="d-zus"><b>${z.n} · ${esc(z.t)}.</b> ${esc(z.a)} <small>${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")}; ${esc(litK(z.lit))}</small></div>`).join("")}
+  <h3 class="d-h3">Vier Zusammenhänge und eine Voraussetzung</h3>${ZUS.map(z=>`<div class="d-zus"><b>${z.n} · ${esc(z.t)}.</b> ${esc(z.a)} <small>${z.g?z.g+" Gespräche, "+GRP(z.gr):"Gespräche aus "+GRP(z.gr).replace("alle ","allen ")}; ${esc(litK(z.lit))}</small></div>`).join("")}
   <h3 class="d-h3">Barrieren: Literatur und Befund</h3><table>${H("#bartab")}</table>
   <h3 class="d-h3">Stärke der Belege je Prinzip</h3><table>${H("#evtab")}</table>
   <div class="d-two" style="margin-top:5mm">${[...document.querySelectorAll("#evidenz .card")].map(c=>`<div><div class="d-lab">${c.querySelector(".mono").textContent}</div><p>${c.querySelector("p").innerHTML}</p></div>`).join("")}</div>
@@ -1393,7 +1361,7 @@ addEventListener("beforeprint",buildDruck);
 const secs=["kern","weg","standort","tage","felder","evidenz","grenzen"].map(id=>document.getElementById(id));
 addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+"%";
  let cur="";for(const s of secs)if(s.getBoundingClientRect().top<120)cur=s.id;
- document.querySelectorAll("nav.main a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));},{passive:true});
+ document.querySelectorAll("nav.main a").forEach(a=>{const on=a.getAttribute("href")==="#"+cur;if(on&&!a.classList.contains("on")){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:"auto"});}a.classList.toggle("on",on);});},{passive:true});
 
 /* ---------- Start ---------- */
 load();
