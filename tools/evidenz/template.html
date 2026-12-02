@@ -297,7 +297,7 @@ function acard(a){
  ${ZN(a)?"":`<p class="w">${esc(a.w)}</p>`}
  ${a.x?`<p class="x">${esc(a.x)}</p>`:""}
  ${a.b?`<div class="lab">${esc(a.bl||"Begründung")}</div><p class="b">${esc(a.b)}</p>`:""}
- ${a.z?`<p class="zz">${esc(a.z)}</p>`:""}
+ ${a.z?`<p class="zz">In der Auszählung der Arbeit: ${esc(a.z)}</p>`:""}
  ${st.length?`<div class="lab">${esc(a.rl||"Stützende Belegstellen")}<small>${sum(st)}</small></div><div class="refs">${st.map(r=>ref(r)).join("")}</div>`:""}
  ${a.offen&&!a.r.length?`<p class="off">${esc(a.offen)}</p>`:""}
  ${ein.length?`<div class="lab">Einschränkende Belegstellen<small>${sum(ein)}</small></div><div class="refs">${ein.map(r=>ref(r,1)).join("")}</div>`:""}
@@ -305,7 +305,7 @@ function acard(a){
  ${ms.length?`<details><summary>${ms.length} ${ms.length===1?"Massnahme":"Massnahmen"} zu diesem Prinzip</summary><table class="ms">${ms.map(mrow).join("")}</table></details>`:""}</article>`;}
 function ueber(alle){
  const kern=AUS.find(a=>a.k==="Kernbefund"),zs=AUS.filter(ZN),ps=AUS.filter(a=>a.art==="p"),vz=zs.filter(a=>a.kurz==="V").length;
- const li=a=>{const n=a.r.filter(r=>!r[3]).length;return `<li><button type="button" data-j="${aid(a.k)}"><b>${esc(a.kurz||a.k)}</b><span>${esc(a.w)}</span><small>${a.z?esc(a.z.replace("Gespräche: ","")):n+(n===1?" Beleg":" Belege")}</small></button></li>`;};
+ const li=a=>{const n=a.r.filter(r=>!r[3]).length;return `<li><button type="button" data-j="${aid(a.k)}"><b>${esc(a.kurz||a.k)}</b><span>${esc(a.w)}</span><small>${a.z?esc(a.z):n+(n===1?" Beleg":" Belege")}</small></button></li>`;};
  return `<section class="ueb" aria-label="Übersicht">${kern?`<div class="kern"><div class="lab">Kernbefund</div><p>${esc(kern.w)}</p><button type="button" data-j="${aid(kern.k)}">Zur Aussage</button></div>`:""}
  <div class="cols"><div><h3>${zs.length-vz} Zusammenhänge${vz?" und eine Voraussetzung":""}</h3><ol>${zs.map(li).join("")}</ol>${alle?`<p class="mehr"><button type="button" class="chip" data-j="a-alle">Übergreifende Elemente des Leitfadens</button></p>`:""}</div>
  <div><h3>${ps.length} Prinzipien</h3><ol>${ps.map(li).join("")}</ol></div></div></section>`;}

@@ -70,11 +70,11 @@ if A.leitfaden and A.rueckfuehrung:
     aus.append({'k': 'Kernbefund', 't': 'Kernbefund', 'w': L['kern'], 'r': [], 'offen': offen})
     for z in L['ZUS']:
         aus.append({'k': 'Zusammenhang %d' % z['n'], 't': ('Voraussetzung' if z.get('v') else 'Zusammenhang %d' % z['n']), 'kurz': ('V' if z.get('v') else 'Z%d' % z['n']), 'art': 'z',
-                    'w': z['t'], 'x': z['a'], 'z': 'Gespräche: %d weit, %d streng' % (z['g'], z['gs']), 'r': [], 'offen': offen})
+                    'w': z['t'], 'x': z['a'], 'z': '%d Gespräche' % z['g'], 'r': [], 'offen': offen})
     for n, text in enumerate(L['P'], 1):
         k = 'P%d' % n; titel, _, rest = text.partition('. ')
         aus.append({'k': k, 't': k, 'kurz': k, 'art': 'p', 'w': titel + '.', 'x': rest, 'b': L['EV'][str(n)]['k'], 'bl': 'Befund aus den Gesprächen',
-                    'z': 'Gespräche: %d weit' % L['EV'][str(n)]['g'], 'rl': 'Belege der Massnahmen dieses Prinzips', 'r': refs(pm[k])})
+                    'z': '%d Gespräche' % L['EV'][str(n)]['g'], 'rl': 'Belege der Massnahmen dieses Prinzips', 'r': refs(pm[k])})
     allr = [x for m in mas for x in m['r']]
     print(len(aus), 'Aussagen,', len(mas), 'Massnahmen (davon', sum(1 for m in mas if not m['r']), 'ohne Beleg),', len(allr), 'Verweise auf', len({x[2][0] for x in allr}), 'Einheiten aus', len({byid[x[2][0]]['i'] for x in allr}), 'Gesprächen')
 
