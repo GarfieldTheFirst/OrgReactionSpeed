@@ -889,7 +889,6 @@ dialog .dh{background:var(--panel)}
     <p class="hint" style="margin-top:12px">Branchen der Gespräche: Sensorik und Messtechnik, Detailhandel, Telekommunikation und IT-Dienstleistungen, Wirtschaftsprüfung und Beratung, Management- und IT-Beratung, IT-Beratung und digitale Transformation, Softwareentwicklung, Unternehmenssoftware, KI-Software, Bankwesen.</p>
 
     <h3 class="rm-h">Vier Zusammenhänge und eine Voraussetzung</h3>
-    <p class="hint">Je Zusammenhang steht, wie viele der 13 Gespräche ihn in der weiten und in der strengen Zählung der Arbeit stützen.</p>
     <div class="zus" id="zusliste"></div>
 
     <h3 class="rm-h">Barrieren: Literatur und Befund</h3>
@@ -897,7 +896,7 @@ dialog .dh{background:var(--panel)}
     <div class="tablewrap"><table class="bartab" id="bartab"></table></div>
 
     <h3 class="rm-h">Stärke der Belege je Prinzip</h3>
-    <p class="hint">Gezählt sind die Gespräche, die ein Prinzip oder einen Zusammenhang in der weiten Zählung stützen, auf Basis der Evidenzdatenbank mit dreizehn Gesprächen (Stand L003) und der Gegenprobe vom 27. November 2026.</p>
+    <p class="hint">Gezählt sind die Gespräche, die ein Prinzip oder einen Zusammenhang stützen, auf Basis der Evidenzdatenbank mit dreizehn Gesprächen (Stand L003).</p>
     <div class="tablewrap"><table class="bartab" id="evtab"></table></div>
 
     <div class="grid g2" style="margin-top:36px">
@@ -1023,14 +1022,14 @@ const LIT={
  wil:{k:"Williamson 1981",f:"Williamson, O. E. (1981). The Economics of Organization: The Transaction Cost Approach. American Journal of Sociology, 87(3), 548–577. https://doi.org/10.1086/227496"},
  win:{k:"Winter et al. 2008",f:"Winter, R., Müller, J., & Gericke, A. (2008). Business Engineering: der St. Galler Ansatz zum Veränderungsmanagement. OrganisationsEntwicklung, 27(2), 40–47."},
  b11:{k:"Bahrami & Evans 2011",f:"Bahrami, H., & Evans, S. (2011). Super-Flexibility for Real-Time Adaptation: Perspectives from Silicon Valley. California Management Review, 53(3), 21–39. https://doi.org/10.1525/cmr.2011.53.3.21"}};
-// Vier Zusammenhänge und eine Voraussetzung; g = Gespräche in der weiten Zählung, gs = in der strengen Zählung (Tabelle zur Belegstärke der Arbeit), gr = Gruppen
-const ZZ=z=>`Gespräche: ${z.g} weit, ${z.gs} streng · ${GRP(z.gr)}`;
+// Vier Zusammenhänge und eine Voraussetzung; g = Gespräche (Auszählung der Evidenzstärke in der Arbeit), gr = Gruppen
+const ZZ=z=>`${z.g} von 13 Gesprächen, ${GRP(z.gr)}`;
 const ZUS=[
- {"n": 1, "t": "Engpass bei Entscheid und Freigabe", "a": "Wird die Umsetzung schneller, bestimmen Entscheid, Spezifikation und Freigabe die Dauer einer Anpassung. Steigt zudem die Zahl der Vorhaben, wächst an diesen Stellen die Wartezeit; im Einzelfall verschiebt sich der Engpass bis zum Kunden.", "g": 12, "gs": 7, "gr": 3, "lit": ["wil", "kle", "coh"], "s": "neu gegenüber der Literatur"},
- {"n": 2, "t": "Führungskette", "a": "Fehlt der Geschäftsleitung das Verständnis für Möglichkeiten und Grenzen agentischer Systeme, wird das Thema delegiert, und die Entscheide über Struktur und Zuständigkeit bleiben aus.", "g": 10, "gs": 1, "gr": 3, "lit": ["coh", "bah"]},
- {"n": 3, "t": "Kontrolle und Risiko", "a": "Mehr Autonomie verlangt wirksame Kontrolle und schwächt zugleich die Fähigkeit, auf der diese Kontrolle beruht. Agenten ohne geklärte Verantwortung erzeugen zudem selbst Abstimmungsbedarf.", "g": 10, "gs": 9, "gr": 3, "lit": ["par", "kle"]},
- {"n": 4, "t": "Anreiz- und Ertragslogik", "a": "Wie der Nutzen verbucht wird, bestimmt, ob die Beteiligten die Anpassung mittragen. Eine Bewilligung nur bei Stellenabbau bremst sie.", "g": 8, "gs": 5, "gr": 3, "lit": ["win"]},
- {"n": 5, "v": 1, "t": "Daten- und Systemzugang", "a": "Agenten brauchen Zugang zu Daten und Systemen. Ohne geklärte Verantwortung für Daten und ohne Schnittstellen greift keiner der vier Hebel. Die Voraussetzung gilt für alle Gruppen und erklärt keinen Unterschied zwischen ihnen.", "g": 8, "gs": 7, "gr": 3, "lit": ["hen"]}];
+ {"n": 1, "t": "Engpass bei Entscheid und Freigabe", "a": "Wird die Umsetzung schneller, bestimmen Entscheid, Spezifikation und Freigabe die Dauer einer Anpassung. Steigt zudem die Zahl der Vorhaben, wächst an diesen Stellen die Wartezeit; im Einzelfall verschiebt sich der Engpass bis zum Kunden.", "g": 12, "gr": 3, "lit": ["wil", "kle", "coh"], "s": "neu gegenüber der Literatur"},
+ {"n": 2, "t": "Führungskette", "a": "Fehlt der Geschäftsleitung das Verständnis für Möglichkeiten und Grenzen agentischer Systeme, wird das Thema delegiert, und die Entscheide über Struktur und Zuständigkeit bleiben aus.", "g": 10, "gr": 3, "lit": ["coh", "bah"]},
+ {"n": 3, "t": "Kontrolle und Risiko", "a": "Mehr Autonomie verlangt wirksame Kontrolle und schwächt zugleich die Fähigkeit, auf der diese Kontrolle beruht. Agenten ohne geklärte Verantwortung erzeugen zudem selbst Abstimmungsbedarf.", "g": 10, "gr": 3, "lit": ["par", "kle"]},
+ {"n": 4, "t": "Anreiz- und Ertragslogik", "a": "Wie der Nutzen verbucht wird, bestimmt, ob die Beteiligten die Anpassung mittragen. Eine Bewilligung nur bei Stellenabbau bremst sie.", "g": 8, "gr": 3, "lit": ["win"]},
+ {"n": 5, "v": 1, "t": "Daten- und Systemzugang", "a": "Agenten brauchen Zugang zu Daten und Systemen. Ohne geklärte Verantwortung für Daten und ohne Schnittstellen greift keiner der vier Hebel. Die Voraussetzung gilt für alle Gruppen und erklärt keinen Unterschied zwischen ihnen.", "g": 8, "gr": 3, "lit": ["hen"]}];
 // Je Prinzip: Gespräche mit Belegen (aus der Spalte Good Practice gezählt), Gruppen, Stärke, Zusammenhänge, Literatur, Befund
 const EV={
  1:{"g": 6, "gr": 3, "st": "z", "z": [2], "lit": ["coh"], "k": "Wo die Geschäftsleitung selbst ausprobiert, Lernräume nutzt und Fachwissen ins Gremium holt, fallen Grundsatzentscheide in der Geschäftsleitung statt im IT-Betrieb."},
@@ -1039,7 +1038,7 @@ const EV={
  4:{"g": 10, "gr": 3, "st": "z", "z": [1], "lit": ["hen", "eis", "b11"], "k": "Kurze Experimente mit Entscheid über Weiterführung oder Abbruch und kleine, messbare Anwendungsfälle; ohne festes Ende werden erkannte Sackgassen aus Kostengründen weiterbearbeitet."},
  5:{"g": 10, "gr": 3, "st": "z", "z": [3], "lit": ["par"], "k": "Kundenprodukte bleiben unter menschlicher Prüfung, nach einem Vorfall mit einem eigenmächtigen Agenten wurden Grenzen und Regeln festgelegt, mehr Autonomie folgt erst nach Erprobung unter Realbedingungen.", "f": [4]},
  6:{"g": 8, "gr": 3, "st": "z", "z": [3, 4], "lit": ["win"], "k": "Schulungen, Champions und Austausch als Lerninfrastruktur, Onboarding aller Mitarbeitenden und KI-Fähigkeiten in Stellenprofilen."},
- 7:{"g": 8, "gr": 3, "st": "z", "z": [4], "lit": [], "lt": "Leistungsmerkmal 4 von AI-First Firms (Kapitel 2)", "k": "Eine Bewilligung nur bei wegfallenden Stellen schwächt die Zusammenarbeit, Anreize blockieren gute Impulse der Führung. In der strengen Zählung stützen das Prinzip zwei Gespräche."},
+ 7:{"g": 8, "gr": 3, "st": "z", "z": [4], "lit": [], "lt": "Leistungsmerkmal 4 von AI-First Firms (Kapitel 2)", "k": "Eine Bewilligung nur bei wegfallenden Stellen schwächt die Zusammenarbeit, Anreize blockieren gute Impulse der Führung."},
  8:{"g": 8, "gr": 3, "st": "f", "z": [], "lit": ["jaw"], "k": "Kundeninputs werden wöchentlich zusammengeführt und Kundengespräche laufend verdichtet; Jahreskampagnen ordnen Kunden nachträglich zu, und Wissen bleibt bei den Betreuenden.", "f": [1, 6]}};
 const STK={z:"Zusammenhang",f:"mehrere Fälle",e:"Einzelbefund",v:"Voraussetzung"};
 const GRP=n=>n===3?"alle drei Gruppen":n===1?"eine Gruppe":"zwei Gruppen";
@@ -1049,7 +1048,7 @@ let BEL=null;
 const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Beleg":"Belege"}</button>`:"";
 function openBeleg(k){const a=BEL.aus[k],d=$("#dlg"),q=(x,c)=>`<p class="bq${c?" ein":""}"><small>${esc(x.f)} · ${esc(x.g)}</small>${esc(x.t)}</p>`;
  $("#dlg-n").textContent="Belege · "+(k==="Zusammenhang 5"?"Voraussetzung":k);$("#dlg-t").textContent=a.w;
- $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.h?esc(a.h)+": ":""}${a.n} ${a.n===1?"Beleg":"Belege"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}.${a.z?" In der Auszählung der Arbeit "+esc(a.z.replace("Gespräche: ",""))+".":""}</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
+ $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.h?esc(a.h)+": ":""}${a.n} ${a.n===1?"Beleg":"Belege"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}.${a.z?" In der Auszählung der Arbeit "+esc(a.z)+".":""}</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
  $("#dlg-r").innerHTML=`<a class="btn small primary" href="evidenz/index.html#a=${encodeURIComponent(k)}" target="_blank" rel="noopener">Alle Belege ansehen</a><button class="btn small">Schliessen</button>`;
  $("#dlg-r").querySelector("button").onclick=()=>d.close();
  if(d.showModal&&!d.open)d.showModal();}
@@ -1100,10 +1099,10 @@ const Q=[
  {g:"Menschen und Anreize",id:"F14",t:"Woran wird der Nutzen eines Vorhabens gemessen?",o:["an wegfallenden Stellen oder gar nicht", "an gesparter Zeit, ohne Entscheid über frei werdende Kapazität", "an Ergebnissen für Kunden"],hf:6}];
 /* Massnahme -> Fragen der Standortbestimmung (leerzeichengetrennt), Kurztitel, [alt = Alternative, nicht in die Roadmap] */
 const MQ={
- 1:[["F1", "GL nutzt selbst Agenten"], ["F1", "Geschützte Weiterbildung der GL"], ["F2", "Ergebnisverantwortung bei einem GL-Mitglied"]],
+ 1:[["F1", "Die Geschäftsleitung nutzt selbst Agenten"], ["F1", "Geschützte Weiterbildung der Geschäftsleitung"], ["F2", "Ergebnisverantwortung mit Budget bei einem Mitglied der Geschäftsleitung"]],
  2:[["F4", "Kundensignale wöchentlich bündeln"], ["F4", "Kundenwissen ins System"], ["F6", "Probleme erheben statt Wünsche an KI"], ["F6", "Aufzeichnung von Kundengesprächen vorab vereinbaren"]],
  3:[["F8", "Governance-Prüfung zu Beginn"], ["F7", "Wenige benannte Freigabeinstanzen"], ["F12", "Kleine Vorhaben mit Stoppentscheid"], ["F12", "Erprobungsteam mit Testumgebung"], ["F12", "Geklärtes geht an die Linie"], ["F8 F10", "Durchlaufzeit und Wartezeit messen"]],
- 4:[["F11", "Datenverantwortung am Prozess"], ["F11", "Schnittstellen einmal bauen, wiederverwenden"], ["F11", "Schutzklassen für Daten"], ["F11", "Regeln und Identitäten für Agenten"], ["F11", "Wenige Plattformen"]],
+ 4:[["F11", "Datenverantwortung am Prozess"], ["F11", "Schnittstellen einmal bauen und wiederverwenden"], ["F11", "Schutzklassen für Daten"], ["F11", "Regeln und Identitäten für Agenten"], ["F11", "Wenige Plattformen"]],
  5:[["F13", "Autonomie nach Schadenspotenzial"], ["F13", "Keine Zusagen durch Agenten"], ["F13", "Dashboards, Alerts und Protokolle"], ["F13", "Aufgaben ohne Agent beherrschen"], ["F13", "Nach Fehlern die Regeln ändern"]],
  6:[["F14", "Schulung für alle Mitarbeitenden"], ["F14", "Champions in den Bereichen"], ["F14", "Nutzen nicht an Stellenabbau binden"]]};
 /* Art je Massnahme: R = Regel oder Standard (beschliessen), W = Vorhaben mit kleinem Aufwand, M = Vorhaben mit grossem Aufwand */
