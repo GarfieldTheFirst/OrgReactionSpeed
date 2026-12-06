@@ -393,6 +393,9 @@ table.bartab td:first-child{white-space:nowrap}
 /* Allgemeiner Einstieg */
 .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:860px){.tl{grid-template-columns:1fr}}
+#tl-generic{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){#tl-generic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){#tl-generic{grid-template-columns:minmax(0,1fr)}}
 .tl .card{border-top:3px solid var(--accent)}
 .tl .card h3{margin-top:6px}
 .tl ul{margin:10px 0 0;padding-left:18px}
@@ -776,7 +779,7 @@ dialog .dh{background:var(--panel)}
   <div class="wrap">
     <div class="sec-head"><span class="mono">Schritt 1 · Standortbestimmung</span><h2>Wo steht Ihr Unternehmen heute?</h2></div>
     <p class="intro"><b>Alle elf Fragen beziehen sich auf eine Angebotsanpassung</b>, also darauf, wie Ihr Unternehmen ein verändertes Kundenbedürfnis erkennt, darüber entscheidet und es erfüllt. Massgeblich ist der heutige Zustand, nicht die Absicht. Die Antworten B und C zählen nur mit Beleg. Wer keinen Fall und keine Zahl nennen kann, wird eine Stufe tiefer gewertet. Wer eine Frage nicht beantworten kann, wählt «Weiss ich nicht».</p>
-    <p class="hint evnote">Die Fragen übersetzen die Kategorien, nach denen die Gespräche ausgewertet wurden, in beobachtbare Stufen. Die Regel für das Startfeld war vor der Erhebung festgelegt. <a href="#evidenz">Herleitung</a></p>
+    <p class="hint evnote">Die Fragen übersetzen die Kategorien, nach denen die Gespräche ausgewertet wurden, in beobachtbare Stufen. <a href="#evidenz">Herleitung</a></p>
     <details class="regel"><summary>Regel für das Startfeld anzeigen</summary>
       <ol>
         <li>Ist F1 oder F2 auf der tiefsten Stufe A beantwortet, ist Handlungsfeld 1 das Startfeld. Alle übrigen Felder setzen Entscheide der Geschäftsleitung voraus.</li>
@@ -784,6 +787,7 @@ dialog .dh{background:var(--panel)}
         <li>Gibt es keine Antwort auf Stufe A, schlägt der Leitfaden das Feld mit dem höchsten Anteil an B-Antworten vor. Die Sitzung bestätigt den Vorschlag.</li>
         <li>Stehen alle Antworten auf Stufe C, legt die Sitzung das Startfeld fest.</li>
       </ol>
+      <p>Das Startfeld legt fest, wo die Arbeit beginnt. Massnahmen aus mehreren Feldern können gleichzeitig laufen.</p>
       <p>Gewertet werden die Antworten nach der Belegregel: B und C ohne Beleg zählen eine Stufe tiefer, «Weiss ich nicht» zählt wie A.</p>
     </details>
     <div class="weg-meta vorab" id="vorab">
@@ -840,25 +844,29 @@ dialog .dh{background:var(--panel)}
     <h3 class="rm-h">Rangfolge der Handlungsfelder</h3>
     <div class="prio compact" id="prioliste"></div>
     <div class="prio-leg"><span><span class="lvl v">Voraussetzung</span> F1 oder F2 auf A</span><span><span class="lvl h">Hoch</span> mindestens eine A-Antwort</span><span><span class="lvl m">Mittel</span> nur B und C</span><span><span class="lvl g">Gering</span> nur C</span></div>
+    <p class="hint">Das Startfeld legt fest, wo die Arbeit beginnt. Massnahmen aus mehreren Feldern können gleichzeitig laufen.</p>
     <h3 class="rm-h">Etappen</h3>
     <p class="hint" id="rm-intro"></p>
     <div id="roadmap"></div>
     <div class="tl" id="tl-generic">
-      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 1</div><h3>Standort</h3><ul>
+      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 1</div><h3>Klären</h3><ul>
         <li>Lernsitzung der Geschäftsleitung im geschützten Rahmen</li>
         <li>Standortbestimmung über mindestens zwei Führungsstufen</li>
         <li>Verantwortung einem GL-Mitglied zuordnen</li>
         <li>Zahlen zu F8 und F10 beschaffen</li></ul></div>
-      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 2</div><h3>Zielbild</h3><ul>
+      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 2</div><h3>Starten</h3><ul>
         <li>Festlegen, was agentische KI bewirken soll und was nicht</li>
         <li>Wenige Freigabeinstanzen für die häufigsten Anpassungstypen benennen</li>
-        <li>Durchsatz der Freigabestellen messen</li>
         <li>Erprobungsteam mit GL-Auftrag bilden</li>
-        <li>Zwischenrunde der Standortbestimmung in der Geschäftsleitung mit Vergleich zur ersten Runde</li></ul></div>
-      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 3</div><h3>Erste Ergebnisse</h3><ul>
         <li>Zwei kleine, messbare Vorhaben mit Enddatum und Abbruchkriterium starten, ausgehend von einem Kundensignal</li>
+        <li>Zwischenrunde der Standortbestimmung in der Geschäftsleitung mit Vergleich zur ersten Runde</li></ul></div>
+      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 3</div><h3>Ausweiten</h3><ul>
+        <li>Durchsatz der Freigabestellen messen</li>
         <li>Erstes geklärtes Thema an die Linie übergeben</li>
-        <li>Zweite vollständige Runde der Standortbestimmung über alle Führungsstufen, danach regelmässig</li></ul></div>
+        <li>Zweite vollständige Runde der Standortbestimmung über alle Führungsstufen</li></ul></div>
+      <div class="card"><div class="mono" style="color:var(--accent)">Etappe 4</div><h3>Verankern</h3><ul>
+        <li>Standortbestimmung regelmässig wiederholen</li>
+        <li>Roadmap an den Indikatoren überprüfen</li></ul></div>
     </div>
   </div>
 </section>
@@ -900,7 +908,7 @@ dialog .dh{background:var(--panel)}
     <div class="tablewrap"><table class="bartab" id="evtab"></table></div>
 
     <div class="grid g2" style="margin-top:36px">
-      <div class="card"><div class="mono muted">Stand der Prüfung</div><p style="margin:8px 0 0">Stufe 1, die Prüfung auf Vollständigkeit und Konsistenz gegen das Analyseraster, ist abgeschlossen. Stufe 2 mit unabhängigen Personen umfasst drei Gespräche, eines in einem Industrieunternehmen und zwei in Beratungsunternehmen. Die Schlussfassung selbst ist von keiner Validierungsperson beurteilt. Stufe 3 in einer moderierten Sitzung einer Geschäftsleitung steht aus. Die drei Hypothesen lassen sich mit Gesprächsdaten weder bestätigen noch verwerfen; dafür braucht es gemessene Durchlaufzeiten und Vergleichspaare.</p></div>
+      <div class="card"><div class="mono muted">Stand der Prüfung</div><p style="margin:8px 0 0">Stufe 1, die Prüfung auf Vollständigkeit und Konsistenz gegen das Analyseraster, ist abgeschlossen. Stufe 2 mit unabhängigen Personen umfasst drei Gespräche, eines in einem Industrieunternehmen und zwei in Beratungsunternehmen. Die Schlussfassung selbst ist von keiner Validierungsperson beurteilt. Die Anwendung in einer moderierten Sitzung einer Geschäftsleitung steht aus. Von den drei Hypothesen sind die erste und die dritte teilweise gestützt, die zweite bleibt offen. Eine Prüfung braucht gemessene Durchlaufzeiten und Vergleichspaare.</p></div>
       <div class="card"><div class="mono muted">Lesart</div><p style="margin:8px 0 0">Schlussfassung, Stand der Auswertung 16. November 2026 (Evidenzdatenbank L003). Die Kodierung ist je Gespräch von einem Mitglied des Autorenteams konsolidiert und freigegeben. Die Gewichtung zugunsten der Organisation ist als Tendenz zu lesen, nicht als Befund. Die Seite der AI-First Firms stützt sich auf vier Gespräche, davon drei mit kleinen Unternehmen.</p></div>
     </div>
 
@@ -913,7 +921,7 @@ dialog .dh{background:var(--panel)}
   <div class="wrap">
     <div class="sec-head"><span class="mono">Grenzen</span><h2>Wofür der Leitfaden nicht gilt</h2></div>
     <div class="grenz">
-      <div><b>Geltungsbereich</b>Nicht für sicherheitskritische Systeme mit garantierter Korrektheit und nicht für zulassungspflichtige Produktentwicklung. Für Anbieter reiner Standardprodukte ist Handlungsfeld 2 nur eingeschränkt einschlägig. Verbindliche externe Vorgaben zur Freigabe lassen sich nicht wegoptimieren, Handlungsfeld 3 verkürzt den Weg dorthin und nicht die Vorgabe selbst.</div>
+      <div><b>Geltungsbereich</b>Für Anbieter reiner Standardprodukte ist Handlungsfeld 2 nur eingeschränkt einschlägig. Verbindliche externe Vorgaben zur Freigabe lassen sich nicht wegoptimieren, Handlungsfeld 3 verkürzt den Weg dorthin und nicht die Vorgabe selbst.</div>
       <div><b>Nicht behandelt</b>Die Sicht von innen: wo intern Zeit und Kosten anfallen, ob sich ein Vorhaben rechnet und wie Agenten gebaut werden. Der Leitfaden setzt die schnellere Umsetzung voraus und behandelt die Schnittstelle zum Kunden.</div>
       <div><b>Grundlage</b>Literatur und dreizehn Experteninterviews, davon vier mit AI-First Firms. <a href="#evidenz">Methodik und Quellen</a></div>
       <div><b>Ertragsmodell</b>Wer nach Aufwand abrechnet, kann die Empfehlungen nur begrenzt umsetzen.</div>
@@ -1433,7 +1441,7 @@ function buildDruck(){
   b+=`<table><tr><th>Rang</th><th>Handlungsfeld</th><th>Antworten</th><th>Priorität</th></tr>${rg.map((x,i)=>`<tr><td>${i+1}</td><td>${x.k} · ${esc(HF[x.k].t)}${st===x.k?" <b>(Startfeld)</b>":""}</td><td>${Q.filter(q=>q.hf===x.k).map(q=>q.id+" "+(EA[q.id]||"·")).join(", ")}</td><td>${LVL[x.lvl]}</td></tr>`).join("")}</table>`;
   b+=`<p class="d-intro" style="margin-top:6mm">${esc($("#rm-intro").textContent)}</p><div class="d-tl d-4">${R.w.map(W=>`<div><div class="d-lab">${W.t}</div><h3>${W.n}</h3><ul>${W.fix.map(t=>`<li class="fix">${esc(t)}</li>`).join("")}${W.fund.map(x=>`<li>${ck(x.done)}Fundament: ${esc(MQ[x.k][x.i][1])} <small>HF 1, ${mworst(x.k,x.i).q} ${"ABC"[x.lv]}</small></li>`).join("")}${W.rules.map(p=>`<li>${ck(p.done)}Beschliessen: Paket ${p.n}, ${esc(p.t)} <small>${p.m.length-p.off} von ${p.m.length} Regeln erledigt, ${p.qs.join(", ")}</small></li>`).join("")}${W.it.map(x=>`<li>${ck(x.done)}Umsetzen: ${esc(MQ[x.k][x.i][1])} <small>HF ${x.k}, ${mworst(x.k,x.i).q} ${"ABC"[x.lv]}, ${EFF[x.t]}</small></li>`).join("")}</ul></div>`).join("")}</div><p class="d-fr">${esc($("#roadmap .rm-foot").textContent)}</p>`;
   h+=sec("Schritt 2","Roadmap",H("#tage h2"),b,true);}
- else h+=sec("Schritt 2","Roadmap","Allgemeiner Einstieg",`<p class="d-intro">Allgemeiner Plan, bis die Standortbestimmung vorliegt.</p><div class="d-tl">${[...document.querySelectorAll("#tl-generic .card")].map(c=>`<div><div class="d-lab">${c.querySelector(".mono").textContent}</div><h3>${c.querySelector("h3").textContent}</h3><ul>${c.querySelector("ul").innerHTML}</ul></div>`).join("")}</div>`,true);
+ else h+=sec("Schritt 2","Roadmap","Allgemeiner Einstieg",`<p class="d-intro">Allgemeiner Plan, bis die Standortbestimmung vorliegt.</p><div class="d-tl d-4">${[...document.querySelectorAll("#tl-generic .card")].map(c=>`<div><div class="d-lab">${c.querySelector(".mono").textContent}</div><h3>${c.querySelector("h3").textContent}</h3><ul>${c.querySelector("ul").innerHTML}</ul></div>`).join("")}</div>`,true);
  // Schritt 3: Handlungsfelder als Nachschlagewerk
  b=`<p class="d-intro">Nachschlagewerk zur Roadmap: je Feld Prinzipien, Ziel, alle Massnahmen mit Antwortstufe, Indikator und Warnsignal.</p>`;
  Object.keys(HF).map(Number).forEach(k=>{const f=HF[k],fr=Q.filter(q=>q.hf===k);
