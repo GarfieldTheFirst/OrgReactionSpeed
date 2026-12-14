@@ -1,13 +1,15 @@
 # Evidenz-Browser neu erzeugen
 
-`build.py` erzeugt zwei Dateien im Ordner `evidenz/`: den Evidenz-Browser (`index.html`, eine einzelne Datei mit eingebetteten Daten) und den Auszug für die Belegansicht des Leitfadens (`belege.js`).
+**Die erzeugten Dateien gehören nicht in dieses Repository.** Das Repository und die Seite sind öffentlich. Evidenz-Browser und `belege.js` enthalten die Paraphrasen der Kodierung und werden nur lokal erzeugt und weitergegeben. Als Ausgabeort einen Ordner ausserhalb des Repositorys wählen.
+
+`build.py` erzeugt zwei Dateien: den Evidenz-Browser (`index.html`, eine einzelne Datei mit eingebetteten Daten) und den Auszug für die Belegansicht des Leitfadens (`belege.js`).
 
 ```bash
 node tools/evidenz/leitfaden.js index.html > leitfaden.json
 ```
 
 ```bash
-python3 -I tools/evidenz/build.py --db <Evidenzdatenbank.json> --vorlage tools/evidenz/template.html --aus evidenz/index.html --kodierbuch <Kodierbuch.csv> --leitfaden leitfaden.json --rueckfuehrung tools/evidenz/rueckfuehrung_lf15.json --validierung <Validierungsevidenz.json> --belege evidenz/belege.js
+python3 -I tools/evidenz/build.py --db <Evidenzdatenbank.json> --vorlage tools/evidenz/template.html --aus <Ausgabeordner>/Evidenz-Browser.html --kodierbuch <Kodierbuch.csv> --leitfaden leitfaden.json --rueckfuehrung tools/evidenz/rueckfuehrung_lf15.json --validierung <Validierungsevidenz.json> --belege <Ausgabeordner>/belege.js
 ```
 
 Die Evidenzdatenbank (Stand L003), die Validierungsevidenz und das Kodierbuch liegen beim Autorenteam und gehören nicht in dieses Repository. `leitfaden.json` ist ein Zwischenergebnis und gehört ebenfalls nicht hinein.
@@ -21,7 +23,3 @@ Je Prinzip zeigt der Browser die Belege seiner Massnahmen. Die Zahl der Gespräc
 ## Validierung
 
 Aus der Validierungsevidenz gehen nur die kodierten Befunde in den Browser. Wörtliche Aussagen, das Datum der Gespräche und die Gesprächskennungen bleiben draussen, weil sie für eine Veröffentlichung nicht freigegeben sind.
-
-## Belegansicht des Leitfadens
-
-Der Leitfaden zeigt die Belegzeichen nur, wenn die Adresse `?belege` enthält. Ohne diesen Zusatz lädt er `belege.js` nicht.
