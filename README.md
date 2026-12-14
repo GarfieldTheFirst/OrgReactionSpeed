@@ -12,4 +12,4 @@ Die Seite ist eine einzelne Datei ohne externe Abhängigkeiten. Antworten der St
 
 ## Inhalt ändern
 
-Alle Inhalte stehen am Anfang des Skripts in `index.html`: `HF` (Handlungsfelder), `P` (Prinzipien), `FAELLE` und `Q` (Fragen). Web- und Lesefassung (Anhang E der Arbeit) führen denselben Inhalt, Stand Schlussfassung LF15. Jede Änderung steht im Änderungsprotokoll der Arbeit. Der Evidenz-Browser unter `evidenz/` führt dieselbe Schlussfassung und den Stand L003 der Evidenzdatenbank. Er wird mit `tools/evidenz/build.py` erzeugt.
+Alle Inhalte stehen am Anfang des Skripts in `index.html`: `HF` (Handlungsfelder), `P` (Prinzipien), `FAELLE` und `Q` (Fragen). Web- und Lesefassung (Anhang E der Arbeit) führen denselben Inhalt, Stand Schlussfassung LF15. Jede Änderung steht im Änderungsprotokoll der Arbeit. Der Evidenz-Browser mit den Belegdaten ist nicht Teil dieser Seite. Er liegt beim Autorenteam und lässt sich mit `tools/evidenz/build.py` lokal erzeugen.

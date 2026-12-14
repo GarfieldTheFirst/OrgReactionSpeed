@@ -408,13 +408,11 @@ dialog{border:0;border-radius:var(--radius);padding:0;max-width:560px;width:calc
 dialog::backdrop{background:rgba(10,51,41,.5)}
 .bz{font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.04em;border:1px solid var(--accent);background:#fff;color:var(--accent);padding:1px 8px;margin-left:6px;cursor:pointer;white-space:nowrap;vertical-align:baseline}
 .bz:hover{background:var(--accent);color:#fff}
-#belbar{background:var(--yellow);color:#16211d;font-size:.85rem;padding:8px 24px;text-align:center}
-#belbar a{color:inherit;font-weight:700}
 #dlg-b .bq{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--accent);background:#f2f8f5;font-size:.9rem;color:var(--fg)}
 #dlg-b .bq.ein{border-left-color:#a81c1c;background:#fdf1f0}
 #dlg-b .bq small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:2px}
 #dlg-b .bl{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 0}
-@media print{.bz,#belbar{display:none!important}}
+
 dialog .dh{background:var(--deep);padding:22px 24px}
 dialog .dh h3{color:#fff}
 dialog .dh .mono{color:var(--accentlight)}
@@ -940,8 +938,6 @@ dialog .dh{background:var(--panel)}
 
 <div id="druck" aria-hidden="true"></div>
 
-<div id="belbar" hidden>Belegansicht des Autorenteams. Die Belegzeichen neben den Prinzipien öffnen die Belege ihrer Massnahmen. <a href="evidenz/index.html" target="_blank" rel="noopener">Evidenz-Browser öffnen</a></div>
-
 <dialog id="dlg">
   <div class="dh"><div class="mono" id="dlg-n"></div><h3 id="dlg-t" style="margin:6px 0 0"></h3></div>
   <div class="db"><div id="dlg-b" class="muted"></div><div class="row" id="dlg-r"></div></div>
@@ -1051,20 +1047,8 @@ const EV={
 const STK={z:"Zusammenhang",f:"mehrere Fälle",e:"Einzelbefund",v:"Voraussetzung"};
 const GRP=n=>n===3?"alle drei Gruppen":n===1?"eine Gruppe":"zwei Gruppen";
 const litK=a=>a.map(x=>LIT[x].k).join("; ");
-/* ---------- Belegansicht: nur mit ?belege in der Adresse. Die Daten liegen in evidenz/belege.js und werden sonst nicht geladen. ---------- */
-let BEL=null;
-const bz=k=>BEL&&BEL.aus[k]?` <button type="button" class="bz" data-bz="${k}">${BEL.aus[k].n} ${BEL.aus[k].n===1?"Beleg":"Belege"}</button>`:"";
-function openBeleg(k){const a=BEL.aus[k],d=$("#dlg"),q=(x,c)=>`<p class="bq${c?" ein":""}"><small>${esc(x.f)} · ${esc(x.g)}</small>${esc(x.t)}</p>`;
- $("#dlg-n").textContent="Belege · "+(k==="Zusammenhang 5"?"Voraussetzung":k);$("#dlg-t").textContent=a.w;
- $("#dlg-b").innerHTML=`<p>${esc(a.b)}</p><p class="hint">${a.h?esc(a.h)+": ":""}${a.n} ${a.n===1?"Beleg":"Belege"} aus ${a.i} ${a.i===1?"Gespräch":"Gesprächen"} (${esc(a.gr.join(", "))})${a.e?`, ${a.e} einschränkende`:""}.${a.z?" In der Auszählung der Arbeit "+esc(a.z)+".":""}</p>${a.p.length?`<div class="bl">Aus den Gesprächen, paraphrasiert</div>${a.p.map(x=>q(x)).join("")}`:""}${a.x.length?`<div class="bl">Einschränkend</div>${a.x.map(x=>q(x,1)).join("")}`:""}`;
- $("#dlg-r").innerHTML=`<a class="btn small primary" href="evidenz/index.html#a=${encodeURIComponent(k)}" target="_blank" rel="noopener">Alle Belege ansehen</a><button class="btn small">Schliessen</button>`;
- $("#dlg-r").querySelector("button").onclick=()=>d.close();
- if(d.showModal&&!d.open)d.showModal();}
-function ladeBelege(){if(!new URLSearchParams(location.search).has("belege"))return;
- const sc=document.createElement("script");sc.src="evidenz/belege.js";
- sc.onload=()=>{BEL=window.RF_BELEGE||null;if(!BEL)return;$("#belbar").hidden=false;$("#kern-bz").innerHTML=bz("Kernbefund");renderEvidenz();renderHF();};
- document.head.appendChild(sc);}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-bz]");if(b&&BEL){e.preventDefault();openBeleg(b.dataset.bz);}});
+/* Die Belegansicht ist entfernt. Die Belegdaten liegen nicht mehr auf dieser Seite. */
+const bz=()=>"";
 function evLine(p){const e=EV[p];return `<span class="evb ${e.st}">${e.st==="z"?"Zusammenhang "+e.z.join(", "):STK[e.st]}</span> ${e.g} ${e.g===1?"Gespräch":"Gespräche"}, ${GRP(e.gr)}${e.lit.length?" · "+esc(litK(e.lit)):""}`;}
 const BAR=[
  ["Sensing","Dominante Branchenlogik","gas","bestätigt"],
@@ -1480,7 +1464,7 @@ $("#vergleichen").onclick=vergleich;
 $("#codes").value=S.kon.codes||"";renderVergleich();
 document.addEventListener("click",e=>{if(e.target.closest("[data-zv]"))show("vergleich");});
 delete S.start;
-renderFlow();renderEvidenz();renderFragen();update();renderHF();ladeBelege();
+renderFlow();renderEvidenz();renderFragen();update();renderHF();
 </script>
 </body>
 </html>
